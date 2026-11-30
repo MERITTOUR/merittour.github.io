@@ -2466,8 +2466,8 @@ function cancelState(r){   // 'open' | 'late' | 'pending' | 'waitlist' | 'none'
 }
 // 안내 문구 두 개(2026-11-30 · Min 「간단히 — 출발 30일 안쪽이면 전화나 카톡 · 많이 남았으면 취소 요청 접수 · 담당자 확인 후 연락」)
 const TEL_LINK = `<a href="tel:${TEL.replace(/-/g,'')}" style="white-space:nowrap">${TEL}</a>`;
-const CANCEL_MSG_LATE = `출발 ${CANCEL_REQ_DAYS}일 이내라 온라인 취소 요청을 받지 않습니다. 취소를 원하시면 메리트투어(${TEL_LINK})나 카카오톡으로 연락해 주세요.`;
-const CANCEL_MSG_DONE = `취소 요청이 접수되었습니다. 담당자가 확인 후 연락드리겠습니다.`;
+const CANCEL_MSG_LATE = `출발 ${CANCEL_REQ_DAYS}일 전부터는 온라인 취소 요청이 어렵습니다. 메리트투어(${TEL_LINK}) 또는 카카오톡 채널로 연락 주시면 담당자가 안내해 드리겠습니다.`;
+const CANCEL_MSG_DONE = `취소 요청이 정상적으로 접수되었습니다. 담당자가 내용을 확인한 뒤 연락드리겠습니다.`;
 function openMyBookings(){
   if(!AUTH){ openLogin('예약 확인은 로그인 후 이용하실 수 있습니다.'); return; }
   const rows=DEMO_BOOKINGS[AUTH.id]||[];
@@ -2497,10 +2497,10 @@ function openBookingDetail(no){
   let action='';
   if(st==='open') action=`
     <button type="button" class="opt bk-req" onclick="openCancelRequest('${r.no}')">취소 요청하기</button>
-    <div class="demo-n" style="text-align:center;">출발 ${CANCEL_REQ_DAYS}일 전까지 온라인으로 요청하실 수 있습니다.</div>`;
+    <div class="demo-n" style="text-align:center;">취소 요청은 출발 ${CANCEL_REQ_DAYS}일 전까지 가능합니다.</div>`;
   else if(st==='late') action=`
     <div class="bk-alert">${CANCEL_MSG_LATE}</div>
-    <button type="button" class="opt" onclick="openKakao()" style="justify-content:center;font-weight:800;">💬 카카오톡으로 연락하기</button>`;
+    <button type="button" class="opt" onclick="openKakao()" style="justify-content:center;font-weight:800;">💬 카카오톡 채널로 문의하기</button>`;
   else if(st==='pending'){ const q=r.cancelReq||{};
     action=`
     <div class="bk-alert pend"><b>${CANCEL_MSG_DONE}</b>${q.at?`<br><small>요청 ${fmtStamp(new Date(q.at))}</small>`:''}</div>
