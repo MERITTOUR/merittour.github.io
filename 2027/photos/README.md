@@ -43,6 +43,8 @@ GitHub 웹에서 **Add file → Upload files** 로 드래그하면 됩니다.
 | | | 야마나미 호텔 | `hotel` |
 | | | 간지호텔 | `guernsey` |
 | | | 시즈노야도 료칸 | `shizunoyado` |
+| 구마모토 · 아소 트라이얼 리조트 | `trial` | 아소 트라이얼 리조트 | `resort` |
+| 구마모토 · 시내 호텔 | `kumamoto-city` | 구마모토 시내 호텔 | `hotel` |
 | 나고야 · 포틴힐즈 | `nagoya` | 포틴힐즈CC 호텔 | `hotel` |
 | | | 포틴힐즈CC 카라반 | `caravan` |
 | 벳푸 · 아키바 리조트 | `akiba` | 아키바 리조트 | `resort` |
@@ -72,6 +74,8 @@ GitHub 웹에서 **Add file → Upload files** 로 드래그하면 됩니다.
 | 지역 | 숙소 | 골프장 |
 |---|---|---|
 | 구마모토 · 아소 야마나미 | [아소 프레스티지](https://github.com/MERITTOUR/merittour.github.io/upload/main/2027/photos/kumamoto/prestige) · [히노키 스테이](https://github.com/MERITTOUR/merittour.github.io/upload/main/2027/photos/kumamoto/hinoki-stay) · [소보 테라스](https://github.com/MERITTOUR/merittour.github.io/upload/main/2027/photos/kumamoto/sobo-terrace) · [쿠쥬 프라이빗 타운](https://github.com/MERITTOUR/merittour.github.io/upload/main/2027/photos/kumamoto/kuju) · [돔스테이](https://github.com/MERITTOUR/merittour.github.io/upload/main/2027/photos/kumamoto/dome) · [야마나미 호텔](https://github.com/MERITTOUR/merittour.github.io/upload/main/2027/photos/kumamoto/hotel) · [간지호텔](https://github.com/MERITTOUR/merittour.github.io/upload/main/2027/photos/kumamoto/guernsey) · [시즈노야도 료칸](https://github.com/MERITTOUR/merittour.github.io/upload/main/2027/photos/kumamoto/shizunoyado) | [골프장](https://github.com/MERITTOUR/merittour.github.io/upload/main/2027/photos/kumamoto/golf) |
+| 구마모토 · 아소 트라이얼 리조트 | [아소 트라이얼 리조트](https://github.com/MERITTOUR/merittour.github.io/upload/main/2027/photos/trial/resort) | [골프장](https://github.com/MERITTOUR/merittour.github.io/upload/main/2027/photos/trial/golf) |
+| 구마모토 · 시내 호텔 | [구마모토 시내 호텔](https://github.com/MERITTOUR/merittour.github.io/upload/main/2027/photos/kumamoto-city/hotel) | [골프장](https://github.com/MERITTOUR/merittour.github.io/upload/main/2027/photos/kumamoto-city/golf) |
 | 나고야 · 포틴힐즈 | [포틴힐즈CC 호텔](https://github.com/MERITTOUR/merittour.github.io/upload/main/2027/photos/nagoya/hotel) · [포틴힐즈CC 카라반](https://github.com/MERITTOUR/merittour.github.io/upload/main/2027/photos/nagoya/caravan) | [골프장](https://github.com/MERITTOUR/merittour.github.io/upload/main/2027/photos/nagoya/golf) |
 | 벳푸 · 아키바 리조트 | [아키바 리조트](https://github.com/MERITTOUR/merittour.github.io/upload/main/2027/photos/akiba/resort) | [골프장](https://github.com/MERITTOUR/merittour.github.io/upload/main/2027/photos/akiba/golf) |
 | 벳푸 · 무츠키 료칸 | [무츠키 료칸](https://github.com/MERITTOUR/merittour.github.io/upload/main/2027/photos/mutsuki/ryokan) | [골프장](https://github.com/MERITTOUR/merittour.github.io/upload/main/2027/photos/mutsuki/golf) |
