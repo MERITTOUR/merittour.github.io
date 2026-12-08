@@ -152,9 +152,25 @@
   .rcard .chip svg{width:22px;height:22px;stroke:#aab4c4;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;}
   .rcard .chip img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;}
   .rcard .chip.has{border-style:solid;border-color:var(--line);background:#fff;}
-  .rcard .body{flex:1;min-width:0;}
+  .rcard .body{flex:1;min-width:0;word-break:keep-all;overflow-wrap:break-word;}
   .rcard .nm{font-size:17px;font-weight:800;line-height:1.35;}
   .rcard .meta{font-size:13.5px;color:var(--muted);line-height:1.45;margin-top:2px;}
+  .rcard .rp{font-size:13.5px;color:var(--ink);margin-top:3px;}       /* 목록 카드 한 줄 요금(2026-12-08) */
+  .rcard .rp b{font-weight:800;color:var(--gold-deep);}
+  /* 상품 상세 요금 상자 — 금액 · 혜택 · 조건을 한곳에(2026-12-08 · /2027/ 숙소 카드와 같은 내용) */
+  .pv-pricebox{word-break:keep-all;overflow-wrap:break-word;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:12px;padding:14px 16px;margin-bottom:20px;background:#fff;font-size:15px;line-height:1.55;}
+  .pv-pricebox .pb-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;}
+  .pv-pricebox .pb-row + .pb-row{margin-top:4px;}
+  .pv-pricebox .pb-k{flex:none;min-width:88px;font-size:13.5px;font-weight:800;color:var(--gold-deep);}
+  .pv-pricebox .pb-v{flex:1 1 auto;min-width:0;color:#4a5a72;}
+  .pv-pricebox b{color:var(--ink);font-weight:800;}
+  .pv-pricebox .nw{white-space:nowrap;}
+  .pv-pricebox .pb-perk{margin-top:9px;display:flex;align-items:baseline;gap:8px;font-size:14.5px;font-weight:800;color:var(--navy);}
+  .pv-pricebox .pb-perk .pk{flex:none;padding:2px 10px;border-radius:999px;background:var(--gold-deep);color:#fff;font-size:12px;font-weight:800;}
+  .pv-pricebox .pb-sub{margin-top:8px;font-size:13.5px;color:#4a5a72;}
+  .pv-pricebox .pb-cond{margin-top:9px;padding-top:8px;border-top:1px dashed var(--line);font-size:13.5px;color:#4a5a72;line-height:1.55;}
+  .pv-pricebox .pb-cond > div{padding-left:1.1em;text-indent:-1.1em;}
+  .pv-pricebox .pb-cond > div + div{margin-top:4px;}
   /* 시연 계정 안내 — 프로토타입 전용. 실계정 연결 시 통째로 지운다. */
   .demo-box{border:1px dashed var(--line);border-radius:12px;padding:12px 13px;margin-bottom:16px;background:#fbfcfe;}
   .demo-t{font-size:12.5px;font-weight:800;color:var(--muted);margin-bottom:9px;}
@@ -610,6 +626,7 @@
 
   <div class="pv-grid">
     <div>
+      <div class="pv-pricebox" id="pvPriceBox"></div>
       <ul class="pv-checks" id="pvChecks"></ul>
       <h3 class="pv-sec-t">항공편</h3>
       <div class="pv-note" id="pvAir"></div>
@@ -1026,6 +1043,7 @@ function renderResortCards(){
           <div class="body">
             <div class="nm">${it.n}${pri?`<span class="rbadge pri">${pri.badge}</span>`:''}${bookBlock(it.k)?'<span class="rbadge no">예약 불가</span>':''}</div>
             <div class="meta">${it.desc || it.meta}${blk?'<br><b class="no-t">'+blk+'</b>':''}</div>
+            ${priceShort(it.k)?`<div class="rp">${priceShort(it.k)}</div>`:''}
           </div>
           <span class="go">›</span>`;
         card.onclick = ()=> openProduct(it.k);
@@ -1369,87 +1387,131 @@ const CHECKS = {
     '2인부터 예약 가능'
   ],
   yamanami:['조식 · 중식 매일 뷔페식 + 석식 요일 메뉴',
-            '도착일 — 인천 출발팀은 리조트 도착 후 단일 메뉴(카츠카레 예정) 점심 식사, 오후 라운딩 / 김해 출발팀은 리조트 도착 후 휴식·저녁 식사',
-            '전기카트 유료 사전 신청 가능 (1일 1대 2,000엔)'],
-  aso_villa:['별장 한 채 단독 사용 · 취사 불가 · 체재일 전기카트 무료',
-             '도착일 — 인천 출발팀은 리조트 도착 후 단일 메뉴(카츠카레 예정) 점심 식사, 오후 라운딩 / 김해 출발팀은 리조트 도착 후 휴식·저녁 식사',
-             '정원(8인) 기준 예약 · 부득이한 사정으로 인원이 줄면 객실이 남아 있는 다른 숙소로 옮겨 드리며, 옮길 객실이 없으면 그대로 이용하시고 빈자리 1인당 1박 5,500엔 추가',
-             '일본 쇼츄 시로(쌀)·쿠로키리시마(고구마) 중 1병 서비스 (현지 사정에 따라 다른 종류의 주류로 제공될 수 있음)'],
+            '도착일 — 인천 출발팀은 리조트 도착 후 단일 메뉴(카츠카레 예정) 점심 식사, 오후 라운딩 / 김해 출발팀은 리조트 도착 후 휴식·저녁 식사'],
+  aso_villa:['별장 한 채 단독 사용 · 취사 불가',
+             '도착일 — 인천 출발팀은 리조트 도착 후 단일 메뉴(카츠카레 예정) 점심 식사, 오후 라운딩 / 김해 출발팀은 리조트 도착 후 휴식·저녁 식사'],
   sobo5:['별장 한 채 단독 사용 · 야마나미 호텔에서 50m · 취사 불가',
-         '도착일 — 인천 출발팀은 리조트 도착 후 단일 메뉴(카츠카레 예정) 점심 식사, 오후 라운딩 / 김해 출발팀은 리조트 도착 후 휴식·저녁 식사',
-         '정원(4인) 기준 예약 · 부득이한 사정으로 인원이 줄면 객실이 남아 있는 다른 숙소로 옮겨 드리며, 옮길 객실이 없으면 그대로 이용하시고 빈자리 1인당 1박 4,400엔 추가',
-         '전기카트 유료 사전 신청 가능 (1일 1대 2,000엔)'],
+         '도착일 — 인천 출발팀은 리조트 도착 후 단일 메뉴(카츠카레 예정) 점심 식사, 오후 라운딩 / 김해 출발팀은 리조트 도착 후 휴식·저녁 식사'],
   sobo_villa:['편백으로 지은 2인 별장 · 취사 불가',
-              '도착일 — 인천 출발팀은 리조트 도착 후 단일 메뉴(카츠카레 예정) 점심 식사, 오후 라운딩 / 김해 출발팀은 리조트 도착 후 휴식·저녁 식사',
-              '전기카트 유료 사전 신청 가능 (1일 1대 2,000엔)'],
+              '도착일 — 인천 출발팀은 리조트 도착 후 단일 메뉴(카츠카레 예정) 점심 식사, 오후 라운딩 / 김해 출발팀은 리조트 도착 후 휴식·저녁 식사'],
   dome_house:['숲 속 독채 돔형 별장 · 취사 불가',
-              '2인 1동 기준 · 부득이하게 1인이 한 동을 단독 이용하면 1박 4,400엔 추가',
-              '도착일 — 인천 출발팀은 리조트 도착 후 단일 메뉴(카츠카레 예정) 점심 식사, 오후 라운딩 / 김해 출발팀은 리조트 도착 후 휴식·저녁 식사',
-              '전기카트 유료 사전 신청 가능 (1일 1대 2,000엔)'],
+              '도착일 — 인천 출발팀은 리조트 도착 후 단일 메뉴(카츠카레 예정) 점심 식사, 오후 라운딩 / 김해 출발팀은 리조트 도착 후 휴식·저녁 식사'],
   kanji:['주중 쿠쥬고겐CC · 주말·일본공휴일 아소 야마나미CC 라운딩',
          '쿠쥬고겐CC 라운딩은 골프장 사정에 따라 아소 야마나미CC로 바뀔 수 있습니다 (예고 없이 바뀌는 경우도 있음)',
          '2027년 다음 날짜에는 쿠쥬고겐CC 라운딩이 없어 아소 야마나미CC에서 라운딩합니다 — 3월 22일(월) · 4월 29일(목) · 5월 3일(월) ~ 5일(수) · 5월 19일(수) · 7월 19일(월) ~ 22일(목) · 7월 27일(화) ~ 29일(목) · 8월 9일(월) ~ 13일(금) · 9월 20일(월) · 9월 23일(목) · 10월 11일(월) · 11월 3일(수) · 11월 23일(화)',
          '호텔 온천 이용 · 근처 아카가와 온천도 이용 가능 (입욕료 별도)',
          '조식은 숙소 · 중식은 그날 라운딩하는 골프장 · 석식은 숙소'],
-  shizunoyado:['객실은 본관 · 별채(개인온천) 두 종류 — 예약을 따로 받습니다 · 체재비 1박 본관 17,000엔 · 별채 19,000엔',
+  shizunoyado:['객실은 본관 · 별채(개인온천) 두 종류 — 예약을 따로 받습니다',
                '조식은 숙소 · 중식은 그날 라운딩하는 골프장 · 석식은 숙소 (메뉴 일부 상이)'],
   fourteen_hotel:['우선예약 기간은 7박 8일(일 출발)만 · 3박 4일(목 출발) · 4박 5일(일 출발) 일정은 상시예약 기간부터 예약',
                   '조식 매일 뷔페식 · 석식 요일 메뉴',
                   '중식 — 도착일 간편식(샌드위치) / 체류일 뷔페식 · 특정 일자에는 단품메뉴로 제공될 수 있음',
-                  '우천 시 인근 쇼핑몰(에나역 부근) 차량 안내',
-                  '4명 1팀 단위 예약은 그대로 · 추가 요금 없음 (2027 골프장 안내)',
-                  '2명 이용 시 — 다른 2인 팀과 한 조로 라운딩하는 조인 플레이 원칙 · 카트는 2팀 4명 혼합 운영 원칙 · 2인 단독 카트 희망 시 1인당 1일 2,200엔(부가세 포함) 추가(운영 상황에 따라 배정이 어려울 수 있음) · 2명은 패밀리룸(4인실) 예약 불가 — 트윈룸으로 예약',
-                  '3명 이용 시 — 패밀리룸(4인실)을 3명이 이용하면 부족한 1명분 객실 요금 1박 2,200엔 추가 · 카트 3명 탑승은 2027년부터 부족한 1명분 1일 1,320엔(부가세 포함) 추가'],
+                  '우천 시 인근 쇼핑몰(에나역 부근) 차량 안내'],
   fourteen_caravan:['우선예약 기간은 7박 8일(일 출발)만 · 3박 4일(목 출발) · 4박 5일(일 출발) 일정은 상시예약 기간부터 예약',
                     '조식 매일 뷔페식 · 석식 요일 메뉴',
-                    '중식 — 도착일 간편식(샌드위치) / 체류일 뷔페식 · 특정 일자에는 단품메뉴로 제공될 수 있음',
-                    '4명 1팀 단위 예약은 그대로 · 추가 요금 없음 (2027 골프장 안내)',
-                    '2명 이용 시 — 다른 2인 팀과 한 조로 라운딩하는 조인 플레이 원칙 · 카트는 2팀 4명 혼합 운영 원칙 · 2인 단독 카트 희망 시 1인당 1일 2,200엔(부가세 포함) 추가(운영 상황에 따라 배정이 어려울 수 있음)',
-                    '3명 이용 시 — 카트 3명 탑승은 2027년부터 부족한 1명분 카트 요금 1일 1,320엔(부가세 포함) 추가'],
-  akiba:['체재일 석식은 투어 요금에 미포함 — 벳푸 시내에서 자유롭게 식사',
-         '투숙객 전용 온천탕 무료 이용'],
-  mutsuki:['왕복 항공 · 송영 · 숙박 · 골프 · 조·중·석식이 포함된 1인 금액 — 3박 4일 1,590,000원부터 · 4박 5일 1,790,000원부터 · 항공료가 확정되는 시점에 최종 금액 확정',
-           '다다미 2인 1실 · 투숙객 전용 온천탕 무료 이용',
+                    '중식 — 도착일 간편식(샌드위치) / 체류일 뷔페식 · 특정 일자에는 단품메뉴로 제공될 수 있음'],
+  akiba:[],   // 석식 미포함 · 온천탕 무료는 요금 상자(PRICE_INFO)로 옮겼다
+  mutsuki:['다다미 2인 1실',
            '중식은 클럽하우스 식사(식사 보조금 1,100엔 지원)',
            '료칸에서 벳푸CC까지 차로 약 25분 · 오기야마CC까지 차로 약 5분(편도)',
            '객실이 적어 조기 마감될 수 있습니다'],
   trial:['2026년 12월 17일부터 운영 · 금 → 월 3박 · 월 → 금 4박',
-         '왕복 항공 · 송영 · 숙박 · 골프 · 조·중·석식이 포함된 1인 금액 — 3박 4일 1,350,000원부터 · 4박 5일 1,430,000원부터 · 항공료가 확정되는 시점에 최종 금액 확정',
          '2인 1실 · 리조트에서 남아소 트라이얼CC까지 차로 약 20분(편도)',
          '중식은 클럽하우스 식사 · 일부 비용 지원(추후 안내)'],
   kumamoto_city:['워싱턴호텔 · 아마넥호텔 등 동급 호텔 배정 · 2인 1실',
-                 '왕복 항공 · 송영 · 숙박 · 골프 · 조·중식이 포함된 1인 금액 — 3박 4일 1,250,000원부터 · 4박 5일 1,290,000원부터 · 항공료가 확정되는 시점에 최종 금액 확정',
                  '골프장은 그랜드챔피언CC · 그린힐CC · 츄오(중앙)CC 외 동급 골프장 중 배정 · 호텔에서 차로 약 40~50분(편도)',
-                 '중식은 클럽하우스 식사(식사 보조금 1,000~1,100엔 지원)',
-                 '석식은 투어 요금에 미포함 — 구마모토 시내에서 자유롭게 식사'],
-  shirosato:['주중·주말·일본공휴일 모두 18홀 · 9홀 추가 시 현지 추가 요금 발생',
-             '조식 뷔페 · 중식 메인+뷔페 · 석식 요일별 세트메뉴',
-             '2인 1실 기준 · 2인 플레이 시 2백 차지 추가 요금 현지 발생'],
-  fukuroda:['주중·주말·일본공휴일 모두 18홀 · 9홀 추가 시 현지 추가 요금 발생',
+                 '중식은 클럽하우스 식사(식사 보조금 1,000~1,100엔 지원)'],
+  shirosato:['주중·주말·일본공휴일 모두 18홀',
+             '조식 뷔페 · 중식 메인+뷔페 · 석식 요일별 세트메뉴'],
+  fukuroda:['주중·주말·일본공휴일 모두 18홀',
             '조식 뷔페 · 중식 메인+뷔페 · 석식 요일별 세트메뉴',
-            '2인 플레이 시 2백 차지 추가 요금 현지 발생',
             '2027 시즌 재개 상품',
             '골프장 안 호텔 · 2인 1실'],
   sugadaira_onsen:['2027 운영 기간 5월 11일 ~ 10월 27일(숙박일자 기준) · 화 · 목 출발 7박 · 14박',
                    '숙소는 2026년과 같은 스가다이라 고원 온천호텔 · 2인 1실 · 온천 시설 이용 · 골프장까지 차로 약 15분',
-                   '조식 · 중식 · 석식 클럽하우스 · 도착일 중식은 기내식 대체',
-                   '왕복 항공 · 송영 · 숙박 · 골프 · 식사가 포함된 1인 금액 — 7박 8일 1,900,000원부터 · 14박 15일 3,100,000원부터'],
+                   '조식 · 중식 · 석식 클럽하우스 · 도착일 중식은 기내식 대체'],
   sugadaira_mansion:['2027 운영 기간 7월 22일 ~ 9월 2일(숙박일자 기준) · 화 · 목 출발 7박 · 14박',
                    '숙소는 2026년과 같은 스가다이라 맨션(레지던스형) · 2인 1실 · 골프장까지 차로 약 25분',
-                   '조식 · 중식 · 석식 클럽하우스 · 도착일 중식은 기내식 대체',
-                   '왕복 항공 · 송영 · 숙박 · 골프 · 식사가 포함된 1인 금액 — 7박 8일 1,900,000원부터 · 14박 15일 3,100,000원부터'],
+                   '조식 · 중식 · 석식 클럽하우스 · 도착일 중식은 기내식 대체'],
   miyazaki_kuko5:['골프장 안 국제공항CC 호텔 5박 · 2인 1실 · 국제공항CC 라운딩 4회(월~목)',
                   '조식 매일 호텔식 · 중식 불포함 · 석식 월~목 호텔식 (도착일은 크로스몰 개별 식사)',
-                  '2027년 3월 28일(일) ~ 11월 28일(일) 출발 · 9월 24일 ~ 10월 6일(미야자키 국민체육대회 기간)에도 이 일정은 운영 (석식 포함 · 중식 불포함)',
-                  '단독 사용 시 1박 25,000원 추가 · 2인 플레이 시 주말·일본공휴일 2백 차지 (국제공항CC 20,000원)'],
+                  '2027년 3월 28일(일) ~ 11월 28일(일) 출발 · 9월 24일 ~ 10월 6일(미야자키 국민체육대회 기간)에도 이 일정은 운영 (석식 포함 · 중식 불포함)'],
   miyazaki_kuko:['골프장 안 국제공항CC 호텔 2박(일·월) + 미야자키 시내 호텔(선프라자호텔 또는 메인호텔) 3박(화~목) · 2인 1실',
                  '조식 매일 호텔식 · 중식은 레인보우CC 라운딩일(수·목) 클럽식, 국제공항CC 라운딩일(월·화)은 불포함 · 석식 불포함 (도착일은 크로스몰 개별 식사)',
-                 '2027년 3월 28일(일) ~ 11월 28일(일) 출발 · 제외 출발일 4월 25일 · 5월 2일 · 8월 8일 · 9월 26일 · 10월 3일 · 10월 17일(이 날짜는 ① 국제공항CC 호텔 5박 일정으로)',
-                 '단독 사용 시 1박 25,000원 추가 · 2인 플레이 시 주말·일본공휴일 2백 차지 (국제공항CC 20,000원 · 레인보우CC 10,000원)']
+                 '2027년 3월 28일(일) ~ 11월 28일(일) 출발 · 제외 출발일 4월 25일 · 5월 2일 · 8월 8일 · 9월 26일 · 10월 3일 · 10월 17일(이 날짜는 ① 국제공항CC 호텔 5박 일정으로)']
 };
 // 2027 자선 골프 대회(2026-10-06 · Min · 날짜는 2026-10-08 「27년 10월 6일 수요일로 확정」) — 구마모토(아소 야마나미CC) 상품 전부의 체크 항목 끝에 같은 줄
 const CHARITY_NOTE = '2027년 10월 6일(수)은 야마나미 자선 골프 대회 — 이 날이 포함된 일정은 10월 6일(수)이 라운딩 대신 관광 또는 쇼핑으로 대체될 수 있습니다';
 ['yamanami','aso_villa','sobo5','sobo_villa','dome_house','kanji','shizunoyado'].forEach(function(k){ CHECKS[k].push(CHARITY_NOTE); });
+
+// 요금 상자(2026-12-08 · Min 「reserve에도 요금 같은 방식으로」 → 「조건도 같이 취합」 → 「강조하면 홍보의 효과」) — /2027/ 숙소 카드의 요금 상자와 같은 내용.
+//   금액 줄은 RES(t · tWe · s · pkg)와 ROOMS(add)에서 만들고, 여기에는 혜택(perk) · 포함 내역(sub) · 조건(cond)만 적는다. 같은 줄을 CHECKS 에 또 적지 않는다.
+const ODD_NOTE = '싱글룸이 없어 2인 1실 기준 · 부득이하게 1인이 단독 사용하면 1박 4,400엔 추가';
+const CART_NOTE = '라운딩 전기카트는 유료 사전 신청(1일 1대 2,000엔)';
+const shrinkNote = (cap,fee)=>`정원(${cap}) 기준으로 예약 · 부득이하게 인원이 줄면 객실이 남아 있는 다른 숙소로 옮겨 드립니다(숙소 · 요금은 담당자 안내) · 옮길 객실이 없으면 그대로 이용하시며 빈자리 1인당 1박 ${fee}엔 추가`;
+const HOLE_NOTE = '9홀 추가 · 2인 플레이(2백 차지) 시 현지에서 추가 요금이 발생합니다';
+const PKG_LATE = '항공료가 확정되는 시점에 최종 금액이 확정됩니다';
+const PRICE_INFO = {
+  yamanami:   {cond:['싱글룸 요청 시 1박 · 1인당 2,200엔 추가', CART_NOTE]},
+  aso_villa:  {perk:'일본 쇼츄 시로(쌀) · 쿠로키리시마(고구마) 중 1병 서비스 · 체재일 동안 라운딩 전기카트 무료',
+               cond:['주류는 현지 사정에 따라 다른 종류로 제공될 수 있습니다', shrinkNote('8인','5,500')]},
+  sobo5:      {cond:[shrinkNote('4인','4,400'), CART_NOTE]},
+  sobo_villa: {cond:[ODD_NOTE.replace('2인 1실','2인 1동'), CART_NOTE]},
+  dome_house: {cond:[ODD_NOTE.replace('2인 1실','2인 1동'), CART_NOTE]},
+  kanji:      {cond:[ODD_NOTE]},
+  shizunoyado:{cond:['본관과 별채는 예약을 따로 받습니다', ODD_NOTE]},
+  fourteen_hotel:{perk:'4명 1팀 단위 예약은 추가 요금 없음',
+               cond:['2명 — 다른 2인 팀과 한 조로 라운딩하는 조인 플레이가 원칙 · 카트는 2팀 4명 혼합 카트가 원칙이며 2인 단독 카트를 원하시면 1인당 1일 2,200엔(부가세 포함) 추가(운영 상황에 따라 배정이 어려울 수 있음) · 2명은 패밀리룸(4인실)을 예약하실 수 없습니다 — 트윈룸으로 예약',
+                     '3명 — 패밀리룸(4인실)을 3명이 이용하시면 부족한 1명분 객실 요금 1박 2,200엔 추가 · 카트 3명 탑승 시 2027년부터 부족한 1명분 1일 1,320엔(부가세 포함) 추가']},
+  fourteen_caravan:{perk:'4명 1팀 단위 예약은 추가 요금 없음',
+               cond:['2명 — 다른 2인 팀과 한 조로 라운딩하는 조인 플레이가 원칙 · 카트는 2팀 4명 혼합 카트가 원칙이며 2인 단독 카트를 원하시면 1인당 1일 2,200엔(부가세 포함) 추가(운영 상황에 따라 배정이 어려울 수 있음)',
+                     '3명 — 카트 3명 탑승 시 2027년부터 부족한 1명분 카트 요금 1일 1,320엔(부가세 포함) 추가']},
+  akiba:      {perk:'투숙객 전용 온천탕 무료 이용', cond:['체재일 석식은 투어 요금에 포함되지 않아 벳푸 시내에서 자유롭게 식사하실 수 있습니다']},
+  mutsuki:    {perk:'투숙객 전용 온천탕 무료 이용', sub:'왕복 항공 · 송영 · 숙박(2인 1실) · 골프 · 조식 · 중식 · 석식이 포함된 1인 금액 · '+PKG_LATE},
+  trial:      {sub:'왕복 항공 · 송영 · 숙박(2인 1실) · 골프 · 조식 · 중식 · 석식이 포함된 1인 금액 · '+PKG_LATE},
+  kumamoto_city:{sub:'왕복 항공 · 송영 · 숙박(2인 1실) · 골프 · 조식 · 중식이 포함된 1인 금액 · '+PKG_LATE,
+               cond:['석식은 투어 요금에 포함되지 않아 구마모토 시내에서 자유롭게 식사하실 수 있습니다']},
+  shirosato:  {cond:['싱글룸이 없어 2인 1실 기준 · 부득이하게 단독 사용 시 1박당 2,200엔 추가', HOLE_NOTE]},
+  fukuroda:   {cond:[HOLE_NOTE]},
+  sugadaira_onsen:  {sub:'왕복 항공 · 송영 · 숙박(2인 1실) · 골프 · 조식 · 중식 · 석식이 포함된 1인 금액'},
+  sugadaira_mansion:{sub:'왕복 항공 · 송영 · 숙박(2인 1실) · 골프 · 조식 · 중식 · 석식이 포함된 1인 금액'},
+  miyazaki_kuko5:{cond:['단독 사용 시 1박당 25,000원 추가', '2인 플레이 시 주말·일본 공휴일에 한해 2백 차지(국제공항CC 1인 20,000원)']},
+  miyazaki_kuko: {cond:['단독 사용 시 1박당 25,000원 추가', '2인 플레이 시 주말·일본 공휴일에 한해 2백 차지(국제공항CC 1인 20,000원 · 레인보우CC 1인 10,000원)']}
+};
+const yen = n=>n.toLocaleString()+'엔', won = n=>n.toLocaleString()+'원';
+function priceRows(k){
+  const r=RES[k]||{}, rows=[];
+  if(r.pkg){
+    rows.push(['투어 요금', Object.keys(r.pkg).map(Number).sort((a,b)=>a-b)
+      .map(n=>`<span class="nw">${n}박 ${n+1}일 <b>${won(r.pkg[n])}부터</b></span>`).join(' · ')]);
+    return rows;
+  }
+  if(!r.t) return rows;
+  const adds=roomsOf(k).filter(x=>x.add);
+  let v;
+  if(r.tWe) v=`<span class="nw">주중(월 → 금) <b>${yen(r.t)}</b></span> · <span class="nw">주말(금 → 월) <b>${yen(r.tWe)}</b></span>`;
+  else if(adds.length) v=roomsOf(k).map(x=>`<span class="nw">${x.n}${x.d&&x.add?'('+x.d+')':''} <b>${yen(r.t+(x.add||0))}</b></span>`).join(' · ');
+  else v=`<b>${yen(r.t)}</b>`;
+  rows.push(['1박 체재비', v]);
+  if(r.s) rows.push(['왕복 송영비', `<span class="nw">1인 <b>${yen(r.s)}</b></span>`]);
+  return rows;
+}
+function priceBoxHtml(k){
+  const rows=priceRows(k); if(!rows.length) return '';
+  const I=PRICE_INFO[k]||{};
+  const sub = I.sub || (RES[k]&&RES[k].t ? '체재비는 숙박 · 식사 · 라운딩이 포함된 1인 1박 금액입니다' : '');
+  return rows.map(([a,b])=>`<div class="pb-row"><span class="pb-k">${a}</span><span class="pb-v">${b}</span></div>`).join('')
+    + (I.perk?`<div class="pb-perk"><span class="pk">혜택</span><span>${I.perk}</span></div>`:'')
+    + (sub?`<div class="pb-sub">${sub}</div>`:'')
+    + ((I.cond||[]).length?`<div class="pb-cond">${I.cond.map(c=>`<div>※ ${c}</div>`).join('')}</div>`:'');
+}
+function priceShort(k){   // 목록 카드 한 줄 — 가장 짧은 일정의 「부터」 금액 · 또는 1박 체재비(룸타입·요일로 다르면 범위)
+  const r=RES[k]||{};
+  if(r.pkg){ const n=Math.min(...Object.keys(r.pkg).map(Number)); return `${n}박 ${n+1}일 <b>${won(r.pkg[n])}부터</b>`; }
+  if(!r.t) return '';
+  const hi=Math.max(r.tWe||0, ...roomsOf(k).map(x=>r.t+(x.add||0)));
+  return `1박 체재비 <b>${yen(r.t)}${hi>r.t?' ~ '+yen(hi):''}</b>`;
+}
 
 const pv = { key:null, durIdx:0, y:2027, m:3, date:null, room:null, people:MIN_PEOPLE, wait:false };
 
@@ -1549,6 +1611,9 @@ function renderPv(){
   const tags=(TAGS[pv.key]||[]).map(t=>`<span class="tag">#${t}</span>`).join(' ');
   document.getElementById('pvTitle').innerHTML =
     `<span class="rg">[${country}] ${area}${vn?' · '+vn.v:''}</span> ${it.n}${nights?' '+nights+'박':''} ${tags}`;
+  // 요금 상자(금액 · 혜택 · 조건) — 체크 항목 위
+  const pb=document.getElementById('pvPriceBox'), pbh=priceBoxHtml(pv.key);
+  pb.innerHTML=pbh; pb.hidden=!pbh;
   // 체크 항목
   const cks=[...CHECKS._base, ...(CHECKS[pv.key]||[]), ...priorityNotes(pv.key)];
   document.getElementById('pvChecks').innerHTML = cks.map(c=>`<li><span class="ck">✓</span>${c}</li>`).join('');

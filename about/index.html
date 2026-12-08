@@ -615,6 +615,11 @@
   .tour-price .tp-k { flex: none; min-width: 76px; font-size: 12px; font-weight: 700; color: #8a6a35; }
   .tour-price .tp-v { flex: 1 1 auto; min-width: 0; }
   .tour-price b { color: #1a2740; font-weight: 700; }
+  .tour-price .tp-perk { margin-top: 7px; display: flex; align-items: baseline; gap: 8px; font-size: 12.5px; font-weight: 700; color: #1a2740; line-height: 1.5; }
+  .tour-price .tp-perk .pk { flex: none; padding: 1px 8px; border-radius: 999px; background: #8a6a35; color: #fff; font-size: 11px; font-weight: 700; }
+  .tour-price .tp-cond { margin-top: 7px; padding-top: 6px; border-top: 1px dashed #e0e4ec; font-size: 11.5px; color: #6a7a92; line-height: 1.5; }
+  .tour-price .tp-cond > div { padding-left: 1.1em; text-indent: -1.1em; }
+  .tour-price .tp-cond > div + div { margin-top: 3px; }
   .tour-price .tp-sub { margin-top: 5px; padding-top: 5px; border-top: 1px dashed #e0e4ec; font-size: 11.5px; color: #6a7a92; line-height: 1.5; }
   .tour-airport {
     margin-bottom: 8px;
@@ -1900,7 +1905,7 @@
         <div class="tour-row"><span class="tr-period">4박 5일 (일→목)</span></div>
         <div class="tour-row"><span class="tr-period">7박 8일 (수→수)</span></div>
         <div class="tour-rounding"><span class="tr-icon">⛳</span>아소 야마나미CC 27홀 · 주중 18홀 + 9홀 서비스 라운딩 · 주말·공휴일 18홀</div>
-        <div class="tour-price"><div class="tp"><span class="tp-k">1박 체재비</span><span class="tp-v"><span class="nw">야마나미 호텔 <b>15,000엔</b></span> · <span class="nw">아소 프레스티지 <b>18,000엔</b></span> · <span class="nw">그 밖의 독채 숙소 <b>15,000엔</b></span></span></div><div class="tp"><span class="tp-k">왕복 송영비</span><span class="tp-v"><span class="nw">1인 <b>6,000엔</b></span></span></div><div class="tp-sub">체재비는 숙박 · 식사 · 라운딩이 포함된 금액 · 야마나미 호텔 싱글룸 요청 시 1박 · 1인당 2,200엔 추가</div></div>
+        <div class="tour-price"><div class="tp"><span class="tp-k">1박 체재비</span><span class="tp-v"><span class="nw">야마나미 호텔 <b>15,000엔</b></span> · <span class="nw">아소 프레스티지 <b>18,000엔</b></span> · <span class="nw">그 밖의 독채 숙소 <b>15,000엔</b></span></span></div><div class="tp"><span class="tp-k">왕복 송영비</span><span class="tp-v"><span class="nw">1인 <b>6,000엔</b></span></span></div><div class="tp-sub">체재비는 숙박 · 식사 · 라운딩이 포함된 금액</div><div class="tp-perk"><span class="pk">혜택</span><span>아소 프레스티지 — 일본 쇼츄 1병 서비스 · 라운딩 전기카트 무료</span></div><div class="tp-cond"><div>※ 야마나미 호텔 싱글룸 요청 시 <span class="nw">1박 · 1인당 2,200엔</span> 추가</div><div>※ 히노키 스테이 · 돔스테이 · 쿠쥬 프라이빗 타운은 2인 1동 기준 · 부득이하게 1인이 단독 사용하면 <span class="nw">1박 4,400엔</span> 추가</div><div>※ 소보 테라스(4인) · 아소 프레스티지(8인)는 정원 기준 예약 · 인원이 줄면 객실이 남아 있는 다른 숙소로 옮겨 드리며, 옮길 객실이 없으면 그대로 이용하시고 빈자리 <span class="nw">1인당 1박 4,400엔</span>(아소 프레스티지 <span class="nw">5,500엔</span>) 추가</div></div></div>
       </div>
       <div class="facility-card has-tour">
         <div class="name-en">The Guernsey Hotel &amp; Resort</div>
@@ -1914,7 +1919,7 @@
         <div class="tour-row"><span class="tr-period">4박 5일 (일→목)</span></div>
         <div class="tour-row"><span class="tr-period">7박 8일 (목→목)</span></div>
         <div class="tour-rounding"><span class="tr-icon">⛳</span>쿠쥬고겐CC · 아소 야마나미CC (2색 골프)</div>
-        <div class="tour-price"><div class="tp"><span class="tp-k">1박 체재비</span><span class="tp-v"><b>17,000엔</b></span></div><div class="tp"><span class="tp-k">왕복 송영비</span><span class="tp-v"><span class="nw">1인 <b>6,000엔</b></span></span></div></div>
+        <div class="tour-price"><div class="tp"><span class="tp-k">1박 체재비</span><span class="tp-v"><b>17,000엔</b></span></div><div class="tp"><span class="tp-k">왕복 송영비</span><span class="tp-v"><span class="nw">1인 <b>6,000엔</b></span></span></div><div class="tp-cond"><div>※ 싱글룸이 없어 2인 1실 기준 · 부득이하게 1인이 단독 사용하면 <span class="nw">1박 4,400엔</span> 추가</div></div></div>
       </div>
       <div class="facility-card has-tour">
         <div class="name-en">Shizunoyado Ryokan</div>
@@ -1929,7 +1934,7 @@
         <div class="tour-row"><span class="tr-period">7박 8일 (목→목)</span></div>
         <div class="tour-rounding"><span class="tr-icon">⛳</span>아소 야마나미CC 27홀 · 주중 18홀 + 9홀 서비스 라운딩 · 주말·공휴일 18홀</div>
         <div class="tour-rounding"><span class="tr-icon">♨</span>본관 · 개인온천이 있는 별채 — 예약을 따로 받습니다</div>
-        <div class="tour-price"><div class="tp"><span class="tp-k">1박 체재비</span><span class="tp-v"><span class="nw">본관 <b>17,000엔</b></span> · <span class="nw">별채(개인온천) <b>19,000엔</b></span></span></div><div class="tp"><span class="tp-k">왕복 송영비</span><span class="tp-v"><span class="nw">1인 <b>6,000엔</b></span></span></div></div>
+        <div class="tour-price"><div class="tp"><span class="tp-k">1박 체재비</span><span class="tp-v"><span class="nw">본관 <b>17,000엔</b></span> · <span class="nw">별채(개인온천) <b>19,000엔</b></span></span></div><div class="tp"><span class="tp-k">왕복 송영비</span><span class="tp-v"><span class="nw">1인 <b>6,000엔</b></span></span></div><div class="tp-cond"><div>※ 싱글룸이 없어 2인 1실 기준 · 부득이하게 1인이 단독 사용하면 <span class="nw">1박 4,400엔</span> 추가</div></div></div>
       </div>
       <div class="facility-card has-tour">
         <div class="name-en">Trial Golf &amp; Resort Aso Course</div>
@@ -1983,11 +1988,7 @@
         <div class="tour-airport"><span class="ta-icon">🚌</span><strong>이동 시간</strong> · 나고야 중부국제공항 → 골프장 <span class="nw">약&nbsp;1시간&nbsp;40분</span></div>
         <div class="tour-row"><span class="tr-period">7박 8일 (일→일)</span></div>
         <div class="tour-rounding"><span class="tr-icon">⛳</span>포틴힐즈CC · 주중 18홀 + 9홀 서비스 라운딩 · 주말·공휴일 18홀</div>
-        <div class="tour-price"><div class="tp"><span class="tp-k">1박 체재비</span><span class="tp-v"><b>15,000엔</b></span></div><div class="tp"><span class="tp-k">왕복 송영비</span><span class="tp-v"><span class="nw">1인 <b>12,000엔</b></span></span></div></div>
-      </div>
-      <div class="region-note-small">
-        <span class="rn-label">💴 2명 · 3명 이용 시</span>
-        <span>2명 이용은 다른 2인 팀과 한 조로 라운딩하는 조인 플레이 · 2팀 4명 혼합 카트가 원칙(2인 단독 카트 희망 시 <span style="white-space:nowrap">1인당 1일 2,200엔</span> 추가 · 운영 상황에 따라 어려울 수 있음) · 2명은 패밀리룸(4인실) 예약 불가(트윈룸으로) · 패밀리룸 3명 이용은 부족한 1명분 객실 요금 <span style="white-space:nowrap">1박 2,200엔</span> 추가 · 카트 3명 탑승은 2027년부터 부족한 1명분 <span style="white-space:nowrap">1일 1,320엔</span>(부가세 포함) 추가 · 4명 1팀 단위 예약은 그대로 · 추가 요금 없음</span>
+        <div class="tour-price"><div class="tp"><span class="tp-k">1박 체재비</span><span class="tp-v"><b>15,000엔</b></span></div><div class="tp"><span class="tp-k">왕복 송영비</span><span class="tp-v"><span class="nw">1인 <b>12,000엔</b></span></span></div><div class="tp-perk"><span class="pk">혜택</span><span>4명 1팀 단위 예약은 추가 요금 없음</span></div><div class="tp-cond"><div>※ 2명 — 다른 2인 팀과 한 조로 라운딩하는 조인 플레이 · 2팀 4명 혼합 카트가 원칙(2인 단독 카트 희망 시 <span class="nw">1인당 1일 2,200엔</span> 추가 · 운영 상황에 따라 어려울 수 있음) · 패밀리룸(4인실) 예약 불가(트윈룸으로)</div><div>※ 3명 — 패밀리룸 이용 시 부족한 1명분 객실 요금 <span class="nw">1박 2,200엔</span> 추가 · 카트 3명 탑승은 2027년부터 부족한 1명분 <span class="nw">1일 1,320엔</span>(부가세 포함) 추가</div></div></div>
       </div>
     </div>
 
@@ -2032,16 +2033,12 @@
         <div class="tour-airport"><span class="ta-icon">✈</span><strong>출발 공항</strong> · 인천 · 김해</div>
         <div class="tour-airport"><span class="ta-icon">🚌</span><strong>이동 시간</strong> · 나리타 공항 → 골프장 <span class="nw">약&nbsp;1시간&nbsp;30분</span></div>
         <div class="tour-row"><span class="tr-period">6박 7일 (일→토)</span></div>
-        <div class="tour-rounding"><span class="tr-icon">⛳</span>시로사토CC 주중·주말 모두 18홀 · 9홀 추가 시 현지에서 추가 비용</div>
-        <div class="tour-price"><div class="tp"><span class="tp-k">1박 체재비</span><span class="tp-v"><b>16,000엔</b></span></div><div class="tp"><span class="tp-k">왕복 송영비</span><span class="tp-v"><span class="nw">1인 <b>12,000엔</b></span></span></div></div>
+        <div class="tour-rounding"><span class="tr-icon">⛳</span>시로사토CC 주중·주말 모두 18홀</div>
+        <div class="tour-price"><div class="tp"><span class="tp-k">1박 체재비</span><span class="tp-v"><b>16,000엔</b></span></div><div class="tp"><span class="tp-k">왕복 송영비</span><span class="tp-v"><span class="nw">1인 <b>12,000엔</b></span></span></div><div class="tp-cond"><div>※ 싱글룸이 없어 2인 1실 기준 · 부득이하게 단독 사용 시 <span class="nw">1박당 2,200엔</span> 추가</div><div>※ 9홀 추가 · 2인 플레이(2백 차지) 시 현지에서 추가 요금이 발생합니다</div></div></div>
       </div>
       <div class="region-note-small">
         <span class="rn-label">🏡 숙소</span>
         <span>시로사토CC 호텔 · 골프장 안 숙소 · <span style="white-space:nowrap">2인 1실</span></span>
-      </div>
-      <div class="region-note-small">
-        <span class="rn-label">💴 현지 추가 요금</span>
-        <span>9홀 추가 · 2인 플레이(2백 차지) 시 현지에서 추가 요금이 발생합니다</span>
       </div>
       <div class="facility-card has-tour">
         <div class="name-en">Fukurodanotaki Country Club</div>
@@ -2052,16 +2049,12 @@
         <div class="tour-airport"><span class="ta-icon">✈</span><strong>출발 공항</strong> · 인천 · 김해</div>
         <div class="tour-airport"><span class="ta-icon">🚌</span><strong>이동 시간</strong> · 나리타 공항 → 골프장 <span class="nw">약&nbsp;2시간&nbsp;30분</span></div>
         <div class="tour-row"><span class="tr-period">7박 8일 (월→월)</span></div>
-        <div class="tour-rounding"><span class="tr-icon">⛳</span>후쿠로다노타키CC 주중·주말 모두 18홀 (2027 시즌 재개) · 9홀 추가 시 현지에서 추가 비용</div>
-        <div class="tour-price"><div class="tp"><span class="tp-k">1박 체재비</span><span class="tp-v"><b>16,000엔</b></span></div><div class="tp"><span class="tp-k">왕복 송영비</span><span class="tp-v"><span class="nw">1인 <b>12,000엔</b></span></span></div></div>
+        <div class="tour-rounding"><span class="tr-icon">⛳</span>후쿠로다노타키CC 주중·주말 모두 18홀 (2027 시즌 재개)</div>
+        <div class="tour-price"><div class="tp"><span class="tp-k">1박 체재비</span><span class="tp-v"><b>16,000엔</b></span></div><div class="tp"><span class="tp-k">왕복 송영비</span><span class="tp-v"><span class="nw">1인 <b>12,000엔</b></span></span></div><div class="tp-cond"><div>※ 9홀 추가 · 2인 플레이(2백 차지) 시 현지에서 추가 요금이 발생합니다</div></div></div>
       </div>
       <div class="region-note-small">
         <span class="rn-label">🏡 숙소</span>
         <span>후쿠로다노타키CC 호텔 · 골프장 안 숙소 · <span style="white-space:nowrap">2인 1실</span></span>
-      </div>
-      <div class="region-note-small">
-        <span class="rn-label">💴 현지 추가 요금</span>
-        <span>9홀 추가 · 2인 플레이(2백 차지) 시 현지에서 추가 요금이 발생합니다</span>
       </div>
     </div>
 
@@ -2081,7 +2074,7 @@
         <div class="tour-row"><span class="tr-period">3박 4일 (금→월)</span></div>
         <div class="tour-row"><span class="tr-period">4박 5일 (월→금)</span></div>
         <div class="tour-rounding"><span class="tr-icon">⛳</span>벳푸CC · 오기야마CC (18홀)</div>
-        <div class="tour-price"><div class="tp"><span class="tp-k">1박 체재비</span><span class="tp-v"><span class="nw">주중(월 → 금) <b>15,000엔</b></span> · <span class="nw">주말(금 → 월) <b>18,000엔</b></span></span></div><div class="tp"><span class="tp-k">왕복 송영비</span><span class="tp-v"><span class="nw">1인 <b>12,000엔</b></span></span></div></div>
+        <div class="tour-price"><div class="tp"><span class="tp-k">1박 체재비</span><span class="tp-v"><span class="nw">주중(월 → 금) <b>15,000엔</b></span> · <span class="nw">주말(금 → 월) <b>18,000엔</b></span></span></div><div class="tp"><span class="tp-k">왕복 송영비</span><span class="tp-v"><span class="nw">1인 <b>12,000엔</b></span></span></div><div class="tp-perk"><span class="pk">혜택</span><span>투숙객 전용 온천탕 무료 이용</span></div><div class="tp-cond"><div>※ 체재일 석식은 투어 요금에 포함되지 않아 벳푸 시내에서 자유롭게 식사</div></div></div>
       </div>
       <div class="facility-card has-tour">
         <div class="name-en">Mutsuki Ryokan</div>
@@ -2094,7 +2087,7 @@
         <div class="tour-row"><span class="tr-period">3박 4일 (금→월)</span></div>
         <div class="tour-row"><span class="tr-period">4박 5일 (월→금)</span></div>
         <div class="tour-rounding"><span class="tr-icon">⛳</span>벳푸CC · 오기야마CC (18홀)</div>
-        <div class="tour-price"><div class="tp"><span class="tp-k">투어 요금</span><span class="tp-v"><span class="nw">3박 4일 <b>1,590,000원부터</b></span> · <span class="nw">4박 5일 <b>1,790,000원부터</b></span></span></div><div class="tp-sub">왕복 항공 · 송영 · 숙박(2인 1실) · 골프 · 조식 · 중식 · 석식이 포함된 1인 금액 · 항공료가 확정되는 시점에 최종 금액이 확정됩니다</div></div>
+        <div class="tour-price"><div class="tp"><span class="tp-k">투어 요금</span><span class="tp-v"><span class="nw">3박 4일 <b>1,590,000원부터</b></span> · <span class="nw">4박 5일 <b>1,790,000원부터</b></span></span></div><div class="tp-sub">왕복 항공 · 송영 · 숙박(2인 1실) · 골프 · 조식 · 중식 · 석식이 포함된 1인 금액 · 항공료가 확정되는 시점에 최종 금액이 확정됩니다</div><div class="tp-perk"><span class="pk">혜택</span><span>투숙객 전용 온천탕 무료 이용</span></div></div>
       </div>
       <div class="region-note-small">
         <span class="rn-label">📌 2027</span>
@@ -2121,7 +2114,7 @@
         <div class="tour-airport"><span class="ta-icon">🚌</span><strong>이동 시간</strong> · 미야자키 공항 → 국제공항CC <span class="nw">약&nbsp;30분</span></div>
         <div class="tour-row"><span class="tr-period">5박 6일 (일→금)</span></div>
         <div class="tour-rounding"><span class="tr-icon">⛳</span>① 국제공항CC 4회 / ② 국제공항CC 2회 · 레인보우CC 2회 · 18홀 + 9홀 서비스 라운딩 · 출·귀국일 라운딩 없음</div>
-        <div class="tour-price"><div class="tp"><span class="tp-k">1박 체재비</span><span class="tp-v"><b>17,000엔</b></span></div><div class="tp"><span class="tp-k">왕복 송영비</span><span class="tp-v"><span class="nw">1인 <b>5,000엔</b></span></span></div></div>
+        <div class="tour-price"><div class="tp"><span class="tp-k">1박 체재비</span><span class="tp-v"><b>17,000엔</b></span></div><div class="tp"><span class="tp-k">왕복 송영비</span><span class="tp-v"><span class="nw">1인 <b>5,000엔</b></span></span></div><div class="tp-cond"><div>※ 단독 사용 시 <span class="nw">1박당 25,000원</span> 추가</div><div>※ 2인 플레이 시 주말·일본 공휴일에 한해 2백 차지(국제공항CC 1인 20,000원 · 레인보우CC 1인 10,000원)</div></div></div>
       </div>
       <div class="region-note-small">
         <span class="rn-label">🏡 숙소</span>
