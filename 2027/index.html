@@ -309,6 +309,14 @@
   .lg-price b{color:var(--ink);font-weight:800}
   .lg-price .nw{white-space:nowrap}
   .lg-price .lp-sub{margin-top:5px;padding-top:5px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--ink-soft);line-height:1.5}
+  /* 혜택(올리브 · 홍보) · 조건(※ · 추가요금 · 불포함)도 같은 상자에(2026-12-08 · Min 「조건도 같이 취합」 · 「강조하면 홍보의 효과」) — 빨강(.must)은 늘리지 않는다 */
+  .lg-price .lp-perk{margin-top:7px;display:flex;align-items:baseline;gap:8px;font-size:13.5px;font-weight:700;color:var(--olive-deep);line-height:1.5}
+  .lg-price .lp-perk .pk{flex:none;padding:1px 9px;border-radius:999px;background:var(--olive-deep);color:#fff;font-size:11.5px;font-weight:800;letter-spacing:.02em}
+  .lg-price .lp-perk b{color:var(--olive-deep)}
+  .lg-price .lp-cond{margin-top:7px;padding-top:6px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--ink-soft);line-height:1.5}
+  .lg-price .lp-cond > div{padding-left:1.1em;text-indent:-1.1em}
+  .lg-price .lp-cond > div + div{margin-top:3px}
+  .lg-price .lp-cond b{font-weight:700}
 
   /* ── 유의사항 ── */
   ul.notes{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px}
@@ -820,27 +828,27 @@
       <li data-lg="prestige" id="lg-prestige">
         <div class="lg-name">아소 프레스티지 <span class="lg-jp">ASO PRESTIGE · 4 Suites</span></div>
         <div class="lg-desc"><span class="lg-later">상시예약 기간 오픈</span> 아소 코스 속, 오붓하게 소중한 분들과 함께 머무는 <b>8인&nbsp;별장</b> · 1동 · 야마나미 호텔에서 250m · 호텔 이동용 카트&nbsp;제공 · 취사&nbsp;불가 · <b>우선예약 기간에는 접수하지 않으며 상시예약 기간(11월&nbsp;30일(월) 오전&nbsp;10시 오픈)부터 예약하실 수 있습니다</b></div>
-          <div class="lg-price"><div class="lp"><span class="lp-k">1박 체재비</span><span class="lp-v"><b>18,000엔</b></span></div><div class="lp-sub"><b>주류</b> 일본 쇼츄(焼酎) <b>시로(쌀) · 쿠로키리시마(고구마)</b> 중 1병 서비스 · <b>전기카트</b> 체재일 동안 무료 제공 혜택<br>주류는 현지 사정에 따라 다른 종류의 주류로 제공될 수 있습니다.</div></div>
+          <div class="lg-price"><div class="lp"><span class="lp-k">1박 체재비</span><span class="lp-v"><b>18,000엔</b></span></div><div class="lp-perk"><span class="pk">혜택</span><span>일본 쇼츄 <b>시로(쌀) · 쿠로키리시마(고구마)</b> 중 <b>1병 서비스</b> · 체재일 동안 <b>라운딩 전기카트 무료</b></span></div><div class="lp-cond"><div>※ 주류는 현지 사정에 따라 다른 종류로 제공될 수 있습니다</div><div>※ <b>정원(8인) 기준</b>으로 예약 · 부득이하게 인원이 줄면 객실이 남아 있는 <b>다른 숙소로 옮겨</b> 드립니다(숙소 · 요금은 담당자 안내) · 옮길 객실이 없으면 그대로 이용하시며 빈자리 <b>1인당 1박&nbsp;5,500엔</b> 추가</div></div></div>
       </li>
       <li data-lg="hinoki-stay">
         <div class="lg-name">히노키 스테이 <span class="lg-jp">HINOKI STAY</span></div>
         <div class="lg-desc">편백으로 지은 <b>2인&nbsp;별장</b> · 3동 · 야마나미 호텔에서 100m · 호텔 이동용 카트&nbsp;제공 · 취사&nbsp;불가</div>
-          <div class="lg-price"><div class="lp"><span class="lp-k">1박 체재비</span><span class="lp-v"><b>15,000엔</b></span></div></div>
+          <div class="lg-price"><div class="lp"><span class="lp-k">1박 체재비</span><span class="lp-v"><b>15,000엔</b></span></div><div class="lp-cond"><div>※ 싱글룸이 없어 <b>2인&nbsp;1동 기준</b> · 부득이하게 1인이 단독 사용하면 <b>1박&nbsp;4,400엔</b> 추가</div></div></div>
       </li>
       <li data-lg="sobo-terrace">
         <div class="lg-name">소보 테라스 <span class="lg-jp">SOBO TERRACE</span></div>
         <div class="lg-desc">네 분만을 위한 <b>4인&nbsp;독채 별장</b> · 1동 · 야마나미 호텔에서 50m · 취사&nbsp;불가 <span style="color:var(--olive-deep);font-weight:800;font-size:12px;letter-spacing:.03em">NEW · 신규</span></div>
-          <div class="lg-price"><div class="lp"><span class="lp-k">1박 체재비</span><span class="lp-v"><b>15,000엔</b></span></div></div>
+          <div class="lg-price"><div class="lp"><span class="lp-k">1박 체재비</span><span class="lp-v"><b>15,000엔</b></span></div><div class="lp-cond"><div>※ <b>정원(4인) 기준</b>으로 예약 · 부득이하게 인원이 줄면 객실이 남아 있는 <b>다른 숙소로 옮겨</b> 드립니다(숙소 · 요금은 담당자 안내) · 옮길 객실이 없으면 그대로 이용하시며 빈자리 <b>1인당 1박&nbsp;4,400엔</b> 추가</div></div></div>
       </li>
       <li data-lg="dome">
         <div class="lg-name">돔스테이 <span class="lg-jp">DOME STAY</span></div>
         <div class="lg-desc">아소 코스 옆 아늑한 <b>2인&nbsp;돔형 숙소</b> · 4동 · 야마나미 호텔에서 200m · 호텔 이동용 카트&nbsp;제공 · 취사&nbsp;불가</div>
-          <div class="lg-price"><div class="lp"><span class="lp-k">1박 체재비</span><span class="lp-v"><b>15,000엔</b></span></div></div>
+          <div class="lg-price"><div class="lp"><span class="lp-k">1박 체재비</span><span class="lp-v"><b>15,000엔</b></span></div><div class="lp-cond"><div>※ 싱글룸이 없어 <b>2인&nbsp;1동 기준</b> · 부득이하게 1인이 단독 사용하면 <b>1박&nbsp;4,400엔</b> 추가</div></div></div>
       </li>
       <li data-lg="kuju">
         <div class="lg-name">쿠쥬 프라이빗 타운 <span class="lg-jp">KUJU PRIVATE TOWN</span></div>
         <div class="lg-desc"><b style="color:var(--gold);font-weight:800">장기숙박 이용권 회원님 전용</b> · 쿠쥬 코스 옆 2025년 신축 별장형 롯지 · 침실 · 주방 · 세탁기를 갖춘 단독주택 · 2인&nbsp;1동 · 야마나미 호텔에서 차로 2분 · 호텔 이동 송영 서비스&nbsp;제공 · 취사&nbsp;불가</div>
-          <div class="lg-price"><div class="lp"><span class="lp-k">1박 체재비</span><span class="lp-v"><b>15,000엔</b></span></div></div>
+          <div class="lg-price"><div class="lp"><span class="lp-k">1박 체재비</span><span class="lp-v"><b>15,000엔</b></span></div><div class="lp-cond"><div>※ 싱글룸이 없어 <b>2인&nbsp;1동 기준</b> · 부득이하게 1인이 단독 사용하면 <b>1박&nbsp;4,400엔</b> 추가</div></div></div>
       </li>
     </ul>
 
@@ -849,12 +857,12 @@
       <li data-lg="hotel">
         <div class="lg-name">야마나미 호텔 <span class="lg-jp">YAMANAMI HOTEL</span></div>
         <div class="lg-desc">골프장과 호텔이 한 곳에 있는 <b>일체형 리조트의 본관</b> · 창밖으로 펼쳐지는 아소산 전경 · <b>2인&nbsp;1실 트윈</b> · 대욕장 · 노래방 · 당구장 · 빨래방 · 골프숍 · 가성비 좋은 정통 골프&nbsp;리조트</div>
-          <div class="lg-price"><div class="lp"><span class="lp-k">1박 체재비</span><span class="lp-v"><b>15,000엔</b> <span class="soft">· 싱글룸 요청 시 1박 · 1인당 <b>2,200엔</b>&nbsp;추가</span></span></div></div>
+          <div class="lg-price"><div class="lp"><span class="lp-k">1박 체재비</span><span class="lp-v"><b>15,000엔</b></span></div><div class="lp-cond"><div>※ 싱글룸 요청 시 <b>1박 · 1인당 2,200엔</b> 추가</div></div></div>
       </li>
       <li data-lg="guernsey">
         <div class="lg-name">간지호텔 <span class="lg-jp">THE GUERNSEY HOTEL &amp; RESORT</span></div>
         <div class="lg-desc">쿠쥬 고겐(구주 고원)에 있는 <b>온천 호텔</b> · 쿠쥬고겐CC와 아소 야마나미CC 두 곳을 도는 일정 <span class="soft">(쿠쥬고겐CC는 골프장 사정에 따라 아소 야마나미CC로 바뀔 수 있으며, 아소 야마나미CC에서 라운딩하는 날짜는 위 라운딩 안내에 적었습니다)</span> · 호텔 온천 외에 가까운 <b>아카가와 온천</b>도 이용하실 수 있습니다 <span class="soft">(입욕료 별도)</span> · 아소 야마나미 리조트에서 <b>차로 약&nbsp;30분</b></div>
-          <div class="lg-price"><div class="lp"><span class="lp-k">1박 체재비</span><span class="lp-v"><b>17,000엔</b></span></div></div>
+          <div class="lg-price"><div class="lp"><span class="lp-k">1박 체재비</span><span class="lp-v"><b>17,000엔</b></span></div><div class="lp-cond"><div>※ 싱글룸이 없어 <b>2인&nbsp;1실 기준</b> · 부득이하게 1인이 단독 사용하면 <b>1박&nbsp;4,400엔</b> 추가</div></div></div>
       </li>
     </ul>
 
@@ -863,17 +871,15 @@
       <li data-lg="shizunoyado">
         <div class="lg-name">시즈노야도 료칸 <span class="lg-jp">SHIZUNOYADO RYOKAN</span></div>
         <div class="lg-desc"><b>700년 넘게 이어온 만간지 온천</b>을 그대로 쓰는 <b>일본 전통 료칸</b> · 다다미 객실 2인&nbsp;1실 · <b>본관</b>과 <b>개인온천이 있는 별채</b> 두 종류(예약을 따로 받습니다) · 아소 야마나미 리조트에서 차로 30분, 조용한 산촌에 있습니다</div>
-          <div class="lg-price"><div class="lp"><span class="lp-k">1박 체재비</span><span class="lp-v"><span class="nw">본관 <b>17,000엔</b></span> · <span class="nw">별채(<b>개인온천</b>) <b>19,000엔</b></span></span></div><div class="lp-sub">본관과 별채는 <b>예약을 따로</b> 받습니다.</div></div>
+          <div class="lg-price"><div class="lp"><span class="lp-k">1박 체재비</span><span class="lp-v"><span class="nw">본관 <b>17,000엔</b></span> · <span class="nw">별채(<b>개인온천</b>) <b>19,000엔</b></span></span></div><div class="lp-cond"><div>※ 본관과 별채는 <b>예약을 따로</b> 받습니다</div><div>※ 싱글룸이 없어 <b>2인&nbsp;1실 기준</b> · 부득이하게 1인이 단독 사용하면 <b>1박&nbsp;4,400엔</b> 추가</div></div></div>
       </li>
     </ul>
 
-    <h3 class="subh" style="margin-top:28px">공항 송영 · 추가요금</h3>
+    <h3 class="subh" style="margin-top:28px">공항 송영</h3>
     <p class="soft" style="margin:0 0 10px">숙소 카드의 <b style="color:var(--ink)">1박 체재비</b>(숙박 · 식사 · 라운딩)와 공항 송영비는 모두 <b style="color:var(--ink)">투어 요금에 포함</b>되어 별도로 청구되지 않습니다.</p>
     <div class="note">
       <div><span class="k">공항 송영</span> 왕복 <b>1인&nbsp;6,000엔</b></div>
     </div>
-    <p class="soft" style="margin:12px 0 0;font-size:14px">※ <b style="color:var(--ink)">홀수 인원 추가요금</b> — 간지호텔 · 시즈노야도 료칸 · 히노키 스테이 · 돔스테이 · 쿠쥬 프라이빗 타운은 <b>싱글룸이 없어 2인&nbsp;1실(1동) 기준</b>으로 운영되며, 부득이하게 홀수 인원이 되어 <b>1인 단독 사용</b>이 발생하는 경우 <b style="color:var(--ink)">1박·1인당&nbsp;4,400엔</b>이 추가됩니다.</p>
-    <p class="soft" style="margin:8px 0 0;font-size:14px">※ <b style="color:var(--ink)">독채 숙소 인원이 줄어드는 경우</b> — 소보 테라스(4인) · 아소 프레스티지(8인)는 한 채 단위로 이용하는 숙소라 <b style="color:var(--ink)">정원 기준으로 예약</b>을 받습니다. 부득이한 사정으로 인원이 줄어 정원에 못 미치게 되면, 그 숙소를 그대로 이용하시는 것이 아니라 <b style="color:var(--ink)">객실이 남아 있는 다른 숙소로 옮겨</b> 드립니다(옮기실 숙소와 요금은 담당자가 안내드립니다). 옮겨 드릴 객실이 없는 경우에는 그대로 이용하시며, <b style="color:var(--ink)">빈자리 1인당 1박&nbsp;4,400엔(아소 프레스티지 5,500엔)</b>이 추가됩니다.</p>
     </div><!-- /구마모토 -->
 
     <div class="region" id="r-trial">
@@ -928,28 +934,15 @@
         <li data-lg="hotel">
           <div class="lg-name">구마모토 시내 호텔</div>
           <div class="lg-desc">워싱턴호텔 · 아마넥호텔 등 동급 호텔 배정 · <b>2인&nbsp;1실</b></div>
-          <div class="lg-price"><div class="lp"><span class="lp-k">투어 요금</span><span class="lp-v"><span class="nw">3박&nbsp;4일 <b>1,250,000원부터</b></span> · <span class="nw">4박&nbsp;5일 <b>1,290,000원부터</b></span></span></div><div class="lp-sub">왕복 항공 · 송영 · 숙박(2인&nbsp;1실) · 골프 · 조식 · 중식이 포함된 1인 금액입니다. 「부터」 금액이며, <b>항공료가 확정되는 시점에 최종 금액이 확정</b>됩니다.</div></div>
+          <div class="lg-price"><div class="lp"><span class="lp-k">투어 요금</span><span class="lp-v"><span class="nw">3박&nbsp;4일 <b>1,250,000원부터</b></span> · <span class="nw">4박&nbsp;5일 <b>1,290,000원부터</b></span></span></div><div class="lp-sub">왕복 항공 · 송영 · 숙박(2인&nbsp;1실) · 골프 · 조식 · 중식이 포함된 1인 금액입니다. 「부터」 금액이며, <b>항공료가 확정되는 시점에 최종 금액이 확정</b>됩니다.</div><div class="lp-cond"><div>※ <b>석식은 투어 요금에 포함되지 않아</b>, 시내에서 자유롭게 식사하실 수 있습니다</div></div></div>
         </li>
       </ul>
-      <p class="soft" style="margin:10px 0 0;font-size:14px">※ <b style="color:var(--ink)">석식은 투어 요금에 포함되지 않아, 시내에서 자유롭게 식사</b>하실 수 있습니다.</p>
     </div>
 
     <div class="region" id="r-nagoya">
       <div class="r-head">
         <span class="r-name">포틴힐즈CC</span>
         <span class="r-sub">나고야 · 포틴힐즈CC(18홀)</span>
-      </div>
-      <!-- 포틴힐즈 골프장 전달 내용(2026-10-08 · Min 확정 문안 — 「넓은 트윈룸에 침대 추가」 문장은 Min 이 뺐다 · 2026-10-16 2명 이용 기준(조인 플레이 · 혼합 카트 · 2인 단독 카트 1인당 1일 2,200엔) 추가) -->
-      <div class="callout" style="margin:0 0 14px">
-        <span class="co-tag">2027 이용 안내 — 2명 · 3명 이용 시</span>
-        4명&nbsp;1팀 단위 예약은 그대로이며 추가 요금이 없습니다.<br>
-        <b>2명이 이용하시는 경우</b><br>
-        · <b>라운딩</b> — 다른 2인 팀과 한 조로 라운딩하는 <b>조인 플레이가 원칙</b>입니다.<br>
-        · <b>카트</b> — 2팀&nbsp;4명이 함께 타는 혼합 카트가 원칙입니다. 2인 단독 카트를 원하시면 <b>1인당 1일&nbsp;2,200엔</b>(부가세 포함)이 추가되며, 운영 상황에 따라 단독 카트 배정이 어려울 수 있습니다.<br>
-        · <b>객실</b> — <b class="must">2명은 패밀리룸(4인실)을 예약하실 수 없습니다.</b> <b>트윈룸으로 예약</b>하여 주시기 바랍니다.<br>
-        <b>3명이 이용하시는 경우</b><br>
-        · <b>객실</b> — 패밀리룸(4인실)을 3명이 이용하시면 부족한 1명분 객실 요금 <b>1박&nbsp;2,200엔</b>이 추가됩니다.<br>
-        · <b>카트</b> — 2027년부터 3명 탑승 시 부족한 1명분 카트 요금 <b>1일&nbsp;1,320엔</b>(부가세 포함)이 추가됩니다.
       </div>
       <dl class="facts">
         <dt>도착 공항</dt><dd>나고야 중부국제공항(NGO) <span class="soft">· 골프장까지 약&nbsp;1시간&nbsp;40분</span></dd>
@@ -977,16 +970,15 @@
         <li data-lg="hotel">
           <div class="lg-name">포틴힐즈CC 호텔</div>
           <div class="lg-desc">트윈(2인) · 패밀리룸(4인)</div>
-          <div class="lg-price"><div class="lp"><span class="lp-k">1박 체재비</span><span class="lp-v"><b>15,000엔</b></span></div><div class="lp"><span class="lp-k">왕복 송영비</span><span class="lp-v"><b>1인&nbsp;12,000엔</b></span></div></div>
+          <div class="lg-price"><div class="lp"><span class="lp-k">1박 체재비</span><span class="lp-v"><b>15,000엔</b></span></div><div class="lp"><span class="lp-k">왕복 송영비</span><span class="lp-v"><b>1인&nbsp;12,000엔</b></span></div><div class="lp-perk"><span class="pk">혜택</span><span>4명&nbsp;1팀 단위 예약은 <b>추가 요금 없음</b></span></div><div class="lp-cond"><div>※ <b>2명</b> — 다른 2인 팀과 한 조로 라운딩하는 <b>조인 플레이가 원칙</b> · 카트는 2팀&nbsp;4명 혼합 카트가 원칙이며 2인 단독 카트를 원하시면 <b>1인당 1일&nbsp;2,200엔</b>(부가세 포함) 추가(운영 상황에 따라 단독 카트 배정이 어려울 수 있습니다) · <b class="must">2명은 패밀리룸(4인실)을 예약하실 수 없습니다.</b> 트윈룸으로 예약하여 주시기 바랍니다</div><div>※ <b>3명</b> — 패밀리룸(4인실)을 3명이 이용하시면 부족한 1명분 객실 요금 <b>1박&nbsp;2,200엔</b> 추가 · 카트 3명 탑승 시 2027년부터 부족한 1명분 카트 요금 <b>1일&nbsp;1,320엔</b>(부가세 포함) 추가</div></div></div>
         </li>
         <li data-lg="caravan">
           <div class="lg-name">포틴힐즈CC 카라반</div>
           <div class="lg-desc">트윈(2인)</div>
-          <div class="lg-price"><div class="lp"><span class="lp-k">1박 체재비</span><span class="lp-v"><b>15,000엔</b></span></div><div class="lp"><span class="lp-k">왕복 송영비</span><span class="lp-v"><b>1인&nbsp;12,000엔</b></span></div></div>
+          <div class="lg-price"><div class="lp"><span class="lp-k">1박 체재비</span><span class="lp-v"><b>15,000엔</b></span></div><div class="lp"><span class="lp-k">왕복 송영비</span><span class="lp-v"><b>1인&nbsp;12,000엔</b></span></div><div class="lp-perk"><span class="pk">혜택</span><span>4명&nbsp;1팀 단위 예약은 <b>추가 요금 없음</b></span></div><div class="lp-cond"><div>※ <b>2명</b> — 다른 2인 팀과 한 조로 라운딩하는 <b>조인 플레이가 원칙</b> · 카트는 2팀&nbsp;4명 혼합 카트가 원칙이며 2인 단독 카트를 원하시면 <b>1인당 1일&nbsp;2,200엔</b>(부가세 포함) 추가(운영 상황에 따라 단독 카트 배정이 어려울 수 있습니다)</div><div>※ <b>3명</b> — 카트 3명 탑승 시 2027년부터 부족한 1명분 카트 요금 <b>1일&nbsp;1,320엔</b>(부가세 포함) 추가</div></div></div>
         </li>
       </ul>
-      <p class="soft" style="margin:12px 0 0;font-size:14px">※ 2명은 4인실(패밀리룸)을 예약하실 수 없으며, 트윈룸으로 예약하여 주시기 바랍니다.</p>
-      <p class="soft" style="margin:6px 0 0;font-size:14px">※ 우천으로 라운딩이 어려운 경우 인근 쇼핑몰(에나역 부근)으로 차량으로 모셔 드립니다.</p>
+      <p class="soft" style="margin:12px 0 0;font-size:14px">※ 우천으로 라운딩이 어려운 경우 인근 쇼핑몰(에나역 부근)으로 차량으로 모셔 드립니다.</p>
     </div>
 
     <!-- 나가노 — 2027 운영 기간(숙박일자 기준) 온천호텔 5/11~10/27 · 맨션 7/22~9/2(2026-10-08 Min · 종전 6/15~9/15 두 숙소 공통) · 2026-09-22 Min: 상시예약 예정에서 우선예약 상품으로 · 2026-10-07 Min: 팔콜 츠마고이 리조트 안은 취소 — 숙소는 2026 과 같은 스가다이라 고원 온천호텔 · 스가다이라 맨션 · 요금은 종전 안내 그대로 7박 190만 · 14박 310만 「부터」(2026-10-08 Min 「현재 안내와 동일하게 적으면서 ~부터로」) · 2026-10-16 Min: 맨션 → 골프장 차로 약 25분(편도) 추가(온천호텔 15분은 종전부터) -->
@@ -1050,11 +1042,10 @@
       <ul class="lodging">
         <li data-lg="resort">
           <div class="lg-name">아키바 리조트</div>
-          <div class="lg-desc"><b>2인&nbsp;1실</b> <span class="soft">· 투숙객 전용 온천탕 무료 이용</span></div>
-          <div class="lg-price"><div class="lp"><span class="lp-k">1박 체재비</span><span class="lp-v"><span class="nw">주중(월&nbsp;→&nbsp;금) <b>15,000엔</b></span> · <span class="nw">주말(금&nbsp;→&nbsp;월) <b>18,000엔</b></span></span></div><div class="lp"><span class="lp-k">왕복 송영비</span><span class="lp-v"><b>1인&nbsp;12,000엔</b></span></div></div>
+          <div class="lg-desc"><b>2인&nbsp;1실</b></div>
+          <div class="lg-price"><div class="lp"><span class="lp-k">1박 체재비</span><span class="lp-v"><span class="nw">주중(월&nbsp;→&nbsp;금) <b>15,000엔</b></span> · <span class="nw">주말(금&nbsp;→&nbsp;월) <b>18,000엔</b></span></span></div><div class="lp"><span class="lp-k">왕복 송영비</span><span class="lp-v"><b>1인&nbsp;12,000엔</b></span></div><div class="lp-perk"><span class="pk">혜택</span><span>투숙객 전용 <b>온천탕 무료</b> 이용</span></div><div class="lp-cond"><div>※ 체재일 <b>석식은 투어 요금에 포함되지 않아</b>, 벳푸 시내에서 자유롭게 식사하실 수 있습니다</div></div></div>
         </li>
       </ul>
-      <p class="soft" style="margin:10px 0 0;font-size:14px">※ 체재일 <b style="color:var(--ink)">석식은 투어 요금에 포함되지 않아, 벳푸 시내에서 자유롭게 식사</b>하실 수 있습니다.</p>
     </div>
 
     <div class="region" id="r-mutsuki">
@@ -1079,8 +1070,8 @@
       <ul class="lodging">
         <li data-lg="ryokan">
           <div class="lg-name">무츠키 료칸</div>
-          <div class="lg-desc"><b>2인&nbsp;1실(다다미 객실)</b> <span class="soft">· 투숙객 전용 온천탕 무료 이용</span></div>
-          <div class="lg-price"><div class="lp"><span class="lp-k">투어 요금</span><span class="lp-v"><span class="nw">3박&nbsp;4일 <b>1,590,000원부터</b></span> · <span class="nw">4박&nbsp;5일 <b>1,790,000원부터</b></span></span></div><div class="lp-sub">왕복 항공 · 송영 · 숙박(2인&nbsp;1실) · 골프 · 조식 · 중식 · 석식이 포함된 1인 금액입니다. 「부터」 금액이며, <b>항공료가 확정되는 시점에 최종 금액이 확정</b>됩니다.</div></div>
+          <div class="lg-desc"><b>2인&nbsp;1실(다다미 객실)</b></div>
+          <div class="lg-price"><div class="lp"><span class="lp-k">투어 요금</span><span class="lp-v"><span class="nw">3박&nbsp;4일 <b>1,590,000원부터</b></span> · <span class="nw">4박&nbsp;5일 <b>1,790,000원부터</b></span></span></div><div class="lp-sub">왕복 항공 · 송영 · 숙박(2인&nbsp;1실) · 골프 · 조식 · 중식 · 석식이 포함된 1인 금액입니다. 「부터」 금액이며, <b>항공료가 확정되는 시점에 최종 금액이 확정</b>됩니다.</div><div class="lp-perk"><span class="pk">혜택</span><span>투숙객 전용 <b>온천탕 무료</b> 이용</span></div></div>
         </li>
       </ul>
     </div>
@@ -1097,7 +1088,7 @@
           <div class="patterns">
             <div class="pat"><b>일&nbsp;→&nbsp;토</b><span>6박</span></div>
           </div></dd>
-        <dt>라운딩</dt><dd>시로사토CC · 주중·주말 및 일본 공휴일&nbsp;18홀 <span class="soft">· 9홀 추가 시 현지에서 추가 요금이 발생합니다</span></dd>
+        <dt>라운딩</dt><dd>시로사토CC · 주중·주말 및 일본 공휴일&nbsp;18홀</dd>
         <dt>식사</dt><dd>조식 뷔페 · 중식 메인+뷔페 · 석식 요일별&nbsp;세트메뉴</dd>
       </dl>
       <h3 class="subh" style="margin-top:20px">숙소</h3>
@@ -1105,10 +1096,9 @@
         <li data-lg="lodge">
           <div class="lg-name">시로사토CC 호텔</div>
           <div class="lg-desc">골프장 안 숙소 · <b>2인&nbsp;1실</b></div>
-          <div class="lg-price"><div class="lp"><span class="lp-k">1박 체재비</span><span class="lp-v"><b>16,000엔</b></span></div><div class="lp"><span class="lp-k">왕복 송영비</span><span class="lp-v"><b>1인&nbsp;12,000엔</b></span></div></div>
+          <div class="lg-price"><div class="lp"><span class="lp-k">1박 체재비</span><span class="lp-v"><b>16,000엔</b></span></div><div class="lp"><span class="lp-k">왕복 송영비</span><span class="lp-v"><b>1인&nbsp;12,000엔</b></span></div><div class="lp-cond"><div>※ 싱글룸이 없어 <b>2인&nbsp;1실 기준</b> · 부득이하게 단독 사용 시 <b>1박당&nbsp;2,200엔</b> 추가</div><div>※ <b>9홀 추가</b> · <b>2인&nbsp;플레이(2백&nbsp;차지)</b> 시 현지에서 추가 요금이 발생합니다</div></div></div>
         </li>
       </ul>
-      <p class="soft" style="margin:10px 0 0;font-size:14px">※ 기본 2인&nbsp;1실 구성으로 싱글룸이 없습니다. 부득이하게 단독 사용 시 1박당 2,200엔이 추가됩니다. 2인&nbsp;플레이 시 2백&nbsp;차지 추가 요금이 현지에서 발생합니다.</p>
     </div>
     <div class="region" id="r-fukuroda">
       <div class="r-head">
@@ -1122,7 +1112,7 @@
           <div class="patterns">
             <div class="pat"><b>월&nbsp;→&nbsp;월</b><span>7박</span></div>
           </div></dd>
-        <dt>라운딩</dt><dd>후쿠로다노타키CC · 주중·주말 및 일본 공휴일&nbsp;18홀 <span class="soft">· 9홀 추가 시 현지에서 추가 요금이 발생합니다</span></dd>
+        <dt>라운딩</dt><dd>후쿠로다노타키CC · 주중·주말 및 일본 공휴일&nbsp;18홀</dd>
         <dt>식사</dt><dd>조식 뷔페 · 중식 메인+뷔페 · 석식 요일별&nbsp;세트메뉴</dd>
       </dl>
       <h3 class="subh" style="margin-top:20px">숙소</h3>
@@ -1130,10 +1120,9 @@
         <li data-lg="lodge">
           <div class="lg-name">후쿠로다노타키CC 호텔</div>
           <div class="lg-desc">골프장 안 숙소 · <b>2인&nbsp;1실</b></div>
-          <div class="lg-price"><div class="lp"><span class="lp-k">1박 체재비</span><span class="lp-v"><b>16,000엔</b></span></div><div class="lp"><span class="lp-k">왕복 송영비</span><span class="lp-v"><b>1인&nbsp;12,000엔</b></span></div></div>
+          <div class="lg-price"><div class="lp"><span class="lp-k">1박 체재비</span><span class="lp-v"><b>16,000엔</b></span></div><div class="lp"><span class="lp-k">왕복 송영비</span><span class="lp-v"><b>1인&nbsp;12,000엔</b></span></div><div class="lp-cond"><div>※ <b>9홀 추가</b> · <b>2인&nbsp;플레이(2백&nbsp;차지)</b> 시 현지에서 추가 요금이 발생합니다</div></div></div>
         </li>
       </ul>
-      <p class="soft" style="margin:10px 0 0;font-size:14px">※ 2인&nbsp;플레이 시 2백&nbsp;차지 추가 요금이 현지에서 발생합니다.</p>
     </div>
 
     <!-- 미야자키 — 2027 일정 2가지(2026-09-13 슬라이드 · 2026-09-22 Min): ① 국제공항CC 호텔 5박 1색(중식 불포함) · ② 국제 2박 + 시내 3박 2색(석식 불포함) · 3/28~11/28 출발 · 9/24~10/6 은 ① 만 -->
@@ -1191,15 +1180,14 @@
         <li data-lg="hotel">
           <div class="lg-name">국제공항CC 호텔</div>
           <div class="lg-desc">골프장 안 호텔 · ① <b>5박</b> / ② <b>2박</b>(일&nbsp;·&nbsp;월) · <b>2인&nbsp;1실</b></div>
-          <div class="lg-price"><div class="lp"><span class="lp-k">1박 체재비</span><span class="lp-v"><b>17,000엔</b></span></div><div class="lp"><span class="lp-k">왕복 송영비</span><span class="lp-v"><b>1인&nbsp;5,000엔</b></span></div></div>
+          <div class="lg-price"><div class="lp"><span class="lp-k">1박 체재비</span><span class="lp-v"><b>17,000엔</b></span></div><div class="lp"><span class="lp-k">왕복 송영비</span><span class="lp-v"><b>1인&nbsp;5,000엔</b></span></div><div class="lp-cond"><div>※ 단독 사용 시 <b>1박당&nbsp;25,000원</b> 추가</div><div>※ 2인&nbsp;플레이 시 주말·일본 공휴일에 한해 <b>2백&nbsp;차지</b>(국제공항CC 1인&nbsp;20,000원 · 레인보우CC 1인&nbsp;10,000원)</div></div></div>
         </li>
         <li data-lg="city">
           <div class="lg-name">미야자키 시내 호텔</div>
           <div class="lg-desc">선프라자호텔 또는 메인호텔 · ② <b>3박</b>(화&nbsp;·&nbsp;수&nbsp;·&nbsp;목) · <b>2인&nbsp;1실</b></div>
-          <div class="lg-price"><div class="lp"><span class="lp-k">1박 체재비</span><span class="lp-v"><b>17,000엔</b></span></div><div class="lp"><span class="lp-k">왕복 송영비</span><span class="lp-v"><b>1인&nbsp;5,000엔</b></span></div></div>
+          <div class="lg-price"><div class="lp"><span class="lp-k">1박 체재비</span><span class="lp-v"><b>17,000엔</b></span></div><div class="lp"><span class="lp-k">왕복 송영비</span><span class="lp-v"><b>1인&nbsp;5,000엔</b></span></div><div class="lp-cond"><div>※ 단독 사용 시 <b>1박당&nbsp;25,000원</b> 추가</div><div>※ 2인&nbsp;플레이 시 주말·일본 공휴일에 한해 <b>2백&nbsp;차지</b>(국제공항CC 1인&nbsp;20,000원 · 레인보우CC 1인&nbsp;10,000원)</div></div></div>
         </li>
       </ul>
-      <p class="soft" style="margin:10px 0 0;font-size:14px">※ 단독 사용 시 1박당&nbsp;25,000원이 추가됩니다. 2인&nbsp;플레이 시 주말·일본 공휴일에 한해 2백&nbsp;차지(국제공항CC 1인&nbsp;20,000원 · 레인보우CC 1인&nbsp;10,000원)가 발생합니다.</p>
     </div>
 
     <h3 class="subh" style="margin-top:32px">일본 공휴일 · 성수기 안내</h3>
