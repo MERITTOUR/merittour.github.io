@@ -727,6 +727,7 @@
   </div>
 </div>
 
+<script src="/assets/prices-2027.js"></script>
 <script>
 // ============================================================
 // 리조트 카탈로그 (book/ 의 RESORTS와 동기 · 위젯/카드용 요약)
@@ -1261,26 +1262,35 @@ const FX = 9.5;                          // 100엔 = 950원 (book/ FX_JPY_KRW)
 const SEASON_START = new Date(2027, 2, 10); // 2027-03-10 시즌 시작 (2027년 출발분 예약)
 // 리조트별 요금·객실 (book/ RESORTS와 동일)
 const RES = {
-  // 통합 안내문 체재비(1인 1박)·왕복 송영비 기준 · rm=보유 객실(리조트 마스터)
+  // ※ 금액(t 체재비 · tWe 주말 단가 · s 왕복 송영비 · pkg 박수별 1인 투어 요금)은 여기 적지 않는다 — /assets/prices-2027.js 한 곳에서 받아 바로 아래에서 채운다(2026-12-09).
+  //   여기에는 rm=보유 객실(리조트 마스터) · win · block 만
   //   tWe=주말 단가(아키바) · pkg=박수별 패키지가(무츠키 — 「부터」 금액이라 화면에는 안 찍고 체크 항목에만) · 스가다이라 온천호텔·맨션도 pkg(2026-10-08 · 종전 금액 「부터」)
-  yamanami:{t:15000,s:6000,rm:100},
-  kanji:{t:17000,s:6000,rm:15},      shizunoyado:{t:17000,s:6000,rm:7},
-  aso_villa:{t:18000,s:6000,rm:1},   sobo_villa:{t:15000,s:6000,rm:3},
-  dome_house:{t:15000,s:6000,rm:4},  sobo5:{t:15000,s:6000,rm:1},
-  fourteen_hotel:{t:15000,s:12000,rm:32}, fourteen_caravan:{t:15000,s:12000,rm:6},
-  akiba:{t:15000,tWe:18000,s:12000,rm:15}, mutsuki:{pkg:{3:1590000,4:1790000},rm:4}, // 무츠키 = 우선예약 기간 접수 없음(PRIORITY_ONLY) · 「부터」 금액 2026-11-27 (종전 1,450,000 · 1,660,000)
+  yamanami:{rm:100},
+  kanji:{rm:15},      shizunoyado:{rm:7},
+  aso_villa:{rm:1},   sobo_villa:{rm:3},
+  dome_house:{rm:4},  sobo5:{rm:1},
+  fourteen_hotel:{rm:32}, fourteen_caravan:{rm:6},
+  akiba:{rm:15}, mutsuki:{rm:4}, // 무츠키 = 우선예약 기간 접수 없음(PRIORITY_ONLY) · 「부터」 금액 2026-11-27 (종전 1,450,000 · 1,660,000)
   // 상시예약 새 상품(2026-11-27 · Min) — 항공 · 송영 · 숙박 · 골프 · 식사 포함 1인 금액 「부터」 · 항공료 확정 시점에 최종 금액 확정
-  trial:{pkg:{3:1350000,4:1430000},rm:4},            // 트윈 4실(2026-11-26 · Min 「트윈 4방」)
-  kumamoto_city:{pkg:{3:1250000,4:1290000},rm:4},     // 4박 1,330,000 → 1,290,000(2026-11-27 · Min) · 트윈 4실(2026-11-28 · Min)
-  shirosato:{t:16000,s:12000,rm:20},
-  fukuroda:{t:16000,s:12000,rm:20},  // 2027 재개 · 체재비 16,000 · 왕복 송영비 12,000 확정(2026-09-07 · Min)
-  sugadaira_onsen:{pkg:{7:1900000,14:3100000},rm:35, win:{from:'2027-05-11',to:'2027-10-27',byReturn:true}},   // 운영 숙박일자 기준 5/11~10/27(2026-10-08 Min · 귀국일까지 창 안) · 항공·숙박·골프·식사 포함 1인 금액 「부터」(2026-09-22 · 숙소를 2026 온천호텔로 되돌린 뒤에도 같은 금액 — 2026-10-08 Min) · 온천호텔 35(리조트 마스터) · 운영 창
-  sugadaira_mansion:{pkg:{7:1900000,14:3100000},rm:10, win:{from:'2027-07-22',to:'2027-09-02',byReturn:true}}, // 운영 숙박일자 기준 7/22~9/2(2026-10-08 Min) · 스가다이라 맨션 — 2026-10-07 되살림 · 맨션 10(리조트 마스터) · 요금은 온천호텔과 같은 「부터」 금액
-  miyazaki_kuko5:{t:17000,s:5000,rm:10, win:{from:'2027-03-28',to:'2027-11-28'}},   // ① 국제공항CC 호텔 5박 · 20명(10실) · 3/28~11/28 출발
-  miyazaki_kuko:{t:17000,s:5000,rm:10, win:{from:'2027-03-28',to:'2027-11-28'},
+  trial:{rm:4},            // 트윈 4실(2026-11-26 · Min 「트윈 4방」)
+  kumamoto_city:{rm:4},     // 4박 1,330,000 → 1,290,000(2026-11-27 · Min) · 트윈 4실(2026-11-28 · Min)
+  shirosato:{rm:20},
+  fukuroda:{rm:20},  // 2027 재개 · 체재비 16,000 · 왕복 송영비 12,000 확정(2026-09-07 · Min)
+  sugadaira_onsen:{rm:35, win:{from:'2027-05-11',to:'2027-10-27',byReturn:true}},   // 운영 숙박일자 기준 5/11~10/27(2026-10-08 Min · 귀국일까지 창 안) · 항공·숙박·골프·식사 포함 1인 금액 「부터」(2026-09-22 · 숙소를 2026 온천호텔로 되돌린 뒤에도 같은 금액 — 2026-10-08 Min) · 온천호텔 35(리조트 마스터) · 운영 창
+  sugadaira_mansion:{rm:10, win:{from:'2027-07-22',to:'2027-09-02',byReturn:true}}, // 운영 숙박일자 기준 7/22~9/2(2026-10-08 Min) · 스가다이라 맨션 — 2026-10-07 되살림 · 맨션 10(리조트 마스터) · 요금은 온천호텔과 같은 「부터」 금액
+  miyazaki_kuko5:{rm:10, win:{from:'2027-03-28',to:'2027-11-28'}},   // ① 국제공항CC 호텔 5박 · 20명(10실) · 3/28~11/28 출발
+  miyazaki_kuko:{rm:10, win:{from:'2027-03-28',to:'2027-11-28'},
     // ② 마감 출발일(2026-09-22 · Min 「미야자키 마감일자」 — 4/25~30 · 5/2~7 · 8/8~13 · 9/26~10/1 · 10/3~7 · 10/17~22 · 일요일 출발 기준 · ② 에 적용 · 슬라이드의 국민체육대회 기간(9/26 · 10/3) 포함)
     block:[{from:'2027-04-25',to:'2027-04-30'},{from:'2027-05-02',to:'2027-05-07'},{from:'2027-08-08',to:'2027-08-13'},{from:'2027-09-26',to:'2027-10-01'},{from:'2027-10-03',to:'2027-10-07'},{from:'2027-10-17',to:'2027-10-22'}]}   // ② 국제 2박 + 시내 3박 · 20명(10실)
 };
+// 금액은 단일 출처 /assets/prices-2027.js 에서 — /2027/ · /about/ · /2027/booking/ 의 요금 상자와 같은 값
+(function(){
+  const P = window.MT_PRICES && MT_PRICES.items; if(!P) return;
+  Object.keys(RES).forEach(k=>{ const it=P[k]; if(!it) return;
+    if(it.pkg) RES[k].pkg={...it.pkg};
+    else { RES[k].t=it.stay; if(it.stayWe) RES[k].tWe=it.stayWe; }
+    if(it.transfer) RES[k].s=it.transfer; });
+})();
 
 // 룸타입 — 단일 출처는 사내 리조트 마스터(대시보드 ① 리조트 마스터)의 rooms·roomMeta
 //   n=룸타입 · rm=보유 객실(실/동) · pax=1방 정원(명) · d=부연 · extra=정원 미만 이용 시 1박·1인 추가요금(엔) · add=그 룸타입의 1박·1인 추가 체재비(엔 · 항상)
@@ -1291,7 +1301,7 @@ const ROOMS = {
   yamanami:        [{n:'트윈',rm:100,pax:2}],
   kanji:           [{n:'트윈',rm:15,pax:2}],
   // 시즈노야도는 본관·별채(개인온천)를 따로 예약받는다(2026-09-11 · Min). 체재비 본관 17,000 · 별채 19,000(=add 2,000). 본관 4실 · 별채 3실(2026-09-11 · Min 확정)
-  shizunoyado:     [{n:'본관',rm:4,pax:2,d:'개인온천 없음'},{n:'별채',rm:3,pax:2,d:'개인온천',add:2000}],
+  shizunoyado:     [{n:'본관',rm:4,pax:2,d:'개인온천 없음'},{n:'별채',rm:3,pax:2,d:'개인온천'}],
   // 독채 별장은 동 단위로 빌려 쪼갤 수 없다 → min=그 동의 정원(캐빈·돔은 2인 여러 동이라 2명부터)
   aso_villa:       [{n:'별장',rm:1,pax:8,min:8,d:'8인 대형 1동'}],
   sobo_villa:      [{n:'별장',rm:3,pax:2,d:'편백 2인 · 3동'}],
@@ -1309,6 +1319,11 @@ const ROOMS = {
   miyazaki_kuko5:  [{n:'트윈',rm:10,pax:2}],
   miyazaki_kuko:   [{n:'트윈',rm:10,pax:2}]
 };
+// 룸타입별 추가 체재비(add · 시즈노야도 별채)도 /assets/prices-2027.js 에서
+(function(){
+  const P = window.MT_PRICES && MT_PRICES.items; if(!P) return;
+  Object.keys(ROOMS).forEach(k=>{ ((P[k]||{}).rooms||[]).forEach(r=>{ const x=ROOMS[k].find(y=>y.n===r.n); if(x&&r.add) x.add=r.add; }); });
+})();
 function roomsOf(k){ return ROOMS[k] || [{n:'트윈',rm:(RES[k]||{}).rm||10,pax:2}]; }
 // 상품별 최소 예약 인원. 독채 별장은 동 단위라 정원이 곧 최소(소보 테라스 4명·프레스티지 8명).
 function minPaxOf(k){ return Math.max(MIN_PEOPLE, ...roomsOf(k).map(r=>r.min||0)); }
@@ -1453,64 +1468,12 @@ const CHARITY_NOTE = '2027년 10월 6일(수)은 야마나미 자선 골프 대�
 
 // 요금 상자(2026-12-08 · Min 「reserve에도 요금 같은 방식으로」 → 「조건도 같이 취합」 → 「강조하면 홍보의 효과」) — /2027/ 숙소 카드의 요금 상자와 같은 내용.
 //   금액 줄은 RES(t · tWe · s · pkg)와 ROOMS(add)에서 만들고, 여기에는 혜택(perk) · 포함 내역(sub) · 조건(cond)만 적는다. 같은 줄을 CHECKS 에 또 적지 않는다.
-const ODD_NOTE = '싱글룸이 없어 2인 1실 기준 · 부득이하게 1인이 단독 사용하면 1박 4,400엔 추가';
 const CART_NOTE = '라운딩 전기카트는 유료 사전 신청(1일 1대 2,000엔)';
-const shrinkNote = (cap,fee)=>`정원(${cap}) 기준으로 예약 · 부득이하게 인원이 줄면 객실이 남아 있는 다른 숙소로 옮겨 드립니다(숙소 · 요금은 담당자 안내) · 옮길 객실이 없으면 그대로 이용하시며 빈자리 1인당 1박 ${fee}엔 추가`;
-const HOLE_NOTE = '9홀 추가 · 2인 플레이(2백 차지) 시 현지에서 추가 요금이 발생합니다';
-const PKG_LATE = '항공료가 확정되는 시점에 최종 금액이 확정됩니다';
-const PRICE_INFO = {
-  yamanami:   {cond:['싱글룸 요청 시 1박 · 1인당 2,200엔 추가', CART_NOTE]},
-  aso_villa:  {perk:'일본 쇼츄 시로(쌀) · 쿠로키리시마(고구마) 중 1병 서비스 · 체재일 동안 라운딩 전기카트 무료',
-               cond:['주류는 현지 사정에 따라 다른 종류로 제공될 수 있습니다', shrinkNote('8인','5,500')]},
-  sobo5:      {cond:[shrinkNote('4인','4,400'), CART_NOTE]},
-  sobo_villa: {cond:[ODD_NOTE.replace('2인 1실','2인 1동'), CART_NOTE]},
-  dome_house: {cond:[ODD_NOTE.replace('2인 1실','2인 1동'), CART_NOTE]},
-  kanji:      {cond:[ODD_NOTE]},
-  shizunoyado:{cond:['본관과 별채는 예약을 따로 받습니다', ODD_NOTE]},
-  fourteen_hotel:{perk:'4명 1팀 단위 예약은 추가 요금 없음',
-               cond:['2명 — 다른 2인 팀과 한 조로 라운딩하는 조인 플레이가 원칙 · 카트는 2팀 4명 혼합 카트가 원칙이며 2인 단독 카트를 원하시면 1인당 1일 2,200엔(부가세 포함) 추가(운영 상황에 따라 배정이 어려울 수 있음) · 2명은 패밀리룸(4인실)을 예약하실 수 없습니다 — 트윈룸으로 예약',
-                     '3명 — 패밀리룸(4인실)을 3명이 이용하시면 부족한 1명분 객실 요금 1박 2,200엔 추가 · 카트 3명 탑승 시 2027년부터 부족한 1명분 1일 1,320엔(부가세 포함) 추가']},
-  fourteen_caravan:{perk:'4명 1팀 단위 예약은 추가 요금 없음',
-               cond:['2명 — 다른 2인 팀과 한 조로 라운딩하는 조인 플레이가 원칙 · 카트는 2팀 4명 혼합 카트가 원칙이며 2인 단독 카트를 원하시면 1인당 1일 2,200엔(부가세 포함) 추가(운영 상황에 따라 배정이 어려울 수 있음)',
-                     '3명 — 카트 3명 탑승 시 2027년부터 부족한 1명분 카트 요금 1일 1,320엔(부가세 포함) 추가']},
-  akiba:      {perk:'투숙객 전용 온천탕 무료 이용', cond:['체재일 석식은 투어 요금에 포함되지 않아 벳푸 시내에서 자유롭게 식사하실 수 있습니다']},
-  mutsuki:    {perk:'투숙객 전용 온천탕 무료 이용', sub:'왕복 항공 · 송영 · 숙박(2인 1실) · 골프 · 조식 · 중식 · 석식이 포함된 1인 금액 · '+PKG_LATE},
-  trial:      {sub:'왕복 항공 · 송영 · 숙박(2인 1실) · 골프 · 조식 · 중식 · 석식이 포함된 1인 금액 · '+PKG_LATE},
-  kumamoto_city:{sub:'왕복 항공 · 송영 · 숙박(2인 1실) · 골프 · 조식 · 중식이 포함된 1인 금액 · '+PKG_LATE,
-               cond:['석식은 투어 요금에 포함되지 않아 구마모토 시내에서 자유롭게 식사하실 수 있습니다']},
-  shirosato:  {cond:['싱글룸이 없어 2인 1실 기준 · 부득이하게 단독 사용 시 1박당 2,200엔 추가', HOLE_NOTE]},
-  fukuroda:   {cond:[HOLE_NOTE]},
-  sugadaira_onsen:  {sub:'왕복 항공 · 송영 · 숙박(2인 1실) · 골프 · 조식 · 중식 · 석식이 포함된 1인 금액'},
-  sugadaira_mansion:{sub:'왕복 항공 · 송영 · 숙박(2인 1실) · 골프 · 조식 · 중식 · 석식이 포함된 1인 금액'},
-  miyazaki_kuko5:{cond:['단독 사용 시 1박당 25,000원 추가', '2인 플레이 시 주말·일본 공휴일에 한해 2백 차지(국제공항CC 1인 20,000원)']},
-  miyazaki_kuko: {cond:['단독 사용 시 1박당 25,000원 추가', '2인 플레이 시 주말·일본 공휴일에 한해 2백 차지(국제공항CC 1인 20,000원 · 레인보우CC 1인 10,000원)']}
-};
+// 요금 상자 — 금액 · 혜택 · 포함 · 조건은 전부 /assets/prices-2027.js(MT_PRICES)에서 그린다. 이 화면에서만 덧붙이는 줄은 전기카트 안내뿐
+const PRICE_EXTRA = { yamanami:[CART_NOTE], sobo5:[CART_NOTE], sobo_villa:[CART_NOTE], dome_house:[CART_NOTE] };
 const yen = n=>n.toLocaleString()+'엔', won = n=>n.toLocaleString()+'원';
-function priceRows(k){
-  const r=RES[k]||{}, rows=[];
-  if(r.pkg){
-    rows.push(['투어 요금', Object.keys(r.pkg).map(Number).sort((a,b)=>a-b)
-      .map(n=>`<span class="nw">${n}박 ${n+1}일 <b>${won(r.pkg[n])}부터</b></span>`).join(' · ')]);
-    return rows;
-  }
-  if(!r.t) return rows;
-  const adds=roomsOf(k).filter(x=>x.add);
-  let v;
-  if(r.tWe) v=`<span class="nw">주중(월 → 금) <b>${yen(r.t)}</b></span> · <span class="nw">주말(금 → 월) <b>${yen(r.tWe)}</b></span>`;
-  else if(adds.length) v=roomsOf(k).map(x=>`<span class="nw">${x.n}${x.d&&x.add?'('+x.d+')':''} <b>${yen(r.t+(x.add||0))}</b></span>`).join(' · ');
-  else v=`<b>${yen(r.t)}</b>`;
-  rows.push(['1박 체재비', v]);
-  if(r.s) rows.push(['왕복 송영비', `<span class="nw">1인 <b>${yen(r.s)}</b></span>`]);
-  return rows;
-}
 function priceBoxHtml(k){
-  const rows=priceRows(k); if(!rows.length) return '';
-  const I=PRICE_INFO[k]||{};
-  const sub = I.sub || (RES[k]&&RES[k].t ? '체재비는 숙박 · 식사 · 라운딩이 포함된 1인 1박 금액입니다' : '');
-  return rows.map(([a,b])=>`<div class="pb-row"><span class="pb-k">${a}</span><span class="pb-v">${b}</span></div>`).join('')
-    + (I.perk?`<div class="pb-perk"><span class="pk">혜택</span><span>${I.perk}</span></div>`:'')
-    + (sub?`<div class="pb-sub">${sub}</div>`:'')
-    + ((I.cond||[]).length?`<div class="pb-cond">${I.cond.map(c=>`<div>※ ${c}</div>`).join('')}</div>`:'');
+  return window.MT_PRICES ? MT_PRICES.box(k, {p:'pb', row:'pb-row', staySub:true, extra:PRICE_EXTRA[k]}) : '';
 }
 function priceShort(k){   // 목록 카드 한 줄 — 가장 짧은 일정의 「부터」 금액 · 또는 1박 체재비(룸타입·요일로 다르면 범위)
   const r=RES[k]||{};
