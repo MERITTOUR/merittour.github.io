@@ -662,13 +662,13 @@
     font-weight: 600;
   }
   /* facility-card 라운딩 조정 (투어 박스가 붙을 때) */
-  /* 카드 「링크 복사」(2026-12-09 · Min 「about에도 링크 복사 버튼 달아줘」 — /2027/ 숙소 카드와 같은 버튼) — 카드 주소(…/about/#fc-…)를 복사해 손님에게 보낸다 */
+  /* 카드 「예약하기」(2026-12-09 밤 · 종전 「링크 복사」) — 예약 홈페이지로 간다. 카드 주소(#fc-…)는 그대로 */
   .facility-card[id] { scroll-margin-top: 16px; }
   .facility-card[id] .name-en, .facility-card[id] .name-ko { padding-right: 96px; }
-  .fc-link { position: absolute; top: 12px; right: 12px; padding: 4px 10px; border: 1px solid #d5dbe5; border-radius: 999px;
-    background: #fff; color: #4a5a72; font: inherit; font-size: 12px; font-weight: 700; line-height: 1.4; cursor: pointer; white-space: nowrap; }
-  .fc-link.ok { background: #1a2740; border-color: #1a2740; color: #fff; }
-  @media (hover: hover) { .fc-link:hover { border-color: #B8935A; color: #1a2740; } .fc-link.ok:hover { color: #fff; } }
+  .fc-link { position: absolute; top: 12px; right: 12px; padding: 5px 12px; border: 1px solid #1a2740; border-radius: 999px;
+    background: #1a2740; color: #fff; font: inherit; font-size: 12.5px; font-weight: 700; line-height: 1.4; text-decoration: none; white-space: nowrap; }
+  @media (hover: hover) { .fc-link:hover { background: #26365a; } }
+  .facility-card.no-book .name-en, .facility-card.no-book .name-ko { padding-right: 0; }
   @media print { .fc-link { display: none; } .facility-card[id] .name-en, .facility-card[id] .name-ko { padding-right: 0; } }
   .facility-card.has-tour {
     border-radius: 10px 10px 0 0;
@@ -2821,37 +2821,19 @@ document.addEventListener('click', function (e) {
 });
 </script>
 <script>
-/* 운영 지역 카드 「링크 복사」 — 카드 주소(https://…/company/#fc-…)를 클립보드에 넣는다(/2027/ 숙소 카드와 같은 동작) */
+/* 운영 지역 카드 「예약하기」 — 예약 홈페이지(새 탭). 닐라이스프링스는 온라인 예약이 없어 달지 않는다 */
 (function () {
   'use strict';
-  function copyText(t) {
-    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t);
-    return new Promise(function (ok, no) {
-      var ta = document.createElement('textarea');
-      ta.value = t; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
-      document.body.appendChild(ta); ta.select();
-      try { if (document.execCommand('copy')) ok(); else no(); } catch (e) { no(e); }
-      document.body.removeChild(ta);
-    });
-  }
+  var BOOK_URL = 'https://www.merittour.co.kr/main';
   Array.prototype.forEach.call(document.querySelectorAll('.facility-card[id]'), function (card) {
+    if (card.id === 'fc-nilai') { card.classList.add('no-book'); return; }
     var ko = card.querySelector('.name-ko');
-    var b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'fc-link';
-    b.textContent = '🔗 링크 복사';
-    b.setAttribute('aria-label', (ko ? ko.textContent.trim() : '시설') + ' 링크 복사');
-    var timer;
-    b.addEventListener('click', function () {
-      var url = location.protocol === 'file:' ? 'https://merittour.github.io/company/#' + card.id
-                                              : location.origin + location.pathname + '#' + card.id;
-      copyText(url).then(function () {
-        b.textContent = '✓ 복사됨'; b.classList.add('ok');
-        clearTimeout(timer);
-        timer = setTimeout(function () { b.textContent = '🔗 링크 복사'; b.classList.remove('ok'); }, 2000);
-      }, function () { window.prompt('아래 주소를 복사해 주세요', url); });
-    });
-    card.appendChild(b);
+    var a = document.createElement('a');
+    a.className = 'fc-link';
+    a.href = BOOK_URL; a.target = '_blank'; a.rel = 'noopener';
+    a.setAttribute('aria-label', (ko ? ko.textContent.trim() : '시설') + ' 예약하기 (예약 홈페이지 · 새 창)');
+    a.innerHTML = '예약하기 <svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.14em"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg>';
+    card.appendChild(a);
   });
 })();
 </script>
