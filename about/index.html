@@ -132,8 +132,11 @@
     transform: scale(0.98);
   }
   .hero-btn-icon {
-    font-size: 18px;
+    font-size: 20px;
+    display: inline-flex;
   }
+  .hero-btn-primary .hero-btn-icon { color: #8a6a35; }
+  .ewrc-modal-btn .btn-icon { color: #8a6a35; }
   .slogan {
     font-size: 26px;
     font-weight: 700;
@@ -1652,15 +1655,15 @@
   <p class="hero-sub">일본 주요 골프 리조트 예약부터<br>항공 · 숙박 · 라운딩 · 송영까지</p>
   <div class="hero-buttons">
     <a href="#membership" class="hero-btn hero-btn-primary">
-      <span class="hero-btn-icon">🎫</span>
+      <span class="hero-btn-icon"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.14em"><path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4zM14 7v10"/></svg></span>
       <span>회원권 안내 바로가기</span>
     </a>
     <a href="#longstay" class="hero-btn hero-btn-primary">
-      <span class="hero-btn-icon">🏡</span>
+      <span class="hero-btn-icon"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.14em"><path d="M4 11l8-6 8 6v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/></svg></span>
       <span>장기숙박 계약 안내 바로가기</span><span class="closed-chip">마감</span>
     </a>
     <a href="/2027/" class="hero-btn hero-btn-primary">
-      <span class="hero-btn-icon">📋</span>
+      <span class="hero-btn-icon"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.14em"><path d="M5 6h14a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zM4 10h16M8 4v4M16 4v4"/></svg></span>
       <span>2027 예약 안내 바로가기</span>
     </a>
     <a href="tel:02-365-9800" class="hero-btn hero-btn-secondary"
@@ -1668,7 +1671,7 @@
        data-confirm-title="전화 상담 연결"
        data-confirm-msg="메리트투어 대표번호 02-365-9800으로 전화하시겠습니까?"
        onclick="return confirmAndGo(event, this);">
-      <span class="hero-btn-icon">📞</span>
+      <span class="hero-btn-icon"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.14em"><path d="M6 4h3l2 5-2 1.5a11 11 0 0 0 4.5 4.5L15 13l5 2v3a2 2 0 0 1-2 2A15 15 0 0 1 4 6a2 2 0 0 1 2-2z"/></svg></span>
       <span>전화 상담</span>
     </a>
     <a href="https://pf.kakao.com/_dxhWus/chat" class="hero-btn hero-btn-secondary"
@@ -1676,7 +1679,7 @@
        data-confirm-title="카카오톡 상담"
        data-confirm-msg="메리트투어 카카오톡 상담 채널로 이동하시겠습니까?"
        onclick="return confirmAndGo(event, this);">
-      <span class="hero-btn-icon">💬</span>
+      <span class="hero-btn-icon"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.14em"><path d="M5 5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-7l-4 4v-4H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/></svg></span>
       <span>카카오톡 상담</span>
     </a>
     <a href="https://www.merittour.co.kr" class="hero-btn hero-btn-secondary"
@@ -1684,7 +1687,7 @@
        data-confirm-title="홈페이지 이동"
        data-confirm-msg="메리트투어 공식 홈페이지(www.merittour.co.kr)로 이동하시겠습니까?"
        onclick="return confirmAndGo(event, this);">
-      <span class="hero-btn-icon">🏠</span>
+      <span class="hero-btn-icon"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.14em"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg></span>
       <span>홈페이지 바로가기</span>
     </a>
   </div>
@@ -1804,7 +1807,7 @@
   <!-- 모달 열기 버튼 2개 -->
   <div class="ewrc-modal-btns">
     <button class="ewrc-modal-btn" onclick="openModal('modal-contract')">
-      <span class="btn-icon">📄</span>
+      <span class="btn-icon"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.14em"><path d="M7 3h7l5 5v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM14 3v5h5M9 13h6M9 17h6"/></svg></span>
       <span class="btn-body">
         회원가입 계약서 전문 보기
         <div class="btn-sub">제1조~제12조 · 열람 전용</div>
@@ -1812,7 +1815,7 @@
       <span class="btn-arr"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.14em"><path d="M9 5l7 7-7 7"/></svg></span>
     </button>
     <a class="ewrc-modal-btn" href="./docs/#ewrc" style="text-decoration:none;">
-      <span class="btn-icon">✏️</span>
+      <span class="btn-icon"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.14em"><path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/></svg></span>
       <span class="btn-body">
         가입 서류 작성 안내
         <div class="btn-sub">서류마다 채우실 곳 · 작성 예시 · 은행 등록 · 보내실 곳</div>
@@ -1872,7 +1875,7 @@
   <!-- 모달 열기 버튼 -->
   <div class="ewrc-modal-btns">
     <button class="ewrc-modal-btn" onclick="openModal('modal-longstay')">
-      <span class="btn-icon">🏡</span>
+      <span class="btn-icon"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.14em"><path d="M4 11l8-6 8 6v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/></svg></span>
       <span class="btn-body">
         장기숙박 안내 · 이용 규정 보기
         <div class="btn-sub">시설 · 이용 방법 · 특전 · 요금 · 열람 전용</div>
@@ -1880,7 +1883,7 @@
       <span class="btn-arr"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.14em"><path d="M9 5l7 7-7 7"/></svg></span>
     </button>
     <button class="ewrc-modal-btn" onclick="openModal('modal-longstay-contract')">
-      <span class="btn-icon">📄</span>
+      <span class="btn-icon"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.14em"><path d="M7 3h7l5 5v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM14 3v5h5M9 13h6M9 17h6"/></svg></span>
       <span class="btn-body">
         장기숙박 계약서 전문 보기
         <div class="btn-sub">제1조~제9조 · 첨부 1-1 · v1.5 원문 · 열람 전용</div>
@@ -1888,7 +1891,7 @@
       <span class="btn-arr"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.14em"><path d="M9 5l7 7-7 7"/></svg></span>
     </button>
     <a class="ewrc-modal-btn" href="./docs/#kuju" style="text-decoration:none;">
-      <span class="btn-icon">✏️</span>
+      <span class="btn-icon"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.14em"><path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/></svg></span>
       <span class="btn-body">
         가입 서류 작성 안내
         <div class="btn-sub">개인 · 법인 · 서류마다 채우실 곳 · 작성 예시</div>
@@ -2233,7 +2236,7 @@
        data-confirm-title="전화 상담 연결"
        data-confirm-msg="메리트투어 대표번호 02-365-9800으로 전화하시겠습니까?"
        onclick="return confirmAndGo(event, this);">
-      <span class="btn-icon">📞</span>
+      <span class="btn-icon"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.14em"><path d="M6 4h3l2 5-2 1.5a11 11 0 0 0 4.5 4.5L15 13l5 2v3a2 2 0 0 1-2 2A15 15 0 0 1 4 6a2 2 0 0 1 2-2z"/></svg></span>
       <span class="btn-text">
         전화 상담
         <div class="btn-sub">02-365-9800 · 평일 09:00~18:00</div>
@@ -2245,7 +2248,7 @@
        data-confirm-title="카카오톡 상담"
        data-confirm-msg="메리트투어 카카오톡 상담 채널로 이동하시겠습니까?"
        onclick="return confirmAndGo(event, this);">
-      <span class="btn-icon">💬</span>
+      <span class="btn-icon"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.14em"><path d="M5 5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-7l-4 4v-4H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/></svg></span>
       <span class="btn-text">
         카카오톡 상담
         <div class="btn-sub">실시간 문의</div>
@@ -2257,7 +2260,7 @@
        data-confirm-title="홈페이지 이동"
        data-confirm-msg="메리트투어 공식 홈페이지(www.merittour.co.kr)로 이동하시겠습니까?"
        onclick="return confirmAndGo(event, this);">
-      <span class="btn-icon">🏠</span>
+      <span class="btn-icon"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.14em"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg></span>
       <span class="btn-text">
         홈페이지 바로가기
         <div class="btn-sub">www.merittour.co.kr</div>
@@ -2265,7 +2268,7 @@
       <span class="btn-arrow"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.14em"><path d="M9 5l7 7-7 7"/></svg></span>
     </a>
     <a href="#" class="btn" id="vcard-btn">
-      <span class="btn-icon">📇</span>
+      <span class="btn-icon"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.14em"><path d="M4 6h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zM7.3 11a1.7 1.7 0 1 0 3.4 0 1.7 1.7 0 1 0-3.4 0M6.3 15.5c.7-1.6 4.7-1.6 5.4 0M14.5 10.5H18M14.5 13.5H18"/></svg></span>
       <span class="btn-text">
         주소록에 저장
         <div class="btn-sub">메리트투어 연락처 저장</div>
