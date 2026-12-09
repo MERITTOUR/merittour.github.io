@@ -268,9 +268,9 @@
   .lg-jp{font-size:13px;font-weight:600;color:var(--gold)}
   /* 숙소 카드 「예약하기」(2026-12-09 밤 · 종전 「링크 복사」) — 이름 줄 오른쪽 위 · 이름이 밑으로 들어가지 않게 이름 줄 오른쪽을 비운다 */
   .lodging li[id]{position:relative}
-  .lodging li[id] > .lg-name{padding-right:96px}
-  .lg-link{position:absolute;top:12px;right:12px;padding:5px 12px;border:1px solid var(--olive-deep);border-radius:999px;
-    background:var(--olive-deep);color:#fff;font:inherit;font-size:12.5px;font-weight:700;line-height:1.4;text-decoration:none;white-space:nowrap}
+  .lodging li[id] > .lg-name{padding-right:128px}
+  .lg-link{position:absolute;top:11px;right:12px;padding:8px 16px;box-shadow:0 3px 10px rgba(30,38,24,.18);border:1px solid var(--olive-deep);border-radius:999px;
+    background:var(--olive-deep);color:#fff;font:inherit;font-size:14.5px;font-weight:800;line-height:1.4;text-decoration:none;white-space:nowrap}
   @media (hover:hover){ .lg-link:hover{filter:brightness(1.12)} }
   .lodging li.no-book > .lg-name{padding-right:0}
   @media print{ .lg-link{display:none} .lodging li[id] > .lg-name{padding-right:0} }
@@ -1354,7 +1354,7 @@
 
 <div class="fabs">
   <button class="fab fab-kakao" id="fabKakao" type="button">카카오톡 상담</button>
-  <a class="fab fab-site" id="fabSite" href="https://www.merittour.co.kr" target="_blank" rel="noopener"><span>예약 홈페이지<span class="fab-long"> 바로가기</span></span></a>
+  <a class="fab fab-site" id="fabSite" href="https://www.merittour.co.kr"><span>예약 홈페이지<span class="fab-long"> 바로가기</span></span></a>
   <nav class="fab-switch" aria-label="안내문 오가기">
     <span aria-current="page">2027 안내</span>
     <a href="/2027/booking/">예약 방법</a>
