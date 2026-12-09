@@ -611,6 +611,13 @@
     margin-right: 4px;
   }
   .tour-airport .nw, .region-note-small .nw, .tour-price .nw { white-space: nowrap; }
+  /* 장기숙박 계약 모집 마감 표기(2026-12-09) */
+  .closed-chip { flex: none; margin-left: 8px; padding: 2px 9px; border-radius: 999px; background: #1a2740; color: #fff; font-size: 12px; font-weight: 700; letter-spacing: .02em; }
+  .rail-closed { font-size: 11px; font-weight: 700; color: #8a6a35; }
+  .ewrc-badge.closed-badge { background: #1a2740; margin-left: 6px; }
+  .closed-note { max-width: 560px; margin: 0 auto 18px; padding: 16px 18px; border: 1px solid #d9c7a3; border-left: 4px solid #B8935A; border-radius: 12px; background: #fbf8f1; text-align: left; }
+  .closed-note .cn-title { font-size: 16.5px; font-weight: 800; color: #1a2740; line-height: 1.45; }
+  .closed-note .cn-text { margin-top: 4px; font-size: 14px; color: #4a5a72; line-height: 1.6; }
   /* 운영 일정 상자 안 요금(2026-12-08 · Min 「about에도 요금 같은 방식으로」 — /2027/ 숙소 카드의 요금 상자와 같은 꼴) */
   .tour-price {
     margin-top: 12px;
@@ -1660,7 +1667,7 @@
     </a>
     <a href="#longstay" class="hero-btn hero-btn-primary">
       <span class="hero-btn-icon">🏡</span>
-      <span>장기숙박 계약 안내 바로가기</span>
+      <span>장기숙박 계약 안내 바로가기</span><span class="closed-chip">마감</span>
     </a>
     <a href="/2027/" class="hero-btn hero-btn-primary">
       <span class="hero-btn-icon">📋</span>
@@ -1701,7 +1708,7 @@
 <nav class="rail" id="rail" aria-label="섹션 바로가기">
   <a href="#company" data-t="company">회사 소개</a>
   <a href="#membership" data-t="membership">회원권 안내</a>
-  <a href="#longstay" data-t="longstay">장기숙박 계약</a>
+  <a href="#longstay" data-t="longstay">장기숙박 계약 <span class="rail-closed">마감</span></a>
   <a href="#destinations" data-t="destinations">운영 지역</a>
   <a href="#contact" data-t="contact">상담 문의</a>
 </nav>
@@ -1829,9 +1836,16 @@
 <section class="ewrc" id="longstay">
   <div style="text-align:center; margin-bottom:4px;">
     <span class="ewrc-badge" style="background:#2E5A88;">🏡 회원 전용 · 장기숙박</span>
+    <span class="ewrc-badge closed-badge">모집 마감</span>
   </div>
   <div class="section-title">LONG-STAY</div>
   <h2 class="section-heading">장기숙박형 숙소 안내</h2>
+
+  <!-- 모집 마감 안내(2026-12-09 · Min 「장기숙박형 계약은 이제 마감되었음 · 마감표기 · 많은 성원에 감사드립니다 이런 느낌」) -->
+  <div class="closed-note">
+    <div class="cn-title">장기숙박 계약 모집이 마감되었습니다</div>
+    <div class="cn-text">많은 성원에 감사드립니다. 아래 내용은 계약하신 회원님을 위한 이용 안내입니다.</div>
+  </div>
 
   <!-- 핵심 정보 카드 -->
   <div class="ewrc-hero-card">
