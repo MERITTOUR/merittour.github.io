@@ -621,6 +621,13 @@
   .tour-price .tp-cond > div { padding-left: 1.1em; text-indent: -1.1em; }
   .tour-price .tp-cond > div + div { margin-top: 3px; }
   .tour-price .tp-sub { margin-top: 5px; padding-top: 5px; border-top: 1px dashed #e0e4ec; font-size: 11.5px; color: #6a7a92; line-height: 1.5; }
+  /* 운영 일정 상자 안 영상(2026-12-09 · Min 「about에도 쿠쥬고겐 영상 넣어줘」 — /2027/ 과 같은 유튜브 영상 · 누를 때만 플레이어를 끼운다) */
+  .tour-video { margin-top: 12px; }
+  .tour-video .tv-label { font-size: 12.5px; font-weight: 700; color: #1a2740; margin-bottom: 6px; }
+  .tour-video .tv-frame { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; padding: 0; border-radius: 8px; overflow: hidden; background: #1a2740; cursor: pointer; }
+  .tour-video .tv-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .tour-video .tv-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .tour-video .tv-play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 8px 16px; border-radius: 999px; background: rgba(255,255,255,0.94); color: #1a2740; font-size: 13px; font-weight: 700; box-shadow: 0 2px 10px rgba(0,0,0,0.25); white-space: nowrap; }
   .tour-airport {
     margin-bottom: 8px;
     padding-bottom: 10px;
@@ -1906,6 +1913,8 @@
         <div class="tour-row"><span class="tr-period">7박 8일 (수→수)</span></div>
         <div class="tour-rounding"><span class="tr-icon">⛳</span>아소 야마나미CC 27홀 · 주중 18홀 + 9홀 서비스 라운딩 · 주말·공휴일 18홀</div>
         <div class="tour-price"><div class="tp"><span class="tp-k">1박 체재비</span><span class="tp-v"><span class="nw">야마나미 호텔 <b>15,000엔</b></span> · <span class="nw">아소 프레스티지 <b>18,000엔</b></span> · <span class="nw">그 밖의 독채 숙소 <b>15,000엔</b></span></span></div><div class="tp"><span class="tp-k">왕복 송영비</span><span class="tp-v"><span class="nw">1인 <b>6,000엔</b></span></span></div><div class="tp-sub">체재비는 숙박 · 식사 · 라운딩이 포함된 금액</div><div class="tp-perk"><span class="pk">혜택</span><span>아소 프레스티지 — 일본 쇼츄 1병 서비스 · 라운딩 전기카트 무료</span></div><div class="tp-cond"><div>※ 야마나미 호텔 싱글룸 요청 시 <span class="nw">1박 · 1인당 2,200엔</span> 추가</div><div>※ 히노키 스테이 · 돔스테이 · 쿠쥬 프라이빗 타운은 2인 1동 기준 · 부득이하게 1인이 단독 사용하면 <span class="nw">1박 4,400엔</span> 추가</div><div>※ 소보 테라스(4인) · 아소 프레스티지(8인)는 정원 기준 예약 · 인원이 줄면 객실이 남아 있는 다른 숙소로 옮겨 드리며, 옮길 객실이 없으면 그대로 이용하시고 빈자리 <span class="nw">1인당 1박 4,400엔</span>(아소 프레스티지 <span class="nw">5,500엔</span>) 추가</div></div></div>
+        <div class="tour-video"><div class="tv-label">🎬 아소 야마나미 리조트 영상 · 4K</div><button type="button" class="tv-frame" data-yt="V-CTsKur8xM" aria-label="아소 야마나미 리조트 영상 · 4K 재생"><img src="https://i.ytimg.com/vi/V-CTsKur8xM/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="tv-play">▶ 영상 보기</span></button></div>
+        <div class="tour-video"><div class="tv-label">🎬 리조트 안 독채 숙소 · 시즈노야도 료칸 영상</div><button type="button" class="tv-frame" data-yt="CHAzvOWfP-Y" aria-label="리조트 안 독채 숙소 · 시즈노야도 료칸 영상 재생"><img src="https://i.ytimg.com/vi/CHAzvOWfP-Y/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="tv-play">▶ 영상 보기</span></button></div>
       </div>
       <div class="facility-card has-tour">
         <div class="name-en">The Guernsey Hotel &amp; Resort</div>
@@ -1920,6 +1929,7 @@
         <div class="tour-row"><span class="tr-period">7박 8일 (목→목)</span></div>
         <div class="tour-rounding"><span class="tr-icon">⛳</span>쿠쥬고겐CC · 아소 야마나미CC (2색 골프)</div>
         <div class="tour-price"><div class="tp"><span class="tp-k">1박 체재비</span><span class="tp-v"><b>17,000엔</b></span></div><div class="tp"><span class="tp-k">왕복 송영비</span><span class="tp-v"><span class="nw">1인 <b>6,000엔</b></span></span></div><div class="tp-cond"><div>※ 싱글룸이 없어 2인 1실 기준 · 부득이하게 1인이 단독 사용하면 <span class="nw">1박 4,400엔</span> 추가</div></div></div>
+        <div class="tour-video"><div class="tv-label">🎬 쿠쥬고겐CC 영상</div><button type="button" class="tv-frame" data-yt="i-yGY-AAmbM" aria-label="쿠쥬고겐CC 영상 재생"><img src="https://i.ytimg.com/vi/i-yGY-AAmbM/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="tv-play">▶ 영상 보기</span></button></div>
       </div>
       <div class="facility-card has-tour">
         <div class="name-en">Shizunoyado Ryokan</div>
@@ -1989,6 +1999,7 @@
         <div class="tour-row"><span class="tr-period">7박 8일 (일→일)</span></div>
         <div class="tour-rounding"><span class="tr-icon">⛳</span>포틴힐즈CC · 주중 18홀 + 9홀 서비스 라운딩 · 주말·공휴일 18홀</div>
         <div class="tour-price"><div class="tp"><span class="tp-k">1박 체재비</span><span class="tp-v"><b>15,000엔</b></span></div><div class="tp"><span class="tp-k">왕복 송영비</span><span class="tp-v"><span class="nw">1인 <b>12,000엔</b></span></span></div><div class="tp-perk"><span class="pk">혜택</span><span>4명 1팀 단위 예약은 추가 요금 없음</span></div><div class="tp-cond"><div>※ 2명 — 다른 2인 팀과 한 조로 라운딩하는 조인 플레이 · 2팀 4명 혼합 카트가 원칙(2인 단독 카트 희망 시 <span class="nw">1인당 1일 2,200엔</span> 추가 · 운영 상황에 따라 어려울 수 있음) · 패밀리룸(4인실) 예약 불가(트윈룸으로)</div><div>※ 3명 — 패밀리룸 이용 시 부족한 1명분 객실 요금 <span class="nw">1박 2,200엔</span> 추가 · 카트 3명 탑승은 2027년부터 부족한 1명분 <span class="nw">1일 1,320엔</span>(부가세 포함) 추가</div></div></div>
+        <div class="tour-video"><div class="tv-label">🎬 포틴힐즈CC 영상</div><button type="button" class="tv-frame" data-yt="utuVMUTlnjE" aria-label="포틴힐즈CC 영상 재생"><img src="https://i.ytimg.com/vi/utuVMUTlnjE/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="tv-play">▶ 영상 보기</span></button></div>
       </div>
     </div>
 
@@ -2770,6 +2781,19 @@
   window.addEventListener('resize', onScroll);
   apply();
 })();
+</script>
+<script>
+/* 운영 일정 상자 안 영상 — 썸네일을 누를 때만 플레이어를 끼운다(처음부터 박으면 유튜브 스크립트가 딸려 온다 · /2027/ 과 같은 방식) */
+document.addEventListener('click', function (e) {
+  var b = e.target.closest && e.target.closest('.tour-video .tv-frame[data-yt]');
+  if (!b || b.querySelector('iframe')) return;
+  var f = document.createElement('iframe');
+  f.src = 'https://www.youtube-nocookie.com/embed/' + b.getAttribute('data-yt') + '?autoplay=1&rel=0&playsinline=1';
+  f.title = b.getAttribute('aria-label') || '영상';
+  f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+  f.allowFullscreen = true;
+  b.innerHTML = ''; b.appendChild(f); b.removeAttribute('aria-label'); b.style.cursor = 'default';
+});
 </script>
 <script defer src="/assets/fresh.js"></script>
 </body>
