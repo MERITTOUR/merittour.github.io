@@ -34,12 +34,19 @@
   .wrap{max-width:760px;margin:0 auto;padding:0 18px 80px}
 
   /* 머리 */
-  .top{background:var(--ink);color:#fff;padding:34px 18px 26px}
+  .top{color:#fff;padding:30px 18px 28px;background:linear-gradient(180deg,rgba(20,34,61,.62) 0%,rgba(20,34,61,.78) 55%,rgba(12,23,44,.92) 100%),url("../assets/bg.webp") center 45%/cover no-repeat,#14223d}
+  @media (max-width:700px){ .top{background:linear-gradient(180deg,rgba(20,34,61,.62) 0%,rgba(20,34,61,.78) 55%,rgba(12,23,44,.92) 100%),url("../assets/bg-m.webp") center 40%/cover no-repeat,#14223d} }
+  .top .logo{display:block;width:150px;height:auto;margin:0 0 20px}
+  @media (prefers-reduced-motion:no-preference){
+    @keyframes soft{to{opacity:1;transform:none}}
+    .top .in > *{opacity:0;transform:translateY(6px);animation:soft 1.2s cubic-bezier(.33,0,.2,1) forwards}
+    .top .in > :nth-child(2){animation-delay:.15s} .top .in > :nth-child(3){animation-delay:.3s} .top .in > :nth-child(4){animation-delay:.45s} .top .in > :nth-child(5){animation-delay:.6s}
+  }
   .top .in{max-width:760px;margin:0 auto}
-  .top .eyebrow{font-size:12px;letter-spacing:.14em;color:#c9b489;font-weight:700}
-  .top h1{margin:6px 0 8px;font-size:26px;line-height:1.3;font-weight:800}
-  .top p{margin:0;font-size:14px;color:#c8d0dd}
-  .legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin:14px 0 0;font-size:13px;color:#e6eaf1}
+  .top .eyebrow{font-size:12px;letter-spacing:.16em;color:#E3C999;font-weight:500}
+  .top h1{margin:8px 0 10px;font-size:26px;line-height:1.3;font-weight:700;letter-spacing:-.01em}
+  .top p{margin:0;font-size:14.5px;color:#dbe1ea}
+  .legend{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:16px 0 0;padding-top:14px;border-top:1px solid rgba(227,201,153,.28);font-size:13px;color:#e6eaf1}
   .legend .box{display:inline-block;width:14px;height:14px;border:2px solid var(--red);border-radius:3px;vertical-align:-2px;margin-right:6px;background:#fff}
   .legend .ink{color:#9dc0ff;font-weight:800}
   .legend .seal-ex{display:inline-block;width:16px;height:16px;border:1.5px solid var(--red);border-radius:50%;color:var(--red);font-size:9px;line-height:13px;text-align:center;vertical-align:-3px;margin-right:4px;font-weight:800}
@@ -59,8 +66,8 @@
   /* 준비물 체크리스트 */
   .check{list-style:none;margin:0;padding:0;display:grid;gap:8px}
   .check li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;gap:12px;align-items:flex-start}
-  .check .no{flex:none;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:2px}
-  .check .no.att{background:#fff;color:var(--gold-deep);border:2px solid var(--gold)}
+  .check .no{flex:none;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;display:flex;align-items:center;justify-content:center;margin-top:2px}
+  .check .no.att{background:#fff;color:var(--gold-deep);border:1.5px solid var(--gold)}
   .check b{color:var(--ink)}
   .check .sub{display:block;font-size:13px;color:var(--muted);margin-top:2px}
   .check .warn{color:var(--red);font-weight:700}
@@ -124,7 +131,7 @@
   @media (max-width:480px){ .frow{grid-template-columns:92px 1fr} .info dl{grid-template-columns:82px 1fr} .top h1{font-size:23px} }
   @media print{
     body{background:#fff} .tabs,.top-back,.print{display:none!important} .panel{display:block!important;page-break-before:always} .panel:first-of-type{page-break-before:auto}
-    .top{background:#fff;color:#000;padding:0 0 10px} .top p,.top .eyebrow,.legend{color:#333}
+    .top{background:#fff;color:#000;padding:0 0 10px} .top .logo{display:none} .top p,.top .eyebrow,.legend{color:#333}
   }
 </style>
 </head>
@@ -133,7 +140,8 @@
 <button class="print" type="button" onclick="window.print()">인쇄</button>
 
 <div class="top"><div class="in">
-  <div class="eyebrow">MERITTOUR · 가입 서류 안내</div>
+  <img class="logo" src="/assets/logo-horizontal-white.png" width="512" height="93" alt="메리트투어 MERITTOUR">
+  <div class="eyebrow">Membership Golf Reservation Center</div>
   <h1>가입 서류 작성 안내</h1>
   <p>서류마다 <b style="color:#fff">회원님께서 직접 채우실 곳</b>만 골라 예시와 함께 보여 드립니다. 나머지 칸은 인쇄되어 있거나 메리트투어가 채웁니다.</p>
   <div class="legend">
@@ -155,22 +163,22 @@
     <h2><span class="n">01</span>준비하실 것</h2>
     <p class="lead">메리트투어가 서류 ①~⑤를 등기우편으로 보내 드립니다. 아래를 모두 갖추어 한 봉투에 넣어 보내 주세요.</p>
     <ul class="check">
-      <li><span class="no">①</span><div><b>입회신청서</b> 1부<span class="sub">공란 없이 기입 · 자필 서명 · 성함 옆 인감 날인</span></div></li>
-      <li><span class="no">②</span><div><b>위임장</b> 1부<span class="sub">위임인 성명 · 주민등록번호 · 주소 · 성명 옆 인감 날인</span></div></li>
-      <li><span class="no">③</span><div><b>개인(신용)정보 수집·이용 동의서</b> 1부 (KB국민은행 서식)<span class="sub">「동의함」 두 곳 체크 · 본인 성명 옆 인감 날인</span></div></li>
-      <li><span class="no">④</span><div><b>외화송금신청서</b> 1부 (KB국민은행 서식)<span class="sub">「보내시는 분」 칸과 맨 아래 신청인란만</span></div></li>
-      <li><span class="no">⑤</span><div><b>회원가입계약서</b> 2부 중 1부<span class="sub">가입계약자란 기입 · 인감 날인 · <b>1부는 회원님이 보관</b></span></div></li>
-      <li><span class="no att">ⓐ</span><div><b>개인 인감증명서</b> 1부 (원본)<span class="sub"><span class="warn">최근 1개월 이내 발급 · 「금융기관 제출용」</span> · 온라인 발급분은 안 됩니다</span></div></li>
-      <li><span class="no att">ⓑ</span><div><b>여권 사본</b> 1부<span class="sub">부부 회원은 배우자 여권 사본 1부를 함께</span></div></li>
-      <li><span class="no att">ⓒ</span><div><b>신분증 사본</b> 1부 (주민등록증 또는 운전면허증)<span class="sub"><span class="warn">휴대폰으로 찍은 사진은 안 됩니다</span> — 복사본으로</span></div></li>
-      <li><span class="no att">ⓓ</span><div><b>KB국민은행 방문 — CDD·EDD 등록</b><span class="sub">신분증 지참 · 등록 확인 후 메리트투어로 전화 (아래 05 참고)</span></div></li>
+      <li><span class="no">1</span><div><b>입회신청서</b> 1부<span class="sub">공란 없이 기입 · 자필 서명 · 성함 옆 인감 날인</span></div></li>
+      <li><span class="no">2</span><div><b>위임장</b> 1부<span class="sub">위임인 성명 · 주민등록번호 · 주소 · 성명 옆 인감 날인</span></div></li>
+      <li><span class="no">3</span><div><b>개인(신용)정보 수집·이용 동의서</b> 1부 (KB국민은행 서식)<span class="sub">「동의함」 두 곳 체크 · 본인 성명 옆 인감 날인</span></div></li>
+      <li><span class="no">4</span><div><b>외화송금신청서</b> 1부 (KB국민은행 서식)<span class="sub">「보내시는 분」 칸과 맨 아래 신청인란만</span></div></li>
+      <li><span class="no">5</span><div><b>회원가입계약서</b> 2부 중 1부<span class="sub">가입계약자란 기입 · 인감 날인 · <b>1부는 회원님이 보관</b></span></div></li>
+      <li><span class="no att">a</span><div><b>개인 인감증명서</b> 1부 (원본)<span class="sub"><span class="warn">최근 1개월 이내 발급 · 「금융기관 제출용」</span> · 온라인 발급분은 안 됩니다</span></div></li>
+      <li><span class="no att">b</span><div><b>여권 사본</b> 1부<span class="sub">부부 회원은 배우자 여권 사본 1부를 함께</span></div></li>
+      <li><span class="no att">c</span><div><b>신분증 사본</b> 1부 (주민등록증 또는 운전면허증)<span class="sub"><span class="warn">휴대폰으로 찍은 사진은 안 됩니다</span> — 복사본으로</span></div></li>
+      <li><span class="no att">d</span><div><b>KB국민은행 방문 — CDD·EDD 등록</b><span class="sub">신분증 지참 · 등록 확인 후 메리트투어로 전화 (아래 05 참고)</span></div></li>
     </ul>
 
     <h2><span class="n">02</span>서류별 채우실 곳</h2>
     <p class="lead">각 서류에서 빨간 테두리 안만 채우시면 됩니다. 예시의 이름·번호·주소는 모두 가상입니다.</p>
 
     <div class="doc">
-      <h3><span class="no">①</span>입회신청서</h3>
+      <h3><span class="no">1</span>입회신청서</h3>
       <p class="what">회원 정보를 등록하는 서류입니다. 모든 칸을 빠짐없이 적어 주세요.</p>
       <div class="box"><div class="box-label">공란 없이 기입</div>
         <div class="form">
@@ -198,7 +206,7 @@
     </div>
 
     <div class="doc">
-      <h3><span class="no">②</span>위임장</h3>
+      <h3><span class="no">2</span>위임장</h3>
       <p class="what">회원권 구입에 따른 매매신고와 해외송금을 메리트투어가 대신 처리할 수 있게 위임하는 서류입니다.</p>
       <div class="box"><div class="box-label">위임인 (회원님)</div>
         <div class="form">
@@ -214,7 +222,7 @@
     </div>
 
     <div class="doc">
-      <h3><span class="no">③</span>개인(신용)정보 수집·이용 동의서</h3>
+      <h3><span class="no">3</span>개인(신용)정보 수집·이용 동의서</h3>
       <p class="what">KB국민은행 서식입니다. 해외송금을 위해 은행이 회원님 정보를 확인하는 데 동의하는 서류입니다.</p>
       <div class="box"><div class="box-label">두 곳 체크 + 성명</div>
         <div class="form">
@@ -229,7 +237,7 @@
     </div>
 
     <div class="doc">
-      <h3><span class="no">④</span>외화송금신청서</h3>
+      <h3><span class="no">4</span>외화송금신청서</h3>
       <p class="what">KB국민은행 서식입니다. 받는 곳(SaiZen Co., Ltd. · The Higo Bank)과 송금 사유는 인쇄되어 있습니다.</p>
       <div class="box"><div class="box-label">「보내시는 분」 칸만</div>
         <div class="form">
@@ -252,7 +260,7 @@
     </div>
 
     <div class="doc">
-      <h3><span class="no">⑤</span>회원가입계약서 (2부)</h3>
+      <h3><span class="no">5</span>회원가입계약서 (2부)</h3>
       <p class="what">제1조~제12조가 인쇄된 계약서입니다. 마지막 장의 가입계약자란만 채우시면 됩니다.</p>
       <div class="box"><div class="box-label">마지막 장 · 가입계약자</div>
         <div class="form">
@@ -295,21 +303,21 @@
     <h2><span class="n">01</span>준비하실 것</h2>
     <p class="lead">메리트투어가 서류 ①~④를 등기우편으로 보내 드립니다. 아래를 모두 갖추어 한 봉투에 넣어 보내 주세요.</p>
     <ul class="check">
-      <li><span class="no">①</span><div><b>장기 숙박형 숙소 이용 계약서</b> 2부 중 1부<span class="sub">「갑」(계약 회원)란 기입 · 성명 옆 인감 날인 · <b>1부는 회원님이 보관</b></span></div></li>
-      <li><span class="no">②</span><div><b>위임장</b> 1부<span class="sub">위임인 성명 · 주민등록번호 · 주소 · 성명 옆 인감 날인</span></div></li>
-      <li><span class="no">③</span><div><b>개인(신용)정보 수집·이용 동의서</b> 1부 (KB국민은행 서식)<span class="sub">「동의함」 두 곳 체크 · 본인 성명 옆 인감 날인</span></div></li>
-      <li><span class="no">④</span><div><b>외화송금신청서</b> 1부 (KB국민은행 서식)<span class="sub">「보내시는 분」 칸과 맨 아래 신청인란만</span></div></li>
-      <li><span class="no att">ⓐ</span><div><b>개인 인감증명서</b> 1부 (원본)<span class="sub"><span class="warn">최근 1개월 이내 발급 · 「금융기관 제출용」</span> · 온라인 발급분은 안 됩니다</span></div></li>
-      <li><span class="no att">ⓑ</span><div><b>여권 사본</b> 1부<span class="sub">부부 회원은 배우자 여권 사본 1부를 함께</span></div></li>
-      <li><span class="no att">ⓒ</span><div><b>신분증 사본</b> 1부 (주민등록증 또는 운전면허증)<span class="sub"><span class="warn">휴대폰으로 찍은 사진은 안 됩니다</span> — 복사본으로</span></div></li>
-      <li><span class="no att">ⓓ</span><div><b>KB국민은행 방문 — CDD·EDD 등록</b><span class="sub">신분증 지참 · 등록 확인 후 메리트투어로 전화 (아래 05 참고)</span></div></li>
+      <li><span class="no">1</span><div><b>장기 숙박형 숙소 이용 계약서</b> 2부 중 1부<span class="sub">「갑」(계약 회원)란 기입 · 성명 옆 인감 날인 · <b>1부는 회원님이 보관</b></span></div></li>
+      <li><span class="no">2</span><div><b>위임장</b> 1부<span class="sub">위임인 성명 · 주민등록번호 · 주소 · 성명 옆 인감 날인</span></div></li>
+      <li><span class="no">3</span><div><b>개인(신용)정보 수집·이용 동의서</b> 1부 (KB국민은행 서식)<span class="sub">「동의함」 두 곳 체크 · 본인 성명 옆 인감 날인</span></div></li>
+      <li><span class="no">4</span><div><b>외화송금신청서</b> 1부 (KB국민은행 서식)<span class="sub">「보내시는 분」 칸과 맨 아래 신청인란만</span></div></li>
+      <li><span class="no att">a</span><div><b>개인 인감증명서</b> 1부 (원본)<span class="sub"><span class="warn">최근 1개월 이내 발급 · 「금융기관 제출용」</span> · 온라인 발급분은 안 됩니다</span></div></li>
+      <li><span class="no att">b</span><div><b>여권 사본</b> 1부<span class="sub">부부 회원은 배우자 여권 사본 1부를 함께</span></div></li>
+      <li><span class="no att">c</span><div><b>신분증 사본</b> 1부 (주민등록증 또는 운전면허증)<span class="sub"><span class="warn">휴대폰으로 찍은 사진은 안 됩니다</span> — 복사본으로</span></div></li>
+      <li><span class="no att">d</span><div><b>KB국민은행 방문 — CDD·EDD 등록</b><span class="sub">신분증 지참 · 등록 확인 후 메리트투어로 전화 (아래 05 참고)</span></div></li>
     </ul>
 
     <h2><span class="n">02</span>서류별 채우실 곳</h2>
     <p class="lead">각 서류에서 빨간 테두리 안만 채우시면 됩니다. 예시의 이름·번호·주소는 모두 가상입니다.</p>
 
     <div class="doc">
-      <h3><span class="no">①</span>장기 숙박형 숙소 이용 계약서 (2부)</h3>
+      <h3><span class="no">1</span>장기 숙박형 숙소 이용 계약서 (2부)</h3>
       <p class="what">제1조~제9조와 첨부 1-1(숙소 안내 및 이용 규정)이 인쇄된 계약서입니다. 마지막 장의 「갑」 &lt;계약 회원&gt; 란만 채우시면 됩니다.</p>
       <div class="box"><div class="box-label">마지막 장 · “갑” 〈계약 회원〉</div>
         <div class="form">
@@ -325,7 +333,7 @@
     </div>
 
     <div class="doc">
-      <h3><span class="no">②</span>위임장</h3>
+      <h3><span class="no">2</span>위임장</h3>
       <p class="what">예탁보증금의 해외송금을 메리트투어가 대신 처리할 수 있게 위임하는 서류입니다.</p>
       <div class="box"><div class="box-label">위임인 (회원님)</div>
         <div class="form">
@@ -341,7 +349,7 @@
     </div>
 
     <div class="doc">
-      <h3><span class="no">③</span>개인(신용)정보 수집·이용 동의서</h3>
+      <h3><span class="no">3</span>개인(신용)정보 수집·이용 동의서</h3>
       <p class="what">KB국민은행 서식입니다. 해외송금을 위해 은행이 회원님 정보를 확인하는 데 동의하는 서류입니다.</p>
       <div class="box"><div class="box-label">두 곳 체크 + 성명</div>
         <div class="form">
@@ -353,7 +361,7 @@
     </div>
 
     <div class="doc">
-      <h3><span class="no">④</span>외화송금신청서</h3>
+      <h3><span class="no">4</span>외화송금신청서</h3>
       <p class="what">KB국민은행 서식입니다. 받는 곳(SaiZen Co., Ltd. · The Higo Bank)과 송금 사유(장기숙박회원권)는 인쇄되어 있습니다.</p>
       <div class="box"><div class="box-label">「보내시는 분」 칸만</div>
         <div class="form">
@@ -402,24 +410,24 @@
     <h2><span class="n">01</span>준비하실 것</h2>
     <p class="lead">법인 명의로 가입하실 때는 법인용 계약서를 보내 드리며, 도장은 모두 <b>법인 인감</b>입니다.</p>
     <ul class="check">
-      <li><span class="no">①</span><div><b>장기 숙박형 숙소 이용 계약서(법인)</b> 2부 중 1부<span class="sub">「갑」란에 법인명 · 법인등록번호 · 휴대폰번호 · 법인 인감 날인 · <b>1부는 보관</b></span></div></li>
-      <li><span class="no">②</span><div><b>위임장</b> 1부<span class="sub">위임인 법인명 · 법인등록번호 · 주소 · 법인 인감 날인</span></div></li>
-      <li><span class="no">③</span><div><b>개인(신용)정보 수집·이용 동의서</b> 1부<span class="sub">「동의함」 두 곳 체크 · 성명 옆 법인 인감 날인</span></div></li>
-      <li><span class="no">④</span><div><b>외화송금신청서</b> 1부<span class="sub">「보내시는 분」 칸 · 맨 아래 신청인란에 법인 인감 · <b>대리인란에 대표(사내)이사 서명</b></span></div></li>
-      <li><span class="no att">ⓐ</span><div><b>법인 인감증명서</b> 1부 (원본)<span class="sub"><span class="warn">최근 1개월 이내 발급</span></span></div></li>
-      <li><span class="no att">ⓑ</span><div><b>법인 등기부등본</b> 1부 (원본)<span class="sub"><span class="warn">최근 1개월 이내 발급</span></span></div></li>
-      <li><span class="no att">ⓒ</span><div><b>사업자등록증</b> 사본 1부</div></li>
-      <li><span class="no att">ⓓ</span><div><b>주주명부</b> 1부 (원본)<span class="sub">법인 인감 날인 · <span class="warn">최근 1개월 이내 발급</span></span></div></li>
-      <li><span class="no att">ⓔ</span><div><b>대표(사내)이사 여권 사본</b> 1부</div></li>
-      <li><span class="no att">ⓕ</span><div><b>대표(사내)이사 신분증 사본</b> 1부<span class="sub"><span class="warn">휴대폰으로 찍은 사진은 안 됩니다</span> — 주민등록증 또는 운전면허증</span></div></li>
-      <li><span class="no att">ⓖ</span><div><b>KB국민은행 방문 — CDD·EDD 「법인」 등록</b><span class="sub">대표(사내)이사 또는 대리인 방문 · 지참 서류가 다르니 <span class="warn">방문하실 지점에 먼저 확인</span> 후 등록 · 등록 확인 후 메리트투어로 전화</span></div></li>
+      <li><span class="no">1</span><div><b>장기 숙박형 숙소 이용 계약서(법인)</b> 2부 중 1부<span class="sub">「갑」란에 법인명 · 법인등록번호 · 휴대폰번호 · 법인 인감 날인 · <b>1부는 보관</b></span></div></li>
+      <li><span class="no">2</span><div><b>위임장</b> 1부<span class="sub">위임인 법인명 · 법인등록번호 · 주소 · 법인 인감 날인</span></div></li>
+      <li><span class="no">3</span><div><b>개인(신용)정보 수집·이용 동의서</b> 1부<span class="sub">「동의함」 두 곳 체크 · 성명 옆 법인 인감 날인</span></div></li>
+      <li><span class="no">4</span><div><b>외화송금신청서</b> 1부<span class="sub">「보내시는 분」 칸 · 맨 아래 신청인란에 법인 인감 · <b>대리인란에 대표(사내)이사 서명</b></span></div></li>
+      <li><span class="no att">a</span><div><b>법인 인감증명서</b> 1부 (원본)<span class="sub"><span class="warn">최근 1개월 이내 발급</span></span></div></li>
+      <li><span class="no att">b</span><div><b>법인 등기부등본</b> 1부 (원본)<span class="sub"><span class="warn">최근 1개월 이내 발급</span></span></div></li>
+      <li><span class="no att">c</span><div><b>사업자등록증</b> 사본 1부</div></li>
+      <li><span class="no att">d</span><div><b>주주명부</b> 1부 (원본)<span class="sub">법인 인감 날인 · <span class="warn">최근 1개월 이내 발급</span></span></div></li>
+      <li><span class="no att">e</span><div><b>대표(사내)이사 여권 사본</b> 1부</div></li>
+      <li><span class="no att">f</span><div><b>대표(사내)이사 신분증 사본</b> 1부<span class="sub"><span class="warn">휴대폰으로 찍은 사진은 안 됩니다</span> — 주민등록증 또는 운전면허증</span></div></li>
+      <li><span class="no att">g</span><div><b>KB국민은행 방문 — CDD·EDD 「법인」 등록</b><span class="sub">대표(사내)이사 또는 대리인 방문 · 지참 서류가 다르니 <span class="warn">방문하실 지점에 먼저 확인</span> 후 등록 · 등록 확인 후 메리트투어로 전화</span></div></li>
     </ul>
 
     <h2><span class="n">02</span>서류별 채우실 곳</h2>
     <p class="lead">예시의 회사명·번호·주소는 모두 가상입니다.</p>
 
     <div class="doc">
-      <h3><span class="no">①</span>장기 숙박형 숙소 이용 계약서(법인) (2부)</h3>
+      <h3><span class="no">1</span>장기 숙박형 숙소 이용 계약서(법인) (2부)</h3>
       <div class="box"><div class="box-label">마지막 장 · “갑” 〈계약 회원〉</div>
         <div class="form">
           <div class="frow"><div class="k">법인명</div><div class="v"><span class="ink">주식회사 예시상사</span><span class="seal">인</span><span class="printed">법인 인감</span></div></div>
@@ -431,7 +439,7 @@
     </div>
 
     <div class="doc">
-      <h3><span class="no">②</span>위임장</h3>
+      <h3><span class="no">2</span>위임장</h3>
       <div class="box"><div class="box-label">위임인 (법인)</div>
         <div class="form">
           <div class="frow"><div class="k">법인명 (인)</div><div class="v"><span class="ink">주식회사 예시상사</span><span class="seal">인</span><span class="printed">법인 인감</span></div></div>
@@ -445,7 +453,7 @@
     </div>
 
     <div class="doc">
-      <h3><span class="no">③</span>개인(신용)정보 수집·이용 동의서</h3>
+      <h3><span class="no">3</span>개인(신용)정보 수집·이용 동의서</h3>
       <div class="box"><div class="box-label">두 곳 체크 + 성명</div>
         <div class="form">
           <div class="frow"><div class="k">고유식별정보</div><div class="v"><span class="chk">&nbsp;</span>동의하지 않음 &nbsp; <span class="chk on">✓</span><b>동의함</b></div></div>
@@ -456,7 +464,7 @@
     </div>
 
     <div class="doc">
-      <h3><span class="no">④</span>외화송금신청서</h3>
+      <h3><span class="no">4</span>외화송금신청서</h3>
       <p class="what">받는 곳(SaiZen Co., Ltd. · The Higo Bank)과 송금 사유는 인쇄되어 있습니다.</p>
       <div class="box"><div class="box-label">「보내시는 분」 칸만</div>
         <div class="form">
