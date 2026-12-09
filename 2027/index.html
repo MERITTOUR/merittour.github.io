@@ -373,6 +373,13 @@
   .rail a.on b{opacity:1}
   /* 지역 목록은 늘 펼쳐 둔다 */
   .rail-sub a{font-size:11.5px;padding:4px 0 4px 24px}
+  /* 지역 아래 숙소 바로가기(2026-12-09 · Min 「각 숙소도 다 클릭하면 이동되는 링크를 하나씩 · 손님한테 사진이나 영상 보여줄 때 바로 링크 전달」) —
+     지금 보는 지역의 숙소만 펼친다(전부 펼치면 레일이 화면을 넘는다). 누르면 주소가 …/2027/#lg-… 로 바뀌어 그 주소를 그대로 보내면 된다.
+     숙소가 하나뿐인 지역은 지역 링크가 곧 그 숙소라 목록을 두지 않는다. 좁은 화면의 칩 줄에는 넣지 않는다(지역 칩만) */
+  .rail-lg{display:none}
+  .rail-lg.open{display:block}
+  .rail .rail-lg a{font-size:11px;font-weight:600;padding:3px 0 3px 36px}
+  .rail .rail-lg a.on{font-weight:800}
 
   /* ── 좁은 화면(1160px 미만): 오른쪽 레일 대신 상단 가로 칩 줄에 전부 펼친다 ── */
   .tocbar{display:none}
@@ -544,15 +551,37 @@
   <a href="#s-03" data-t="s-03"><b>03</b>지역 · 상품별 안내</a>
   <div class="rail-sub" id="railSub">
     <a href="#r-kumamoto" data-t="r-kumamoto">구마모토 · 야마나미</a>
+      <div class="rail-lg" data-for="r-kumamoto">
+        <a href="#lg-prestige" data-t="lg-prestige">아소 프레스티지</a>
+        <a href="#lg-kumamoto-hinoki-stay" data-t="lg-kumamoto-hinoki-stay">히노키 스테이</a>
+        <a href="#lg-kumamoto-sobo-terrace" data-t="lg-kumamoto-sobo-terrace">소보 테라스</a>
+        <a href="#lg-kumamoto-dome" data-t="lg-kumamoto-dome">돔스테이</a>
+        <a href="#lg-kumamoto-kuju" data-t="lg-kumamoto-kuju">쿠쥬 프라이빗 타운</a>
+        <a href="#lg-kumamoto-hotel" data-t="lg-kumamoto-hotel">야마나미 호텔</a>
+        <a href="#lg-kumamoto-guernsey" data-t="lg-kumamoto-guernsey">간지호텔</a>
+        <a href="#lg-kumamoto-shizunoyado" data-t="lg-kumamoto-shizunoyado">시즈노야도 료칸</a>
+      </div>
     <a href="#r-trial" data-t="r-trial">구마모토 · 아소 트라이얼</a>
     <a href="#r-kumamoto-city" data-t="r-kumamoto-city">구마모토 · 시내 호텔</a>
     <a href="#r-nagoya" data-t="r-nagoya">나고야 · 포틴힐즈</a>
+      <div class="rail-lg" data-for="r-nagoya">
+        <a href="#lg-nagoya-hotel" data-t="lg-nagoya-hotel">포틴힐즈CC 호텔</a>
+        <a href="#lg-nagoya-caravan" data-t="lg-nagoya-caravan">포틴힐즈CC 카라반</a>
+      </div>
     <a href="#r-nagano" data-t="r-nagano">나가노 · 스가다이라</a>
+      <div class="rail-lg" data-for="r-nagano">
+        <a href="#lg-nagano-hotel" data-t="lg-nagano-hotel">스가다이라 고원 온천호텔</a>
+        <a href="#lg-nagano-mansion" data-t="lg-nagano-mansion">스가다이라 맨션</a>
+      </div>
     <a href="#r-akiba" data-t="r-akiba">벳푸 · 아키바</a>
     <a href="#r-mutsuki" data-t="r-mutsuki">벳푸 · 무츠키</a>
     <a href="#r-ibaraki" data-t="r-ibaraki">이바라키 · 시로사토</a>
     <a href="#r-fukuroda" data-t="r-fukuroda">이바라키 · 후쿠로다노타키</a>
     <a href="#r-miyazaki" data-t="r-miyazaki">미야자키 · 국제공항 · 레인보우</a>
+      <div class="rail-lg" data-for="r-miyazaki">
+        <a href="#lg-miyazaki-hotel" data-t="lg-miyazaki-hotel">국제공항CC 호텔</a>
+        <a href="#lg-miyazaki-city" data-t="lg-miyazaki-city">미야자키 시내 호텔</a>
+      </div>
   </div>
   <a href="#s-04" data-t="s-04"><b>04</b>요금 · 환율 안내</a>
   <a href="#s-05" data-t="s-05"><b>05</b>예약 이후 절차</a>
@@ -830,22 +859,22 @@
         <div class="lg-desc"><span class="lg-later">상시예약 기간 오픈</span> 아소 코스 속, 오붓하게 소중한 분들과 함께 머무는 <b>8인&nbsp;별장</b> · 1동 · 야마나미 호텔에서 250m · 호텔 이동용 카트&nbsp;제공 · 취사&nbsp;불가 · <b>우선예약 기간에는 접수하지 않으며 상시예약 기간(11월&nbsp;30일(월) 오전&nbsp;10시 오픈)부터 예약하실 수 있습니다</b></div>
           <div class="lg-price"><div class="lp"><span class="lp-k">1박 체재비</span><span class="lp-v"><b>18,000엔</b></span></div><div class="lp-perk"><span class="pk">혜택</span><span>일본 쇼츄 <b>시로(쌀) · 쿠로키리시마(고구마)</b> 중 <b>1병 서비스</b> · 체재일 동안 <b>라운딩 전기카트 무료</b></span></div><div class="lp-cond"><div>※ 주류는 현지 사정에 따라 다른 종류로 제공될 수 있습니다</div><div>※ <b>정원(8인) 기준</b>으로 예약 · 부득이하게 인원이 줄면 객실이 남아 있는 <b>다른 숙소로 옮겨</b> 드립니다(숙소 · 요금은 담당자 안내) · 옮길 객실이 없으면 그대로 이용하시며 빈자리 <b>1인당 1박&nbsp;5,500엔</b> 추가</div></div></div>
       </li>
-      <li data-lg="hinoki-stay">
+      <li data-lg="hinoki-stay" id="lg-kumamoto-hinoki-stay">
         <div class="lg-name">히노키 스테이 <span class="lg-jp">HINOKI STAY</span></div>
         <div class="lg-desc">편백으로 지은 <b>2인&nbsp;별장</b> · 3동 · 야마나미 호텔에서 100m · 호텔 이동용 카트&nbsp;제공 · 취사&nbsp;불가</div>
           <div class="lg-price"><div class="lp"><span class="lp-k">1박 체재비</span><span class="lp-v"><b>15,000엔</b></span></div><div class="lp-cond"><div>※ 싱글룸이 없어 <b>2인&nbsp;1동 기준</b> · 부득이하게 1인이 단독 사용하면 <b>1박&nbsp;4,400엔</b> 추가</div></div></div>
       </li>
-      <li data-lg="sobo-terrace">
+      <li data-lg="sobo-terrace" id="lg-kumamoto-sobo-terrace">
         <div class="lg-name">소보 테라스 <span class="lg-jp">SOBO TERRACE</span></div>
         <div class="lg-desc">네 분만을 위한 <b>4인&nbsp;독채 별장</b> · 1동 · 야마나미 호텔에서 50m · 취사&nbsp;불가 <span style="color:var(--olive-deep);font-weight:800;font-size:12px;letter-spacing:.03em">NEW · 신규</span></div>
           <div class="lg-price"><div class="lp"><span class="lp-k">1박 체재비</span><span class="lp-v"><b>15,000엔</b></span></div><div class="lp-cond"><div>※ <b>정원(4인) 기준</b>으로 예약 · 부득이하게 인원이 줄면 객실이 남아 있는 <b>다른 숙소로 옮겨</b> 드립니다(숙소 · 요금은 담당자 안내) · 옮길 객실이 없으면 그대로 이용하시며 빈자리 <b>1인당 1박&nbsp;4,400엔</b> 추가</div></div></div>
       </li>
-      <li data-lg="dome">
+      <li data-lg="dome" id="lg-kumamoto-dome">
         <div class="lg-name">돔스테이 <span class="lg-jp">DOME STAY</span></div>
         <div class="lg-desc">아소 코스 옆 아늑한 <b>2인&nbsp;돔형 숙소</b> · 4동 · 야마나미 호텔에서 200m · 호텔 이동용 카트&nbsp;제공 · 취사&nbsp;불가</div>
           <div class="lg-price"><div class="lp"><span class="lp-k">1박 체재비</span><span class="lp-v"><b>15,000엔</b></span></div><div class="lp-cond"><div>※ 싱글룸이 없어 <b>2인&nbsp;1동 기준</b> · 부득이하게 1인이 단독 사용하면 <b>1박&nbsp;4,400엔</b> 추가</div></div></div>
       </li>
-      <li data-lg="kuju">
+      <li data-lg="kuju" id="lg-kumamoto-kuju">
         <div class="lg-name">쿠쥬 프라이빗 타운 <span class="lg-jp">KUJU PRIVATE TOWN</span></div>
         <div class="lg-desc"><b style="color:var(--gold);font-weight:800">장기숙박 이용권 회원님 전용</b> · 쿠쥬 코스 옆 2025년 신축 별장형 롯지 · 침실 · 주방 · 세탁기를 갖춘 단독주택 · 2인&nbsp;1동 · 야마나미 호텔에서 차로 2분 · 호텔 이동 송영 서비스&nbsp;제공 · 취사&nbsp;불가</div>
           <div class="lg-price"><div class="lp"><span class="lp-k">1박 체재비</span><span class="lp-v"><b>15,000엔</b></span></div><div class="lp-cond"><div>※ 싱글룸이 없어 <b>2인&nbsp;1동 기준</b> · 부득이하게 1인이 단독 사용하면 <b>1박&nbsp;4,400엔</b> 추가</div></div></div>
@@ -854,12 +883,12 @@
 
     <h3 class="subh" style="margin-top:28px">호텔</h3>
     <ul class="lodging">
-      <li data-lg="hotel">
+      <li data-lg="hotel" id="lg-kumamoto-hotel">
         <div class="lg-name">야마나미 호텔 <span class="lg-jp">YAMANAMI HOTEL</span></div>
         <div class="lg-desc">골프장과 호텔이 한 곳에 있는 <b>일체형 리조트의 본관</b> · 창밖으로 펼쳐지는 아소산 전경 · <b>2인&nbsp;1실 트윈</b> · 대욕장 · 노래방 · 당구장 · 빨래방 · 골프숍 · 가성비 좋은 정통 골프&nbsp;리조트</div>
           <div class="lg-price"><div class="lp"><span class="lp-k">1박 체재비</span><span class="lp-v"><b>15,000엔</b></span></div><div class="lp-cond"><div>※ 싱글룸 요청 시 <b>1박 · 1인당 2,200엔</b> 추가</div></div></div>
       </li>
-      <li data-lg="guernsey">
+      <li data-lg="guernsey" id="lg-kumamoto-guernsey">
         <div class="lg-name">간지호텔 <span class="lg-jp">THE GUERNSEY HOTEL &amp; RESORT</span></div>
         <div class="lg-desc">쿠쥬 고겐(구주 고원)에 있는 <b>온천 호텔</b> · 쿠쥬고겐CC와 아소 야마나미CC 두 곳을 도는 일정 <span class="soft">(쿠쥬고겐CC는 골프장 사정에 따라 아소 야마나미CC로 바뀔 수 있으며, 아소 야마나미CC에서 라운딩하는 날짜는 위 라운딩 안내에 적었습니다)</span> · 호텔 온천 외에 가까운 <b>아카가와 온천</b>도 이용하실 수 있습니다 <span class="soft">(입욕료 별도)</span> · 아소 야마나미 리조트에서 <b>차로 약&nbsp;30분</b></div>
           <div class="lg-price"><div class="lp"><span class="lp-k">1박 체재비</span><span class="lp-v"><b>17,000엔</b></span></div><div class="lp-cond"><div>※ 싱글룸이 없어 <b>2인&nbsp;1실 기준</b> · 부득이하게 1인이 단독 사용하면 <b>1박&nbsp;4,400엔</b> 추가</div></div></div>
@@ -868,7 +897,7 @@
 
     <h3 class="subh" style="margin-top:28px">료칸</h3>
     <ul class="lodging">
-      <li data-lg="shizunoyado">
+      <li data-lg="shizunoyado" id="lg-kumamoto-shizunoyado">
         <div class="lg-name">시즈노야도 료칸 <span class="lg-jp">SHIZUNOYADO RYOKAN</span></div>
         <div class="lg-desc"><b>700년 넘게 이어온 만간지 온천</b>을 그대로 쓰는 <b>일본 전통 료칸</b> · 다다미 객실 2인&nbsp;1실 · <b>본관</b>과 <b>개인온천이 있는 별채</b> 두 종류(예약을 따로 받습니다) · 아소 야마나미 리조트에서 차로 30분, 조용한 산촌에 있습니다</div>
           <div class="lg-price"><div class="lp"><span class="lp-k">1박 체재비</span><span class="lp-v"><span class="nw">본관 <b>17,000엔</b></span> · <span class="nw">별채(<b>개인온천</b>) <b>19,000엔</b></span></span></div><div class="lp-cond"><div>※ 본관과 별채는 <b>예약을 따로</b> 받습니다</div><div>※ 싱글룸이 없어 <b>2인&nbsp;1실 기준</b> · 부득이하게 1인이 단독 사용하면 <b>1박&nbsp;4,400엔</b> 추가</div></div></div>
@@ -903,7 +932,7 @@
       </dl>
       <h3 class="subh" style="margin-top:20px">숙소</h3>
       <ul class="lodging">
-        <li data-lg="resort">
+        <li data-lg="resort" id="lg-trial-resort">
           <div class="lg-name">아소 트라이얼 리조트</div>
           <div class="lg-desc"><b>2인&nbsp;1실</b></div>
           <div class="lg-price"><div class="lp"><span class="lp-k">투어 요금</span><span class="lp-v"><span class="nw">3박&nbsp;4일 <b>1,350,000원부터</b></span> · <span class="nw">4박&nbsp;5일 <b>1,430,000원부터</b></span></span></div><div class="lp-sub">왕복 항공 · 송영 · 숙박(2인&nbsp;1실) · 골프 · 조식 · 중식 · 석식이 포함된 1인 금액입니다. 「부터」 금액이며, <b>항공료가 확정되는 시점에 최종 금액이 확정</b>됩니다.</div></div>
@@ -931,7 +960,7 @@
       </dl>
       <h3 class="subh" style="margin-top:20px">숙소</h3>
       <ul class="lodging">
-        <li data-lg="hotel">
+        <li data-lg="hotel" id="lg-kumamoto-city-hotel">
           <div class="lg-name">구마모토 시내 호텔</div>
           <div class="lg-desc">워싱턴호텔 · 아마넥호텔 등 동급 호텔 배정 · <b>2인&nbsp;1실</b></div>
           <div class="lg-price"><div class="lp"><span class="lp-k">투어 요금</span><span class="lp-v"><span class="nw">3박&nbsp;4일 <b>1,250,000원부터</b></span> · <span class="nw">4박&nbsp;5일 <b>1,290,000원부터</b></span></span></div><div class="lp-sub">왕복 항공 · 송영 · 숙박(2인&nbsp;1실) · 골프 · 조식 · 중식이 포함된 1인 금액입니다. 「부터」 금액이며, <b>항공료가 확정되는 시점에 최종 금액이 확정</b>됩니다.</div><div class="lp-cond"><div>※ <b>석식은 투어 요금에 포함되지 않아</b>, 시내에서 자유롭게 식사하실 수 있습니다</div></div></div>
@@ -967,12 +996,12 @@
       </dl>
       <h3 class="subh" style="margin-top:20px">숙소</h3>
       <ul class="lodging">
-        <li data-lg="hotel">
+        <li data-lg="hotel" id="lg-nagoya-hotel">
           <div class="lg-name">포틴힐즈CC 호텔</div>
           <div class="lg-desc">트윈(2인) · 패밀리룸(4인)</div>
           <div class="lg-price"><div class="lp"><span class="lp-k">1박 체재비</span><span class="lp-v"><b>15,000엔</b></span></div><div class="lp"><span class="lp-k">왕복 송영비</span><span class="lp-v"><b>1인&nbsp;12,000엔</b></span></div><div class="lp-perk"><span class="pk">혜택</span><span>4명&nbsp;1팀 단위 예약은 <b>추가 요금 없음</b></span></div><div class="lp-cond"><div>※ <b>2명</b> — 다른 2인 팀과 한 조로 라운딩하는 <b>조인 플레이가 원칙</b> · 카트는 2팀&nbsp;4명 혼합 카트가 원칙이며 2인 단독 카트를 원하시면 <b>1인당 1일&nbsp;2,200엔</b>(부가세 포함) 추가(운영 상황에 따라 단독 카트 배정이 어려울 수 있습니다) · <b class="must">2명은 패밀리룸(4인실)을 예약하실 수 없습니다.</b> 트윈룸으로 예약하여 주시기 바랍니다</div><div>※ <b>3명</b> — 패밀리룸(4인실)을 3명이 이용하시면 부족한 1명분 객실 요금 <b>1박&nbsp;2,200엔</b> 추가 · 카트 3명 탑승 시 2027년부터 부족한 1명분 카트 요금 <b>1일&nbsp;1,320엔</b>(부가세 포함) 추가</div></div></div>
         </li>
-        <li data-lg="caravan">
+        <li data-lg="caravan" id="lg-nagoya-caravan">
           <div class="lg-name">포틴힐즈CC 카라반</div>
           <div class="lg-desc">트윈(2인)</div>
           <div class="lg-price"><div class="lp"><span class="lp-k">1박 체재비</span><span class="lp-v"><b>15,000엔</b></span></div><div class="lp"><span class="lp-k">왕복 송영비</span><span class="lp-v"><b>1인&nbsp;12,000엔</b></span></div><div class="lp-perk"><span class="pk">혜택</span><span>4명&nbsp;1팀 단위 예약은 <b>추가 요금 없음</b></span></div><div class="lp-cond"><div>※ <b>2명</b> — 다른 2인 팀과 한 조로 라운딩하는 <b>조인 플레이가 원칙</b> · 카트는 2팀&nbsp;4명 혼합 카트가 원칙이며 2인 단독 카트를 원하시면 <b>1인당 1일&nbsp;2,200엔</b>(부가세 포함) 추가(운영 상황에 따라 단독 카트 배정이 어려울 수 있습니다)</div><div>※ <b>3명</b> — 카트 3명 탑승 시 2027년부터 부족한 1명분 카트 요금 <b>1일&nbsp;1,320엔</b>(부가세 포함) 추가</div></div></div>
@@ -1009,12 +1038,12 @@
       </dl>
       <h3 class="subh" style="margin-top:20px">숙소</h3>
       <ul class="lodging">
-        <li data-lg="hotel">
+        <li data-lg="hotel" id="lg-nagano-hotel">
           <div class="lg-name">스가다이라 고원 온천호텔 <span class="lg-jp">SUGADAIRA KOGEN ONSEN HOTEL</span></div>
           <div class="lg-desc">2026년과 같은 숙소 · 고원 온천 호텔 · 온천 시설 이용 · <b>2인&nbsp;1실</b> · 스가다이라 그린CC까지 <b>차로 약&nbsp;15분</b> · 운영 <b>5월&nbsp;11일 ~ 10월&nbsp;27일</b>(숙박일자 기준)</div>
           <div class="lg-price"><div class="lp"><span class="lp-k">투어 요금</span><span class="lp-v"><span class="nw">7박&nbsp;8일 <b>1,900,000원부터</b></span> · <span class="nw">14박&nbsp;15일 <b>3,100,000원부터</b></span></span></div><div class="lp-sub">왕복 항공 · 송영 · 숙박(2인&nbsp;1실) · 골프 · 조식 · 중식 · 석식이 포함된 1인 금액입니다.</div></div>
         </li>
-        <li data-lg="mansion">
+        <li data-lg="mansion" id="lg-nagano-mansion">
           <div class="lg-name">스가다이라 맨션</div>
           <div class="lg-desc">2026년과 같은 숙소 · 레지던스형 맨션 · <b>2인&nbsp;1실</b> · 스가다이라 그린CC까지 <b>차로 약&nbsp;25분</b> · 운영 <b>7월&nbsp;22일 ~ 9월&nbsp;2일</b>(숙박일자 기준)</div>
           <div class="lg-price"><div class="lp"><span class="lp-k">투어 요금</span><span class="lp-v"><span class="nw">7박&nbsp;8일 <b>1,900,000원부터</b></span> · <span class="nw">14박&nbsp;15일 <b>3,100,000원부터</b></span></span></div><div class="lp-sub">왕복 항공 · 송영 · 숙박(2인&nbsp;1실) · 골프 · 조식 · 중식 · 석식이 포함된 1인 금액입니다.</div></div>
@@ -1040,7 +1069,7 @@
       </dl>
       <h3 class="subh" style="margin-top:20px">숙소</h3>
       <ul class="lodging">
-        <li data-lg="resort">
+        <li data-lg="resort" id="lg-akiba-resort">
           <div class="lg-name">아키바 리조트</div>
           <div class="lg-desc"><b>2인&nbsp;1실</b></div>
           <div class="lg-price"><div class="lp"><span class="lp-k">1박 체재비</span><span class="lp-v"><span class="nw">주중(월&nbsp;→&nbsp;금) <b>15,000엔</b></span> · <span class="nw">주말(금&nbsp;→&nbsp;월) <b>18,000엔</b></span></span></div><div class="lp"><span class="lp-k">왕복 송영비</span><span class="lp-v"><b>1인&nbsp;12,000엔</b></span></div><div class="lp-perk"><span class="pk">혜택</span><span>투숙객 전용 <b>온천탕 무료</b> 이용</span></div><div class="lp-cond"><div>※ 체재일 <b>석식은 투어 요금에 포함되지 않아</b>, 벳푸 시내에서 자유롭게 식사하실 수 있습니다</div></div></div>
@@ -1068,7 +1097,7 @@
       </dl>
       <h3 class="subh" style="margin-top:20px">숙소</h3>
       <ul class="lodging">
-        <li data-lg="ryokan">
+        <li data-lg="ryokan" id="lg-mutsuki-ryokan">
           <div class="lg-name">무츠키 료칸</div>
           <div class="lg-desc"><b>2인&nbsp;1실(다다미 객실)</b></div>
           <div class="lg-price"><div class="lp"><span class="lp-k">투어 요금</span><span class="lp-v"><span class="nw">3박&nbsp;4일 <b>1,590,000원부터</b></span> · <span class="nw">4박&nbsp;5일 <b>1,790,000원부터</b></span></span></div><div class="lp-sub">왕복 항공 · 송영 · 숙박(2인&nbsp;1실) · 골프 · 조식 · 중식 · 석식이 포함된 1인 금액입니다. 「부터」 금액이며, <b>항공료가 확정되는 시점에 최종 금액이 확정</b>됩니다.</div><div class="lp-perk"><span class="pk">혜택</span><span>투숙객 전용 <b>온천탕 무료</b> 이용</span></div></div>
@@ -1093,7 +1122,7 @@
       </dl>
       <h3 class="subh" style="margin-top:20px">숙소</h3>
       <ul class="lodging">
-        <li data-lg="lodge">
+        <li data-lg="lodge" id="lg-ibaraki-lodge">
           <div class="lg-name">시로사토CC 호텔</div>
           <div class="lg-desc">골프장 안 숙소 · <b>2인&nbsp;1실</b></div>
           <div class="lg-price"><div class="lp"><span class="lp-k">1박 체재비</span><span class="lp-v"><b>16,000엔</b></span></div><div class="lp"><span class="lp-k">왕복 송영비</span><span class="lp-v"><b>1인&nbsp;12,000엔</b></span></div><div class="lp-cond"><div>※ 싱글룸이 없어 <b>2인&nbsp;1실 기준</b> · 부득이하게 단독 사용 시 <b>1박당&nbsp;2,200엔</b> 추가</div><div>※ <b>9홀 추가</b> · <b>2인&nbsp;플레이(2백&nbsp;차지)</b> 시 현지에서 추가 요금이 발생합니다</div></div></div>
@@ -1117,7 +1146,7 @@
       </dl>
       <h3 class="subh" style="margin-top:20px">숙소</h3>
       <ul class="lodging">
-        <li data-lg="lodge">
+        <li data-lg="lodge" id="lg-fukuroda-lodge">
           <div class="lg-name">후쿠로다노타키CC 호텔</div>
           <div class="lg-desc">골프장 안 숙소 · <b>2인&nbsp;1실</b></div>
           <div class="lg-price"><div class="lp"><span class="lp-k">1박 체재비</span><span class="lp-v"><b>16,000엔</b></span></div><div class="lp"><span class="lp-k">왕복 송영비</span><span class="lp-v"><b>1인&nbsp;12,000엔</b></span></div><div class="lp-cond"><div>※ <b>9홀 추가</b> · <b>2인&nbsp;플레이(2백&nbsp;차지)</b> 시 현지에서 추가 요금이 발생합니다</div></div></div>
@@ -1177,12 +1206,12 @@
       </dl>
       <h3 class="subh" style="margin-top:20px">숙소</h3>
       <ul class="lodging">
-        <li data-lg="hotel">
+        <li data-lg="hotel" id="lg-miyazaki-hotel">
           <div class="lg-name">국제공항CC 호텔</div>
           <div class="lg-desc">골프장 안 호텔 · ① <b>5박</b> / ② <b>2박</b>(일&nbsp;·&nbsp;월) · <b>2인&nbsp;1실</b></div>
           <div class="lg-price"><div class="lp"><span class="lp-k">1박 체재비</span><span class="lp-v"><b>17,000엔</b></span></div><div class="lp"><span class="lp-k">왕복 송영비</span><span class="lp-v"><b>1인&nbsp;5,000엔</b></span></div><div class="lp-cond"><div>※ 단독 사용 시 <b>1박당&nbsp;25,000원</b> 추가</div><div>※ 2인&nbsp;플레이 시 주말·일본 공휴일에 한해 <b>2백&nbsp;차지</b>(국제공항CC 1인&nbsp;20,000원 · 레인보우CC 1인&nbsp;10,000원)</div></div></div>
         </li>
-        <li data-lg="city">
+        <li data-lg="city" id="lg-miyazaki-city">
           <div class="lg-name">미야자키 시내 호텔</div>
           <div class="lg-desc">선프라자호텔 또는 메인호텔 · ② <b>3박</b>(화&nbsp;·&nbsp;수&nbsp;·&nbsp;목) · <b>2인&nbsp;1실</b></div>
           <div class="lg-price"><div class="lp"><span class="lp-k">1박 체재비</span><span class="lp-v"><b>17,000엔</b></span></div><div class="lp"><span class="lp-k">왕복 송영비</span><span class="lp-v"><b>1인&nbsp;5,000엔</b></span></div><div class="lp-cond"><div>※ 단독 사용 시 <b>1박당&nbsp;25,000원</b> 추가</div><div>※ 2인&nbsp;플레이 시 주말·일본 공휴일에 한해 <b>2백&nbsp;차지</b>(국제공항CC 1인&nbsp;20,000원 · 레인보우CC 1인&nbsp;10,000원)</div></div></div>
@@ -1382,19 +1411,51 @@
     }
     var doc = document.documentElement;
     if (window.innerHeight + window.pageYOffset >= doc.scrollHeight - 4) best = targets.length - 1;
+    // 주소의 #위치(숙소 링크로 들어왔거나 레일에서 눌렀을 때)가 화면 맨 위에 와 있으면 그것을 짚는다 —
+    // 짧은 카드는 다음 카드가 38% 선을 먼저 넘어 엉뚱한 숙소가 켜졌다
+    var h = location.hash.slice(1);
+    if (h) {
+      for (var j = 0; j < targets.length; j++) {
+        if (targets[j] && targets[j].id === h) {
+          var t = targets[j].getBoundingClientRect().top;
+          if (t > -4 && t < 90) best = j;
+          break;
+        }
+      }
+    }
     return best;
   }
 
+  /* 숙소 링크(.rail-lg 안)가 속한 지역 링크의 번호 — 숙소를 보고 있으면 그 지역도 켜고, 그 지역의 숙소 목록을 펼친다 */
+  var groups = Array.prototype.slice.call(rail.querySelectorAll('.rail-lg'));
+  var regionOf = links.map(function (a, i) {
+    var g = a.closest('.rail-lg');
+    if (!g) return i;
+    var want = g.getAttribute('data-for');
+    for (var k = 0; k < links.length; k++) if (links[k].getAttribute('data-t') === want) return k;
+    return i;
+  });
+
   function apply() {
     var i = current();
+    var r = regionOf[i];
     var inSub = !!(subEl && subEl.contains(links[i]));
+    var regT = links[r].getAttribute('data-t');
+    groups.forEach(function (g) { g.classList.toggle('open', g.getAttribute('data-for') === regT); });
     for (var k = 0; k < links.length; k++) {
       // 지역을 보고 있으면 03 도 함께 켠다 — 어느 큰 절 안인지가 안 보이면 소용이 없다
-      links[k].classList.toggle('on', k === i || (inSub && k === idx03));
+      links[k].classList.toggle('on', k === i || k === r || (inSub && k === idx03));
       if (k === i) links[k].setAttribute('aria-current', 'true');
       else links[k].removeAttribute('aria-current');
     }
-    syncChips(i);
+    // 레일이 안에서 굴러가는 높이일 때 지금 항목이 레일 밖이면 레일만 굴린다(문서는 그대로)
+    var el = links[i];
+    if (rail.scrollHeight > rail.clientHeight + 2 && el.offsetParent) {
+      var top = el.offsetTop, bot = top + el.offsetHeight;
+      if (top < rail.scrollTop + 8) rail.scrollTop = Math.max(0, top - 8);
+      else if (bot > rail.scrollTop + rail.clientHeight - 8) rail.scrollTop = bot - rail.clientHeight + 8;
+    }
+    syncChips(r);
   }
 
   /* 좁은 화면 — 목차를 접지 않고 상단 칩 줄에 전부 펼친다(레일과 같은 항목·같은 순서) */
@@ -1402,6 +1463,7 @@
   var chips = [];
   if (bar) {
     links.forEach(function (a) {
+      if (a.closest('.rail-lg')) { chips.push(null); return; }   // 숙소 링크는 칩으로 만들지 않는다
       var c = document.createElement('a');
       c.href = a.getAttribute('href');
       c.className = (subEl && subEl.contains(a)) ? 'sub' : '';
@@ -1411,7 +1473,7 @@
     });
   }
   function syncChips(i) {
-    for (var k = 0; k < chips.length; k++) chips[k].classList.toggle('on', k === i);
+    for (var k = 0; k < chips.length; k++) if (chips[k]) chips[k].classList.toggle('on', k === i);
     var el = chips[i];
     if (el && bar) {
       var l = el.offsetLeft, r = l + el.offsetWidth;
