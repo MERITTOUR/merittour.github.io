@@ -1,11 +1,15 @@
-/* 2027 요금 · 혜택 · 조건의 단일 출처(2026-12-09 · Min 「요금 상자부터 한 곳으로 묶는 거 진행해줘」)
+/* 2027 요금 · 혜택 · 조건 + 체류 일정 · 이동 시간의 단일 출처(2026-12-09 · Min 「요금 상자부터 한 곳으로 묶는 거 진행해줘」 → 「체류 일정이랑 이동 시간도 한 곳으로 묶어줘」)
    ─────────────────────────────────────────────────────────────────────────────
    이 파일의 ITEMS 를 고치면 네 페이지의 요금 상자가 같이 바뀐다:
      /2027/          숙소 카드의 .lg-price[data-price]
      /about/         운영 일정 상자의 .tour-price[data-price]
      /reserve/       상품 상세 요금 상자 · 목록 카드 한 줄 · 금액 계산(RES 의 t · tWe · s · pkg 를 여기서 받는다)
      /2027/booking/  인원 수 단계의 「숙소별 요금 · 인원 조건」 목록([data-price-list])
-   각 페이지에는 금액 · 혜택 · 조건 글이 없다(자리만 있다). 개발 문서 /reserve/spec/ §2 만 손으로 맞춘다.
+   체류 일정 · 이동 시간은 아래 TRIP 을 고친다:
+     /2027/    체류 일정 칩 .patterns[data-stay] · 「도착 공항」 [data-move]
+     /about/   운영 일정 줄 [data-stay-rows] · 🚌 이동 시간 줄 [data-move-line]
+     /reserve/ 기간 선택(durs · 출발 요일) · 이동 시간(moveOf)
+   각 페이지에는 금액 · 혜택 · 조건 · 요일 · 시간 글이 없다(자리만 있다). 개발 문서 /reserve/spec/ §2 만 손으로 맞춘다.
    ※ 손님이 다시 읽어야 하는 변경이면 assets/fresh.json 의 그 페이지 값도 올린다(띠).
 
    항목 = 예약 상품 키(/reserve/ 의 키와 같다 · kuzu 만 /reserve/ 에 없다)
@@ -70,6 +74,42 @@ window.MT_PRICES = (function () {
     miyazaki_kuko:  { name: '미야자키 국제공항CC 호텔 · 시내 호텔', stay: 17000, transfer: 5000,
                       cond: [SOLO_MZ, '2인&nbsp;플레이 시 주말·일본 공휴일에 한해 <b>2백&nbsp;차지</b>(국제공항CC 1인&nbsp;20,000원 · 레인보우CC 1인&nbsp;10,000원)'] }
   };
+
+  /* ── 체류 일정 · 이동 시간 ──
+     stays = [출발 요일, 박수] 목록(귀국 요일은 계산한다) · move = 도착 공항 → 어디까지 얼마나(then = 거기서 한 번 더 이동) */
+  var KMJ = { airport: '구마모토 공항', code: 'KMJ' }, FUK = { airport: '후쿠오카 공항', code: 'FUK' }, NRT = { airport: '나리타 공항', code: 'NRT' };
+  function mv(base, to, time, then) { return { airport: base.airport, code: base.code, to: to, time: time, then: then || null }; }
+  var S_CABIN = [['목', 3], ['일', 4], ['목', 7]];                 /* 독채 숙소 · 간지호텔 · 시즈노야도 료칸 */
+  var S_FRI_MON = [['금', 3], ['월', 4]];
+  var S_SUGA = [['화', 7], ['목', 7], ['화', 14], ['목', 14]];
+  var M_YAMA = mv(KMJ, '리조트', '약&nbsp;1시간');
+  var M_NGO = mv({ airport: '나고야 중부국제공항', code: 'NGO' }, '골프장', '약&nbsp;1시간&nbsp;40분');
+  var M_KIJ = mv({ airport: '니가타 공항', code: 'KIJ' }, '숙소', '약&nbsp;3시간&nbsp;30분&nbsp;~&nbsp;4시간');
+  var M_BEPPU = mv(FUK, '숙소', '약&nbsp;2시간');
+  var M_MZ = mv({ airport: '미야자키 공항', code: 'KMI' }, '국제공항CC', '약&nbsp;30분');
+  var TRIP = {
+    yamanami:    { stays: [['목', 3], ['일', 4], ['수', 7]], move: M_YAMA },
+    aso_villa:   { stays: S_CABIN, move: M_YAMA },
+    sobo_villa:  { stays: S_CABIN, move: M_YAMA },
+    sobo5:       { stays: S_CABIN, move: M_YAMA },
+    dome_house:  { stays: S_CABIN, move: M_YAMA },
+    kuzu:        { stays: S_CABIN, move: M_YAMA },
+    kanji:       { stays: S_CABIN, move: mv(KMJ, '아소 야마나미 리조트', '약&nbsp;1시간', { to: '간지호텔', time: '차로 약&nbsp;30분' }) },
+    shizunoyado: { stays: S_CABIN, move: mv(KMJ, '아소 야마나미 리조트', '약&nbsp;1시간', { to: '시즈노야도 료칸', time: '차로 약&nbsp;30분' }) },
+    trial:         { stays: S_FRI_MON, move: mv(KMJ, '리조트', '약&nbsp;30분') },
+    kumamoto_city: { stays: S_FRI_MON, move: mv(KMJ, '호텔', '약&nbsp;40분') },
+    fourteen_hotel:   { stays: [['일', 7]], move: M_NGO },
+    fourteen_caravan: { stays: [['일', 7]], move: M_NGO },
+    sugadaira_onsen:   { stays: S_SUGA, move: M_KIJ },
+    sugadaira_mansion: { stays: S_SUGA, move: M_KIJ },
+    akiba:   { stays: S_FRI_MON, move: M_BEPPU },
+    mutsuki: { stays: S_FRI_MON, move: M_BEPPU },
+    shirosato: { stays: [['일', 6]], move: mv(NRT, '골프장', '약&nbsp;1시간&nbsp;30분') },
+    fukuroda:  { stays: [['월', 7]], move: mv(NRT, '골프장', '약&nbsp;2시간&nbsp;30분') },
+    miyazaki_kuko5: { stays: [['일', 5]], move: M_MZ },
+    miyazaki_kuko:  { stays: [['일', 5]], move: M_MZ }
+  };
+  Object.keys(TRIP).forEach(function (k) { if (ITEMS[k]) { ITEMS[k].stays = TRIP[k].stays; ITEMS[k].move = TRIP[k].move; } });
 
   /* 예약 방법 안내(/2027/booking/)의 목록 순서 — 「표시 이름=키,키」 · 이름을 안 적으면 숙소 이름 */
   var LISTS = {
@@ -161,6 +201,29 @@ window.MT_PRICES = (function () {
       }).join('') + '</ul>';
     }).join('');
   }
+  /* 체류 일정 · 이동 시간 */
+  var DOW = ['일', '월', '화', '수', '목', '금', '토'];
+  function backDow(dep, n) { return DOW[(DOW.indexOf(dep) + n) % 7]; }
+  function staysOf(k) { return (ITEMS[k] && ITEMS[k].stays) || []; }
+  function patterns(k) {            /* /2027/ 칩 */
+    return staysOf(k).map(function (s) { return '<div class="pat"><b>' + s[0] + '&nbsp;→&nbsp;' + backDow(s[0], s[1]) + '</b><span>' + s[1] + '박</span></div>'; }).join('');
+  }
+  function stayRows(k) {            /* /about/ 운영 일정 줄 */
+    return staysOf(k).map(function (s) { return '<div class="tour-row"><span class="tr-period">' + s[1] + '박 ' + (s[1] + 1) + '일 (' + s[0] + '→' + backDow(s[0], s[1]) + ')</span></div>'; }).join('');
+  }
+  function durs(k) {                /* /reserve/ 기간 선택 글 — 출발 요일은 이 글에서 읽는다 */
+    return staysOf(k).map(function (s) { return s[1] + '박 ' + (s[1] + 1) + '일 (' + s[0] + ' 출발)'; });
+  }
+  function moveText(k) { var m = ITEMS[k] && ITEMS[k].move; return m ? m.time.replace(/&nbsp;/g, ' ') : ''; }
+  function moveDd(k, tail) {        /* /2027/ 「도착 공항」 */
+    var m = ITEMS[k] && ITEMS[k].move; if (!m) return '';
+    return m.airport + '(' + m.code + ') <span class="soft">· ' + m.to + '까지 ' + m.time + (tail || '') + '</span>';
+  }
+  function moveLine(k) {            /* /about/ 🚌 이동 시간 줄 */
+    var m = ITEMS[k] && ITEMS[k].move; if (!m) return '';
+    return '<span class="ta-icon">🚌</span><strong>이동 시간</strong> · ' + m.airport + ' → ' + m.to + ' ' + nw(m.time)
+      + (m.then ? ' → ' + m.then.to + ' ' + nw(m.then.time) : '');
+  }
   /* 페이지의 자리를 채운다 — [data-price="키…"] 상자 · [data-price-list="booking"] 목록 · [data-price-amt="키:transfer"] 금액 한 조각 */
   function fill(root) {
     root = root || document;
@@ -174,6 +237,11 @@ window.MT_PRICES = (function () {
       var a = el.getAttribute('data-price-amt').split(':'), it = ITEMS[a[0]];
       if (it && it[a[1]]) el.innerHTML = (a[1] === 'transfer' ? '1인&nbsp;' : '') + yen(it[a[1]]);
     });
+    function each(attr, fn) { [].forEach.call(root.querySelectorAll('[' + attr + ']'), function (el) { var h = fn(el.getAttribute(attr), el); el.innerHTML = h; el.hidden = !h; }); }
+    each('data-stay', patterns);
+    each('data-stay-rows', stayRows);
+    each('data-move', function (k, el) { return moveDd(k, el.getAttribute('data-move-tail')); });
+    each('data-move-line', moveLine);
   }
-  return { items: ITEMS, box: box, list: list, fill: fill, priceHtml: priceHtml };
+  return { items: ITEMS, box: box, list: list, fill: fill, priceHtml: priceHtml, durs: durs, moveText: moveText };
 })();
