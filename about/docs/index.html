@@ -117,7 +117,8 @@
   .qa span:first-child{color:var(--muted);font-weight:700}
 
   /* 뒤로 · 인쇄 */
-  .top-back{position:fixed;left:14px;bottom:16px;z-index:20;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:10px 14px;font-size:13px;font-weight:800;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.1)}
+  .top-backs{position:fixed;left:14px;bottom:16px;z-index:20;display:flex;gap:8px}
+  .top-back{display:inline-flex;align-items:center;gap:3px;white-space:nowrap;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:10px 14px;font-size:13px;font-weight:800;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.1)}
   .print{position:fixed;right:14px;bottom:16px;z-index:20;background:var(--ink);color:#fff;border:none;border-radius:999px;padding:10px 14px;font:inherit;font-size:13px;font-weight:800;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.15)}
   footer{margin-top:40px;font-size:12.5px;color:var(--muted-2);text-align:center;line-height:1.8}
   @media (max-width:480px){ .frow{grid-template-columns:92px 1fr} .info dl{grid-template-columns:82px 1fr} .top h1{font-size:23px} }
@@ -128,7 +129,7 @@
 </style>
 </head>
 <body>
-<a class="top-back" href="/company/"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.14em"><path d="M20 12H5M11 6l-6 6 6 6"/></svg> 회사소개</a>
+<div class="top-backs"><a class="top-back" href="/about/"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.14em"><path d="M15 5l-7 7 7 7"/></svg>처음으로</a><a class="top-back" href="/company/"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.14em"><path d="M20 12H5M11 6l-6 6 6 6"/></svg> 회사소개</a></div>
 <button class="print" type="button" onclick="window.print()">인쇄</button>
 
 <div class="top"><div class="in">
@@ -262,7 +263,7 @@
       </div>
       <div class="keep">📎 2부 모두 같은 자리를 채우신 뒤, <b>1부는 회원님이 보관</b>하시고 <b>1부만 보내 주세요.</b></div>
       <ul class="points">
-        <li class="i">계약서 전문은 <a href="../#membership">회사소개의 「회원가입 계약서 전문 보기」</a>에서 미리 읽어 보실 수 있습니다.</li>
+        <li class="i">계약서 전문은 <a href="/company/#membership">회사소개의 「회원가입 계약서 전문 보기」</a>에서 미리 읽어 보실 수 있습니다.</li>
       </ul>
     </div>
 
@@ -319,7 +320,7 @@
       </div>
       <div class="keep">📎 2부 모두 같은 자리를 채우신 뒤, <b>1부는 회원님이 보관</b>하시고 <b>1부만 보내 주세요.</b></div>
       <ul class="points">
-        <li class="i">계약서 전문은 <a href="../#longstay">회사소개의 「장기숙박 계약서 전문 보기」</a>에서 미리 읽어 보실 수 있습니다.</li>
+        <li class="i">계약서 전문은 <a href="/company/#longstay">회사소개의 「장기숙박 계약서 전문 보기」</a>에서 미리 읽어 보실 수 있습니다.</li>
       </ul>
     </div>
 
