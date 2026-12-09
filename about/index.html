@@ -4,7 +4,13 @@
 <meta charset="UTF-8">
 <!-- 이 주소(/about/)가 안내 입구다(2026-12-09 밤 · Min 「about으로 들어가면 main 링크가 나오는데 그러지말고 about은 about으로 둬야 안헷갈릴거」) — 인쇄물 QR 이 https://merittour.github.io/about 를 담고 있다.
      회사소개는 /company/ 로 옮겼으므로, 예전에 나간 숙소 · 절 링크(/about/#fc-yamanami · #membership …)는 /company/ 의 같은 자리로 넘긴다. /main/ 과 / 는 여기로 넘어온다. -->
-<script>if (location.hash.length > 1) location.replace("/company/" + location.search + location.hash);</script>
+<script>
+function toCompany() { if (location.hash.length > 1) location.replace("/company/" + location.hash); }
+toCompany(); window.addEventListener("hashchange", toCompany);
+if (location.hash.length > 1) {}
+/* ?e=1 = /main/ · / 에서 넘어올 때 붙는 꼬리(옛 캐시를 피하려는 것) — 주소창에서는 지운다 */
+else if (location.search) { try { history.replaceState(null, "", "/about/"); } catch (e) {} }
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>메리트투어 - 회원제 골프 전문 여행사</title>
