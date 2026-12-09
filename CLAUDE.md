@@ -28,7 +28,9 @@
 /                          안내 입구(/main/)로 리다이렉트(2026-12-09 저녁 · Min 「이 루트도 입구로 변경해」 · 그 전에는 /about/ 으로)
 /main/                     안내 입구(허브 · 2026-12-09) — 로고 · 「회원제 골프 전문 여행사」 + 바로가기 네 갈래(회사 · 회원권 안내 /about/ · 2027 시즌 예약 안내 /2027/ ·
                            홈페이지 예약 방법 /2027/booking/ · 예약 홈페이지 www.merittour.co.kr) + 전화 · 카카오톡
-/about/                    회사소개 (루트 고정 주소 — 이동 금지)
+/about/                    넘겨 주기만 하는 주소(2026-12-09 밤) — 인쇄물 QR(…/about) → 입구 /main/ · 예전 숙소 · 절 링크(/about/#fc-… · #membership)는 /company/ 의 같은 자리로
+/company/                  회사소개(2026-12-09 밤 /about/ 에서 옮김 · assets/ = 배경 사진)
+/about/docs/ ↓             (가입 서류 안내는 /about/docs/ 주소 그대로)
   docs/index.html          가입 서류 작성 안내 — EWRC Ⅱ · 쿠쥬 프라이빗 타운(개인 · 법인) 탭. 서류마다 「채우실 곳」만
                            빨간 테두리 서식 흉내 + 파란 가상 예시(홍길동) · 준비물 ⓐ~ · 절차 1~7 · 입금 · 은행 CDD·EDD · 보내실 곳 (noindex)
 /guide/                    리조트 안내 허브 (야마나미·포틴힐즈 목록)
@@ -97,6 +99,9 @@
 - **`/reserve/`에 실제 회원 개인정보(이름·휴대폰·생년월일·고객ID)를 넣지 않는다.** public 저장소이므로 시연은 `DEMO_ACCOUNTS`(HONG/KIM/CHOI + 가상 번호)로만 한다.
 - **상품 구성을 바꿀 때는 `index.html`(CAT·RES·TAGS·CHECKS·ROUND)과 `spec/index.html`(§2 상품 표)을 함께 고친다.** 2027 시즌 미진행 상품(닐라이스프링스CC 호텔)은 제외된 상태다 — 후쿠로다노타키CC 는 2026-09 에, 스가다이라 맨션은 2026-10-07 에 되살렸다.
 - 계층: **(임시 게이트)`/` → 리조트 안내(`/guide/`) → 각 리조트(`/guide/yamanami/`, `/guide/14hills/`)**.
+- **주소 정리(2026-12-09 밤 · Min 「손님께 안내나간 링크 다 막고 about을 입구로」 → 「main으로 바꾸는 것 어떻게 생각해?」 → 「about qr코드를 찍으면 입구로 가고 https://merittour.github.io/ 도 main으로 연동 · 나머지는 권장안대로」)** — **입구 = `/main/`(정식 주소) · 회사소개 = `/company/` · `/about/` 과 `/` 는 넘겨 주기만 한다.**
+  `/about/index.html` = 한 줄 스크립트: #위치가 있으면 `/company/` + 같은 #위치(예전에 나간 `…/about/#fc-yamanami` · `#membership` · `#longstay` 링크가 그대로 그 카드 · 절로 간다 — 오류로 막지 않았다), 없으면 `/main/`(인쇄물 QR `https://merittour.github.io/about` 이 이 경우). **`/about/docs/`(가입 서류 안내)는 주소 그대로** — 뒤로 버튼만 `/company/` 로.
+  옮긴 것 = `about/index.html` → `company/index.html` · `about/assets/` → `company/assets/`(배경 사진 두 장) · og:url · 「링크 복사」 주소(`…/company/#fc-…`) · 회사소개 안의 가입 서류 링크(`/about/docs/#ewrc` · `#kuju`) · `/main/` 01 문 · `/guide/` 회사 소개 카드 · `fresh.json` 키(`/company/`). **이 문서 아래쪽의 「`/about/`」는 대부분 회사소개 페이지를 가리키던 옛 이름이다 — 지금 파일은 `company/index.html`**(「`/about/docs/`」만 지금도 그 주소). 「`/about/` 은 루트 고정 주소 — 이동 금지」 규칙은 이 결정으로 끝났다. 사이트 밖에 걸린 `/about/` 링크(카카오톡 채널 · 명함 · 문자)는 입구가 열린다. 검사 scratchpad `review/move.cjs`(로컬 서버 · QR → `/main/` · `/about/#fc-…` → `/company/#fc-…` · 서류 안내 · 링크 복사 · 깨진 요청 0).
 - **입구 주소 = `/main/`(2026-12-09 · Min 「about을 입구의 주소로 만드는 것 말고 main 이런 것으로 · https://merittour.github.io/ 는 일단은 그대로 두고」)** — 처음엔 루트 `/` 에 두고 `/about/` 을 바깥에서 #위치 없이 열면 입구로 넘겼으나(#361 · #362), 같은 날 입구를 `/main/` 으로 옮기고 **루트는 종전대로 `/about/` 리다이렉트 · `/about/` 의 넘기기 스크립트는 뺐다**. 손님에게 보내는 입구 주소 = `https://merittour.github.io/main/`. **같은 날 저녁 루트 `/` 도 입구로(Min 「이 루트도 입구로 변경해」) — 루트는 `/main/` 으로 넘기는 리다이렉트(입구 페이지는 `/main/` 한 벌뿐).** 인쇄물 QR(`…/about`)은 회사소개가 그대로 열린다. 아래 메모의 「`/`」 · 「`?company`」 · 「`/about/` 넘기기」는 그 전 판의 기록이다.
 - **안내 입구(허브) `/`(2026-12-09 · Min 「손님들한테 안내하는 허브 페이지를 하나 제대로 만들어서 입구에서 원하는 메뉴로 들어가게 · 4파트 정도 · 영상은 아니지만 글씨가 디자인있게」 → 「통합 안내 페이지가 필요한 것임 · 예약 안내 페이지는 merittour.co.kr」)** —
   손님에게는 `https://merittour.github.io/` 하나만 보내면 된다. `/about/` 과 같은 배경(아소 야마나미CC 사진 + 네이비) · 흰 가로 로고(`assets/logo-horizontal-white.png` — `/about/` 에 내장된 것과 같은 그림) · 글자가 차례로 올라오는 CSS 애니메이션(움직임 줄이기 설정이면 바로 보임 · JS 없음).
