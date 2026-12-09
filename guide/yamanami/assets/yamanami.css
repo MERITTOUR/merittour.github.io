@@ -268,7 +268,7 @@ h1 {
 section { position: relative; padding: 46px 22px 30px; }
 section.alt { background: var(--forest-mid); }
 
-.section-head { text-align: center; margin-bottom: 28px; }
+.section-head { text-align: center; margin-bottom: 28px; display: flex; flex-direction: column; align-items: center; }   /* PART 라벨 · 제목 · 부제를 세로로 — inline-block 둘이 한 줄에 나란히 붙었다(2026-12-09) */
 .section-num {
   display: inline-block;
   font-family: 'Noto Serif JP', serif;

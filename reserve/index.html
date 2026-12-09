@@ -611,7 +611,7 @@
         <button type="button" class="sfield" id="fPpl" onclick="openSheet('ppl')">
           <span class="ic">👥</span><span class="val ph" id="vPpl">인원</span><span class="arrow">▼</span>
         </button>
-        <button type="button" class="go" id="goBtn" onclick="doSearch()"><span class="go-label">예약하기<span class="go-arrow" aria-hidden="true">→</span></span><span class="sub" id="goSub">출발지부터 골라주세요</span></button>
+        <button type="button" class="go" id="goBtn" onclick="doSearch()"><span class="go-label">예약하기<span class="go-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.14em"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></span><span class="sub" id="goSub">출발지부터 골라주세요</span></button>
       </div>
     </div>
   </div>
@@ -628,7 +628,7 @@
 <section id="doneView"></section>
 
 <section id="productView">
-  <div class="pv-toprow"><button class="pv-back" onclick="closeProduct()">‹ 목록으로</button><button type="button" class="pv-link" id="pvLink" onclick="copyProductLink(this)">🔗 링크 복사</button></div>
+  <div class="pv-toprow"><button class="pv-back" onclick="closeProduct()"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.14em"><path d="M15 5l-7 7 7 7"/></svg> 목록으로</button><button type="button" class="pv-link" id="pvLink" onclick="copyProductLink(this)">🔗 링크 복사</button></div>
   <h1 class="pv-title" id="pvTitle"></h1>
 
   <div class="pv-grid">
@@ -655,9 +655,9 @@
       <div class="pv-durs" id="pvDurs"></div>
       <div class="pv-durs-hint">기간을 고르면 아래 달력에 <b>출발 가능한 날짜</b>가 표시됩니다.</div>
       <div class="cal-nav">
-        <button type="button" id="pvPrev" onclick="pvMonth(-1)">‹</button>
+        <button type="button" id="pvPrev" onclick="pvMonth(-1)" aria-label="이전 달"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.14em"><path d="M15 5l-7 7 7 7"/></svg></button>
         <select class="ym" id="pvYm" onchange="pvGoMonth(this.value)" aria-label="달 바로 이동"></select>
-        <button type="button" id="pvNext" onclick="pvMonth(1)">›</button>
+        <button type="button" id="pvNext" onclick="pvMonth(1)" aria-label="다음 달"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.14em"><path d="M9 5l7 7-7 7"/></svg></button>
       </div>
       <div class="cal-dows"><div class="sun">일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div class="sat">토</div></div>
       <div class="cal-days" id="pvDays"></div>
@@ -697,7 +697,7 @@
 <!-- ===== 플로팅 ===== -->
 <div class="fabs">
   <div class="fab talk" id="consult" onclick="openKakao()"><span class="ic">💬</span>상담</div>
-  <div class="fab top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</div>
+  <div class="fab top" onclick="window.scrollTo({top:0,behavior:'smooth'})"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.14em"><path d="M12 19V5M6 11l6-6 6 6"/></svg></div>
 </div>
 
 <footer>
@@ -1061,7 +1061,7 @@ function renderResortCards(){
             <div class="meta">${it.desc || it.meta}${blk?'<br><b class="no-t">'+blk+'</b>':''}</div>
             ${priceShort(it.k)?`<div class="rp">${priceShort(it.k)}</div>`:''}
           </div>
-          <span class="go">›</span>`;
+          <span class="go"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.14em"><path d="M9 5l7 7-7 7"/></svg></span>`;
         card.onclick = ()=> openProduct(it.k);
         grid.appendChild(card);
       });
@@ -1130,7 +1130,7 @@ function openSheet(kind){
         ${AUTH ? `${MEMBER.name} 회원님의 <b>예약 가능 인원은 최대 ${MEMBER.maxPeople}명</b>이며, 기본값으로 채워 뒀습니다.`
                : `로그인하시면 <b>회원권 기준 예약 가능 인원</b>이 적용됩니다. (현재 최대 ${MEMBER.maxPeople}명)`}</div>
       <div id="pplSum"></div>
-      <button class="opt" id="pplDone" style="margin-top:14px;justify-content:center;font-weight:800;">날짜 고르기 →</button>`;
+      <button class="opt" id="pplDone" style="margin-top:14px;justify-content:center;font-weight:800;">날짜 고르기 <svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.14em"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>`;
   }
   body.innerHTML = html;
   if(kind==='ppl'){
@@ -2532,7 +2532,7 @@ function openMyBookings(){
         <span class="desc">${r.period} · ${r.people}명${r.room?' · '+r.room:''}<br>예약번호 ${r.no}
           ${r.status==='취소 요청' ? '<br><b style="color:#b45309;">취소 요청 접수 · 담당자 확인 중</b>'
             : r.status==='취소' ? '' : r.balance>0?`<br><b style="color:var(--gold-deep);">미결제 잔액 ${r.balance.toLocaleString()}원</b>`:'<br>결제 완료'}</span>
-        <span class="bk-more">상세 보기 ›</span>
+        <span class="bk-more">상세 보기 <svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.14em"><path d="M9 5l7 7-7 7"/></svg></span>
       </button>`).join('')
       : `<div class="stp-hint">현재 예약 내역이 없습니다. 아래에서 원하는 골프장을 선택해 예약을 진행해 주세요.</div>`}
     <div class="stp-hint" style="margin-top:12px;">
@@ -2577,7 +2577,7 @@ function openBookingDetail(no){
       ${line('결제', r.status==='취소'?'—':r.balance>0?`미결제 잔액 ${r.balance.toLocaleString()}원`:'결제 완료')}
     </div>
     ${action}
-    <button class="opt" onclick="openMyBookings()" style="margin-top:14px;justify-content:center;font-weight:700;">‹ 예약 내역으로</button>`;
+    <button class="opt" onclick="openMyBookings()" style="margin-top:14px;justify-content:center;font-weight:700;"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.14em"><path d="M15 5l-7 7 7 7"/></svg> 예약 내역으로</button>`;
 }
 // 「취소 요청하기」 — 한 번 더 묻고 보낸다(잘못 눌러도 바로 가지 않게)
 function openCancelRequest(no){
@@ -2708,11 +2708,11 @@ function openSupport(){
   const b=sheetOpen('고객센터');
   b.innerHTML=`
     <div class="opt stack" onclick="openKakao()" style="border-color:#FEE500;background:#FFFBE6;">
-      <span class="nm">카카오톡 채널 「메리트투어」 ›</span>
+      <span class="nm">카카오톡 채널 「메리트투어」 <svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.14em"><path d="M9 5l7 7-7 7"/></svg></span>
       <span class="desc">눌러서 <b>실시간 상담</b> 연결 · 예약 문의, 일정 변경, 결제 안내</span>
     </div>
     <a class="opt stack" href="tel:${TEL.replace(/-/g,'')}" style="text-decoration:none;color:inherit;">
-      <span class="nm">전화 ${TEL} ›</span>
+      <span class="nm">전화 ${TEL} <svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.14em"><path d="M9 5l7 7-7 7"/></svg></span>
       <span class="desc">${TEL_HOURS} (주말·공휴일 휴무)</span>
     </a>
     <div class="stp-hint" style="margin-top:12px;">
