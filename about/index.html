@@ -646,6 +646,14 @@
     font-weight: 600;
   }
   /* facility-card 라운딩 조정 (투어 박스가 붙을 때) */
+  /* 카드 「링크 복사」(2026-12-09 · Min 「about에도 링크 복사 버튼 달아줘」 — /2027/ 숙소 카드와 같은 버튼) — 카드 주소(…/about/#fc-…)를 복사해 손님에게 보낸다 */
+  .facility-card[id] { scroll-margin-top: 16px; }
+  .facility-card[id] .name-en, .facility-card[id] .name-ko { padding-right: 96px; }
+  .fc-link { position: absolute; top: 12px; right: 12px; padding: 4px 10px; border: 1px solid #d5dbe5; border-radius: 999px;
+    background: #fff; color: #4a5a72; font: inherit; font-size: 12px; font-weight: 700; line-height: 1.4; cursor: pointer; white-space: nowrap; }
+  .fc-link.ok { background: #1a2740; border-color: #1a2740; color: #fff; }
+  @media (hover: hover) { .fc-link:hover { border-color: #B8935A; color: #1a2740; } .fc-link.ok:hover { color: #fff; } }
+  @media print { .fc-link { display: none; } .facility-card[id] .name-en, .facility-card[id] .name-ko { padding-right: 0; } }
   .facility-card.has-tour {
     border-radius: 10px 10px 0 0;
     border-bottom: none;
@@ -1900,7 +1908,7 @@
         <span class="region-en">KUMAMOTO</span>
         <span class="region-ko">구마모토</span>
       </div>
-      <div class="facility-card has-tour">
+      <div class="facility-card has-tour" id="fc-yamanami">
         <div class="name-en">Aso Yamanami Resort Hotel &amp; Golf Club</div>
         <div class="name-ko">아소 야마나미 리조트</div>
       </div>
@@ -1916,7 +1924,7 @@
         <div class="tour-video"><div class="tv-label">🎬 아소 야마나미 리조트 영상 · 4K</div><button type="button" class="tv-frame" data-yt="V-CTsKur8xM" aria-label="아소 야마나미 리조트 영상 · 4K 재생"><img src="https://i.ytimg.com/vi/V-CTsKur8xM/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="tv-play">▶ 영상 보기</span></button></div>
         <div class="tour-video"><div class="tv-label">🎬 리조트 안 독채 숙소 · 시즈노야도 료칸 영상</div><button type="button" class="tv-frame" data-yt="CHAzvOWfP-Y" aria-label="리조트 안 독채 숙소 · 시즈노야도 료칸 영상 재생"><img src="https://i.ytimg.com/vi/CHAzvOWfP-Y/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="tv-play">▶ 영상 보기</span></button></div>
       </div>
-      <div class="facility-card has-tour">
+      <div class="facility-card has-tour" id="fc-guernsey">
         <div class="name-en">The Guernsey Hotel &amp; Resort</div>
         <div class="name-ko">더 간지 호텔 &amp; 리조트</div>
       </div>
@@ -1931,7 +1939,7 @@
         <div class="tour-price"><div class="tp"><span class="tp-k">1박 체재비</span><span class="tp-v"><b>17,000엔</b></span></div><div class="tp"><span class="tp-k">왕복 송영비</span><span class="tp-v"><span class="nw">1인 <b>6,000엔</b></span></span></div><div class="tp-cond"><div>※ 싱글룸이 없어 2인 1실 기준 · 부득이하게 1인이 단독 사용하면 <span class="nw">1박 4,400엔</span> 추가</div></div></div>
         <div class="tour-video"><div class="tv-label">🎬 쿠쥬고겐CC 영상</div><button type="button" class="tv-frame" data-yt="i-yGY-AAmbM" aria-label="쿠쥬고겐CC 영상 재생"><img src="https://i.ytimg.com/vi/i-yGY-AAmbM/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="tv-play">▶ 영상 보기</span></button></div>
       </div>
-      <div class="facility-card has-tour">
+      <div class="facility-card has-tour" id="fc-shizunoyado">
         <div class="name-en">Shizunoyado Ryokan</div>
         <div class="name-ko">시즈노야도 료칸</div>
       </div>
@@ -1946,7 +1954,7 @@
         <div class="tour-rounding"><span class="tr-icon">♨</span>본관 · 개인온천이 있는 별채 — 예약을 따로 받습니다</div>
         <div class="tour-price"><div class="tp"><span class="tp-k">1박 체재비</span><span class="tp-v"><span class="nw">본관 <b>17,000엔</b></span> · <span class="nw">별채(개인온천) <b>19,000엔</b></span></span></div><div class="tp"><span class="tp-k">왕복 송영비</span><span class="tp-v"><span class="nw">1인 <b>6,000엔</b></span></span></div><div class="tp-cond"><div>※ 싱글룸이 없어 2인 1실 기준 · 부득이하게 1인이 단독 사용하면 <span class="nw">1박 4,400엔</span> 추가</div></div></div>
       </div>
-      <div class="facility-card has-tour">
+      <div class="facility-card has-tour" id="fc-trial">
         <div class="name-en">Trial Golf &amp; Resort Aso Course</div>
         <div class="name-ko">아소 트라이얼 리조트</div>
       </div>
@@ -1959,7 +1967,7 @@
         <div class="tour-rounding"><span class="tr-icon">⛳</span>아소 트라이얼CC · 남아소 트라이얼CC (18홀)</div>
         <div class="tour-price"><div class="tp"><span class="tp-k">투어 요금</span><span class="tp-v"><span class="nw">3박 4일 <b>1,350,000원부터</b></span> · <span class="nw">4박 5일 <b>1,430,000원부터</b></span></span></div><div class="tp-sub">왕복 항공 · 송영 · 숙박(2인 1실) · 골프 · 조식 · 중식 · 석식이 포함된 1인 금액 · 항공료가 확정되는 시점에 최종 금액이 확정됩니다</div></div>
       </div>
-      <div class="facility-card has-tour">
+      <div class="facility-card has-tour" id="fc-kumamoto-city">
         <div class="name-en">Kumamoto City Hotel</div>
         <div class="name-ko">구마모토 시내 호텔</div>
       </div>
@@ -1988,7 +1996,7 @@
         <span class="region-en">NAGOYA</span>
         <span class="region-ko">나고야</span>
       </div>
-      <div class="facility-card has-tour">
+      <div class="facility-card has-tour" id="fc-fourteen-hills">
         <div class="name-en">14hill’s Country Club</div>
         <div class="name-ko">포틴힐즈 컨트리클럽</div>
       </div>
@@ -2008,7 +2016,7 @@
         <span class="region-en">NAGANO</span>
         <span class="region-ko">나가노</span>
       </div>
-      <div class="facility-card has-tour">
+      <div class="facility-card has-tour" id="fc-sugadaira">
         <div class="name-en">Sugadaira Green CC</div>
         <div class="name-ko">스가다이라 그린 컨트리클럽</div>
       </div>
@@ -2035,7 +2043,7 @@
         <span class="region-en">IBARAKI</span>
         <span class="region-ko">이바라키</span>
       </div>
-      <div class="facility-card has-tour">
+      <div class="facility-card has-tour" id="fc-shirosato">
         <div class="name-en">Shirosato Country Club</div>
         <div class="name-ko">시로사토 컨트리클럽</div>
       </div>
@@ -2051,7 +2059,7 @@
         <span class="rn-label">🏡 숙소</span>
         <span>시로사토CC 호텔 · 골프장 안 숙소 · <span style="white-space:nowrap">2인 1실</span></span>
       </div>
-      <div class="facility-card has-tour">
+      <div class="facility-card has-tour" id="fc-fukuroda">
         <div class="name-en">Fukurodanotaki Country Club</div>
         <div class="name-ko">후쿠로다노타키 컨트리클럽</div>
       </div>
@@ -2074,7 +2082,7 @@
         <span class="region-en">BEPPU</span>
         <span class="region-ko">벳푸</span>
       </div>
-      <div class="facility-card has-tour">
+      <div class="facility-card has-tour" id="fc-akiba">
         <div class="name-en">Akiba Resort</div>
         <div class="name-ko">아키바 리조트</div>
       </div>
@@ -2087,7 +2095,7 @@
         <div class="tour-rounding"><span class="tr-icon">⛳</span>벳푸CC · 오기야마CC (18홀)</div>
         <div class="tour-price"><div class="tp"><span class="tp-k">1박 체재비</span><span class="tp-v"><span class="nw">주중(월 → 금) <b>15,000엔</b></span> · <span class="nw">주말(금 → 월) <b>18,000엔</b></span></span></div><div class="tp"><span class="tp-k">왕복 송영비</span><span class="tp-v"><span class="nw">1인 <b>12,000엔</b></span></span></div><div class="tp-perk"><span class="pk">혜택</span><span>투숙객 전용 온천탕 무료 이용</span></div><div class="tp-cond"><div>※ 체재일 석식은 투어 요금에 포함되지 않아 벳푸 시내에서 자유롭게 식사</div></div></div>
       </div>
-      <div class="facility-card has-tour">
+      <div class="facility-card has-tour" id="fc-mutsuki">
         <div class="name-en">Mutsuki Ryokan</div>
         <div class="name-ko">무츠키 료칸</div>
       </div>
@@ -2115,7 +2123,7 @@
         <span class="region-en">MIYAZAKI</span>
         <span class="region-ko">미야자키</span>
       </div>
-      <div class="facility-card has-tour">
+      <div class="facility-card has-tour" id="fc-miyazaki">
         <div class="name-en">Kokusai Kuko Country Club · Rainbow Country Club</div>
         <div class="name-ko">국제공항 컨트리클럽 · 레인보우 컨트리클럽</div>
       </div>
@@ -2151,7 +2159,7 @@
         <span class="region-en">MALAYSIA</span>
         <span class="region-ko">말레이시아</span>
       </div>
-      <div class="facility-card has-tour">
+      <div class="facility-card has-tour" id="fc-nilai">
         <div class="name-en">Nilai Springs Golf &amp; Country Club</div>
         <div class="name-ko">닐라이스프링스 골프 &amp; 컨트리클럽</div>
       </div>
@@ -2794,6 +2802,41 @@ document.addEventListener('click', function (e) {
   f.allowFullscreen = true;
   b.innerHTML = ''; b.appendChild(f); b.removeAttribute('aria-label'); b.style.cursor = 'default';
 });
+</script>
+<script>
+/* 운영 지역 카드 「링크 복사」 — 카드 주소(https://…/about/#fc-…)를 클립보드에 넣는다(/2027/ 숙소 카드와 같은 동작) */
+(function () {
+  'use strict';
+  function copyText(t) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t);
+    return new Promise(function (ok, no) {
+      var ta = document.createElement('textarea');
+      ta.value = t; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { if (document.execCommand('copy')) ok(); else no(); } catch (e) { no(e); }
+      document.body.removeChild(ta);
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.facility-card[id]'), function (card) {
+    var ko = card.querySelector('.name-ko');
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'fc-link';
+    b.textContent = '🔗 링크 복사';
+    b.setAttribute('aria-label', (ko ? ko.textContent.trim() : '시설') + ' 링크 복사');
+    var timer;
+    b.addEventListener('click', function () {
+      var url = location.protocol === 'file:' ? 'https://merittour.github.io/about/#' + card.id
+                                              : location.origin + location.pathname + '#' + card.id;
+      copyText(url).then(function () {
+        b.textContent = '✓ 복사됨'; b.classList.add('ok');
+        clearTimeout(timer);
+        timer = setTimeout(function () { b.textContent = '🔗 링크 복사'; b.classList.remove('ok'); }, 2000);
+      }, function () { window.prompt('아래 주소를 복사해 주세요', url); });
+    });
+    card.appendChild(b);
+  });
+})();
 </script>
 <script defer src="/assets/fresh.js"></script>
 </body>
