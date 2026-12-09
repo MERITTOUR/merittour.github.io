@@ -55,6 +55,11 @@
   /* ── 상단 브랜드 바 ── */
   .brand{display:flex;align-items:center;gap:10px;padding:22px 0 0;color:var(--ink-soft)}
   .brand .logo{display:block;height:24px;width:auto;color:var(--ink)}
+  /* 안내 입구(/main/)로 돌아가기(2026-12-09 · /2027/ 과 같은 버튼) */
+  .to-main{margin-left:auto;display:inline-flex;align-items:center;gap:3px;padding:5px 12px 5px 8px;border:1px solid var(--line);border-radius:999px;
+    background:#fff;color:var(--ink-soft);font-size:13px;font-weight:700;letter-spacing:0;text-transform:none;text-decoration:none;white-space:nowrap}
+  @media (hover:hover){ .to-main:hover{border-color:var(--muted);color:var(--ink)} }
+  @media print{ .to-main{display:none} }
   footer .logo{display:block;height:26px;width:auto;margin:0 auto 10px;color:var(--ink-soft)}
 
   /* ── 히어로 ── */
@@ -265,6 +270,7 @@
         <path d="M218.17,325.91c-17.3-34.27-9.95-80.75-9.95-80.75s29.85-3.06,59.56,23.63a73.39,73.39,0,0,1,11.08-14.87c-41.65-39.28-96.39-38.81-96.39-38.81s-13,73.53,27.11,129.75c1.87,2.54,24.54,32.19,64.81,35.3h3.45S235.48,360.19,218.17,325.91Z"/>
         <path d="M1474.57,306.13q10.73-4.2,16.77-12.12a30.27,30.27,0,0,0,6-18.91,31.41,31.41,0,0,0-5.75-18.82,37.29,37.29,0,0,0-16.2-12.46q-10.46-4.45-24.25-4.45h-44.1V357.89h23.78V250h19c6.77,0,12.15.57,16.62,3.94s9.44,8.21,8.14,21.9a20.15,20.15,0,0,1-5.69,12.23,25.05,25.05,0,0,1-11.69,6.27,62.39,62.39,0,0,1-15.43,1.83H1433L1466.76,345h0l1.06,1.54a29.66,29.66,0,0,0,7.71,7.37,34.44,34.44,0,0,0,6.38,2.37c5.33,1.42,15.69,1.62,19.73,1.64h1.68l-36.64-49.45A56.1,56.1,0,0,0,1474.57,306.13Z"/>
       </svg>
+    <a class="to-main" href="/main/"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.14em"><path d="M15 5l-7 7 7 7"/></svg>처음으로</a>
   </div>
 
   <header class="hero">
