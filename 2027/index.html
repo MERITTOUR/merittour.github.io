@@ -263,15 +263,6 @@
   .lodging li[id] > .lg-name{padding-right:96px}
   .lg-link{position:absolute;top:12px;right:12px;padding:4px 10px;border:1px solid var(--line);border-radius:999px;
     background:#fff;color:var(--ink-soft);font:inherit;font-size:12px;font-weight:700;line-height:1.4;cursor:pointer;white-space:nowrap}
-  /* 「숙소 한 곳만 보기」(?lg=<지역>-<폴더> · 2026-12-09 · Min 「각 상품에 넣어서 링크 복사하면 한번에 보게」) — 그 지역의 공통 정보(도착 공항 · 출발지 · 라운딩 · 식사 · 체류 일정 · 공항 송영)와 그 숙소 카드만 남긴다 */
-  .one-hide{display:none!important}
-  .one-bar{margin:4px 0 18px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:#fff;
-    display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap}
-  .one-bar .t{font-size:13px;font-weight:700;color:var(--muted)}
-  .one-bar .t b{display:block;margin-top:2px;font-size:17px;font-weight:800;color:var(--ink)}
-  .one-bar a{flex:none;padding:9px 14px;border-radius:999px;background:var(--olive-deep);color:#fff;font-size:13.5px;font-weight:800;text-decoration:none;white-space:nowrap}
-  .one-end{margin:26px 0 4px;padding:16px;border-top:1px solid var(--line);font-size:14px;color:var(--ink-soft)}
-  html.one-mode .lodging li.one-target{border-color:var(--olive);box-shadow:0 0 0 2px rgba(95,107,71,.14)}
   .lg-link.ok{background:var(--olive-deep);border-color:var(--olive-deep);color:#fff}
   @media (hover:hover){ .lg-link:hover{border-color:var(--muted);color:var(--ink)} .lg-link.ok:hover{color:#fff} }
   @media print{ .lg-link{display:none} .lodging li[id] > .lg-name{padding-right:0} }
@@ -2102,10 +2093,8 @@
     b.setAttribute('aria-label', name + ' 링크 복사');
     var timer;
     b.addEventListener('click', function () {
-      // 「숙소 한 곳만 보기」 주소(?lg=…) — 받은 사람은 그 지역 공통 정보 + 이 숙소 카드만 본다
-      var q = '?lg=' + li.id.replace(/^lg-/, '');
-      var url = location.protocol === 'file:' ? 'https://merittour.github.io/2027/' + q
-                                              : location.origin + location.pathname + q;
+      var url = location.protocol === 'file:' ? 'https://merittour.github.io/2027/#' + li.id
+                                              : location.origin + location.pathname + '#' + li.id;
       copyText(url).then(function () {
         b.textContent = '✓ 복사됨'; b.classList.add('ok');
         clearTimeout(timer);
@@ -2116,58 +2105,6 @@
     });
     li.appendChild(b);
   });
-})();
-
-/* 「숙소 한 곳만 보기」 — 주소에 ?lg=<지역>-<폴더>(예 ?lg=kumamoto-dome) 가 있으면 그 지역 공통 정보와 그 숙소 카드만 보여 준다.
-   지역 안은 소제목(h3.subh) 단위로 끊어, 숙소 카드 묶음 중 그 숙소가 없는 묶음은 소제목째 감추고 같은 묶음의 다른 카드도 감춘다.
-   체류 일정 · 공항 송영처럼 카드가 없는 묶음은 그대로 둔다. 없는 값이면 아무것도 안 한다(전체 안내 그대로) */
-(function () {
-  'use strict';
-  var q = new URLSearchParams(location.search).get('lg');
-  if (!q || !/^[\w-]+$/.test(q)) return;
-  var card = document.getElementById('lg-' + q);
-  var region = card && card.closest('.region');
-  var s03 = document.getElementById('s-03');
-  if (!region || !s03) return;
-  function hide(el) { if (el) el.classList.add('one-hide'); }
-  document.documentElement.classList.add('one-mode');
-  card.classList.add('one-target');
-  ['s-01', 's-02', 's-04', 's-05', 's-06', 's-07', 'tocbar', 'rail'].forEach(function (id) { hide(document.getElementById(id)); });
-  hide(document.querySelector('header.hero'));
-  Array.prototype.forEach.call(s03.children, function (el) { if (el !== region) hide(el); });
-  // 지역 안 — 소제목 단위 묶음
-  var seg = [];
-  function flush() {
-    var lists = seg.filter(function (el) { return el.matches && el.matches('ul.lodging'); });
-    if (lists.length) {
-      var mine = lists.some(function (ul) { return ul.contains(card); });
-      if (!mine) seg.forEach(hide);
-      else lists.forEach(function (ul) { Array.prototype.forEach.call(ul.children, function (li) { if (li !== card) hide(li); }); });
-    }
-    seg = [];
-  }
-  Array.prototype.forEach.call(region.children, function (el) {
-    if (el.matches('h3.subh')) flush();
-    seg.push(el);
-  });
-  flush();
-  // 머리 띠 · 끝 안내
-  var nm = card.querySelector('.lg-name');
-  var name = nm ? (nm.firstChild && nm.firstChild.nodeType === 3 ? nm.firstChild.nodeValue : nm.textContent).trim() : '';
-  var rn = region.querySelector('.r-name');
-  var full = location.pathname;
-  var bar = document.createElement('div');
-  bar.className = 'one-bar';
-  bar.innerHTML = '<div class="t">2027 시즌 골프 패키지 예약 안내<b></b></div><a href="' + full + '">2027 전체 안내 보기 →</a>';
-  var rt = rn ? rn.textContent.trim() : '';
-  bar.querySelector('b').textContent = (rt && rt !== name ? rt + ' · ' : '') + name;
-  s03.parentNode.insertBefore(bar, s03);
-  var end = document.createElement('div');
-  end.className = 'one-end';
-  end.innerHTML = '요금 · 환율 기준, 예약 이후 절차(예약금 · 명단 · 확정서 · 잔금), 예약 시 유의사항은 전체 안내에서 확인하실 수 있습니다.<br><a class="more" href="' + full + '#s-04">2027 전체 안내 보기 →</a>';
-  region.appendChild(end);
-  if (name) document.title = name + ' · 2027 시즌 골프 패키지 예약 안내';
-  window.scrollTo(0, 0);
 })();
 </script>
 

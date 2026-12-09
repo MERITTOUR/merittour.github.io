@@ -651,14 +651,6 @@
   .facility-card[id] .name-en, .facility-card[id] .name-ko { padding-right: 96px; }
   .fc-link { position: absolute; top: 12px; right: 12px; padding: 4px 10px; border: 1px solid #d5dbe5; border-radius: 999px;
     background: #fff; color: #4a5a72; font: inherit; font-size: 12px; font-weight: 700; line-height: 1.4; cursor: pointer; white-space: nowrap; }
-  /* 「한 곳만 보기」(?fc=<슬러그> · 2026-12-09 · Min 「about에도 한 곳만 보기 적용해줘」 — /2027/ ?lg= 와 같은 생각) */
-  .one-hide { display: none !important; }
-  .one-bar { max-width: 600px; margin: 0 auto 22px; padding: 14px 16px; border: 1px solid #e0e4ec; border-radius: 12px; background: #fff;
-    display: flex; align-items: center; justify-content: space-between; gap: 10px 14px; flex-wrap: wrap; text-align: left; }
-  .one-bar .t { font-size: 12.5px; font-weight: 700; color: #6a7a92; letter-spacing: .02em; }
-  .one-bar .t b { display: block; margin-top: 2px; font-size: 17px; font-weight: 800; color: #1a2740; letter-spacing: 0; }
-  .one-bar a { flex: none; padding: 9px 14px; border-radius: 999px; background: #1a2740; color: #fff; font-size: 13.5px; font-weight: 800; text-decoration: none; white-space: nowrap; }
-  html.one-mode .facility-card.one-target, html.one-mode .facility-card.one-target + .tour-schedule-box { border-color: #B8935A; }
   .fc-link.ok { background: #1a2740; border-color: #1a2740; color: #fff; }
   @media (hover: hover) { .fc-link:hover { border-color: #B8935A; color: #1a2740; } .fc-link.ok:hover { color: #fff; } }
   @media print { .fc-link { display: none; } .facility-card[id] .name-en, .facility-card[id] .name-ko { padding-right: 0; } }
@@ -1989,11 +1981,11 @@
         <div class="tour-rounding"><span class="tr-icon">🏨</span>워싱턴호텔 · 아마넥호텔 등 동급 호텔 배정 · 2인 1실</div>
         <div class="tour-price"><div class="tp"><span class="tp-k">투어 요금</span><span class="tp-v"><span class="nw">3박 4일 <b>1,250,000원부터</b></span> · <span class="nw">4박 5일 <b>1,290,000원부터</b></span></span></div><div class="tp-sub">왕복 항공 · 송영 · 숙박(2인 1실) · 골프 · 조식 · 중식이 포함된 1인 금액(석식은 시내 자유 식사) · 항공료가 확정되는 시점에 최종 금액이 확정됩니다</div></div>
       </div>
-      <div class="region-note-small" data-for="trial kumamoto-city">
+      <div class="region-note-small">
         <span class="rn-label">📌 2027</span>
         <span>아소 트라이얼 리조트(2026년 12월 17일부터 운영)와 구마모토 시내 호텔은 우선예약 기간에는 접수하지 않으며, 상시예약 기간(11월 30일 오전 10시)에 예약이 열립니다</span>
       </div>
-      <div class="region-note-small" data-for="yamanami">
+      <div class="region-note-small">
         <span class="rn-label">🏡 독채 숙소</span>
         <span>아소 프레스티지(상시예약 기간 오픈) · 히노키 스테이 · 소보 테라스 · 돔스테이 · 쿠쥬 프라이빗 타운(장기숙박 이용권 회원님 전용) — 3박·4박 일정은 야마나미 호텔과 같고, 7박은 목→목</span>
       </div>
@@ -2040,7 +2032,7 @@
         <div class="tour-rounding"><span class="tr-icon">🏡</span>스가다이라 고원 온천호텔 · 스가다이라 맨션 · 2인 1실 (2026년과 같은 숙소)</div>
         <div class="tour-price"><div class="tp"><span class="tp-k">투어 요금</span><span class="tp-v"><span class="nw">7박 8일 <b>1,900,000원부터</b></span> · <span class="nw">14박 15일 <b>3,100,000원부터</b></span></span></div><div class="tp-sub">왕복 항공 · 송영 · 숙박(2인 1실) · 골프 · 조식 · 중식 · 석식이 포함된 1인 금액</div></div>
       </div>
-      <div class="region-note-small" data-for="sugadaira">
+      <div class="region-note-small">
         <span class="rn-label">📌 2027</span>
         <span>운영 기간(숙박일자 기준) 온천호텔 5월 11일 ~ 10월 27일 · 맨션 7월 22일 ~ 9월 2일 · 우선예약 기간부터 예약</span>
       </div>
@@ -2063,7 +2055,7 @@
         <div class="tour-rounding"><span class="tr-icon">⛳</span>시로사토CC 주중·주말 모두 18홀</div>
         <div class="tour-price"><div class="tp"><span class="tp-k">1박 체재비</span><span class="tp-v"><b>16,000엔</b></span></div><div class="tp"><span class="tp-k">왕복 송영비</span><span class="tp-v"><span class="nw">1인 <b>12,000엔</b></span></span></div><div class="tp-cond"><div>※ 싱글룸이 없어 2인 1실 기준 · 부득이하게 단독 사용 시 <span class="nw">1박당 2,200엔</span> 추가</div><div>※ 9홀 추가 · 2인 플레이(2백 차지) 시 현지에서 추가 요금이 발생합니다</div></div></div>
       </div>
-      <div class="region-note-small" data-for="shirosato">
+      <div class="region-note-small">
         <span class="rn-label">🏡 숙소</span>
         <span>시로사토CC 호텔 · 골프장 안 숙소 · <span style="white-space:nowrap">2인 1실</span></span>
       </div>
@@ -2079,7 +2071,7 @@
         <div class="tour-rounding"><span class="tr-icon">⛳</span>후쿠로다노타키CC 주중·주말 모두 18홀 (2027 시즌 재개)</div>
         <div class="tour-price"><div class="tp"><span class="tp-k">1박 체재비</span><span class="tp-v"><b>16,000엔</b></span></div><div class="tp"><span class="tp-k">왕복 송영비</span><span class="tp-v"><span class="nw">1인 <b>12,000엔</b></span></span></div><div class="tp-cond"><div>※ 9홀 추가 · 2인 플레이(2백 차지) 시 현지에서 추가 요금이 발생합니다</div></div></div>
       </div>
-      <div class="region-note-small" data-for="fukuroda">
+      <div class="region-note-small">
         <span class="rn-label">🏡 숙소</span>
         <span>후쿠로다노타키CC 호텔 · 골프장 안 숙소 · <span style="white-space:nowrap">2인 1실</span></span>
       </div>
@@ -2116,11 +2108,11 @@
         <div class="tour-rounding"><span class="tr-icon">⛳</span>벳푸CC · 오기야마CC (18홀)</div>
         <div class="tour-price"><div class="tp"><span class="tp-k">투어 요금</span><span class="tp-v"><span class="nw">3박 4일 <b>1,590,000원부터</b></span> · <span class="nw">4박 5일 <b>1,790,000원부터</b></span></span></div><div class="tp-sub">왕복 항공 · 송영 · 숙박(2인 1실) · 골프 · 조식 · 중식 · 석식이 포함된 1인 금액 · 항공료가 확정되는 시점에 최종 금액이 확정됩니다</div><div class="tp-perk"><span class="pk">혜택</span><span>투숙객 전용 온천탕 무료 이용</span></div></div>
       </div>
-      <div class="region-note-small" data-for="mutsuki">
+      <div class="region-note-small">
         <span class="rn-label">📌 2027</span>
         <span>무츠키 료칸은 우선예약 기간에는 접수하지 않으며, 상시예약 기간(11월 30일 오전 10시)에 오픈합니다</span>
       </div>
-      <div class="region-note-small" data-for="akiba mutsuki">
+      <div class="region-note-small">
         <span class="rn-label">⛳ 라운딩</span>
         <span>벳푸 컨트리클럽 · 오기야마 컨트리클럽 이용</span>
       </div>
@@ -2143,11 +2135,11 @@
         <div class="tour-rounding"><span class="tr-icon">⛳</span>① 국제공항CC 4회 / ② 국제공항CC 2회 · 레인보우CC 2회 · 18홀 + 9홀 서비스 라운딩 · 출·귀국일 라운딩 없음</div>
         <div class="tour-price"><div class="tp"><span class="tp-k">1박 체재비</span><span class="tp-v"><b>17,000엔</b></span></div><div class="tp"><span class="tp-k">왕복 송영비</span><span class="tp-v"><span class="nw">1인 <b>5,000엔</b></span></span></div><div class="tp-cond"><div>※ 단독 사용 시 <span class="nw">1박당 25,000원</span> 추가</div><div>※ 2인 플레이 시 주말·일본 공휴일에 한해 2백 차지(국제공항CC 1인 20,000원 · 레인보우CC 1인 10,000원)</div></div></div>
       </div>
-      <div class="region-note-small" data-for="miyazaki">
+      <div class="region-note-small">
         <span class="rn-label">🏡 숙소</span>
         <span>① 국제공항CC 호텔 <span style="white-space:nowrap">5박</span> / ② 국제공항CC 호텔 <span style="white-space:nowrap">2박(일 · 월)</span> + 미야자키 시내 호텔 <span style="white-space:nowrap">3박(화 · 수 · 목)</span> · <span style="white-space:nowrap">2인 1실</span></span>
       </div>
-      <div class="region-note-small" data-for="miyazaki">
+      <div class="region-note-small">
         <span class="rn-label">📌 2027</span>
         <span>3월 28일 ~ 11월 28일 출발 · 일부 출발일(4/25 · 5/2 · 8/8 · 9/26 · 10/3 · 10/17)은 ①만 운영 · ① 중식 불포함 · ② 석식 불포함</span>
       </div>
@@ -2812,41 +2804,6 @@ document.addEventListener('click', function (e) {
 });
 </script>
 <script>
-/* 「한 곳만 보기」 — 주소에 ?fc=<슬러그>(예 ?fc=guernsey) 가 있으면 그 시설 카드 · 운영 일정 상자 · 그 시설 📌/🏡 줄과
-   「2027 투어 안내」 표 · 예약 진행 순서 · 상담 문의만 남긴다. 📌/🏡 줄은 data-for 에 적힌 시설에서만 보인다. 없는 값이면 아무것도 안 한다 */
-(function () {
-  'use strict';
-  var q = new URLSearchParams(location.search).get('fc');
-  if (!q || !/^[\w-]+$/.test(q)) return;
-  var card = document.getElementById('fc-' + q);
-  var dest = document.getElementById('destinations');
-  if (!card || !dest) return;
-  function hide(el) { if (el) el.classList.add('one-hide'); }
-  document.documentElement.classList.add('one-mode');
-  card.classList.add('one-target');
-  ['section.hero', '#rail', '#company', 'section.values', '#membership', '#longstay'].forEach(function (sel) { hide(document.querySelector(sel)); });
-  Array.prototype.forEach.call(dest.querySelectorAll('.section-title, .section-heading, .dest-intro, .dest-divider, .dest-note'), hide);
-  Array.prototype.forEach.call(dest.querySelectorAll('.region-group'), function (g) {
-    if (!g.contains(card)) { hide(g); return; }
-    var kids = Array.prototype.slice.call(g.children), mine = false;
-    kids.forEach(function (el) {
-      if (el.classList.contains('facility-card')) { mine = el === card; if (!mine) hide(el); return; }
-      if (el.classList.contains('tour-schedule-box')) { if (!mine) hide(el); return; }
-      if (el.hasAttribute('data-for') && (' ' + el.getAttribute('data-for') + ' ').indexOf(' ' + q + ' ') < 0) hide(el);
-    });
-  });
-  Array.prototype.forEach.call(dest.querySelectorAll('.facility-list'), function (l) { if (!l.contains(card)) hide(l); });
-  var ko = card.querySelector('.name-ko'), name = ko ? ko.textContent.trim() : '';
-  var full = location.pathname;
-  var bar = document.createElement('div');
-  bar.className = 'one-bar';
-  bar.innerHTML = '<div class="t">메리트투어 · 운영 지역 안내<b></b></div><a href="' + full + '">회사 소개 전체 보기 →</a>';
-  bar.querySelector('b').textContent = name;
-  dest.insertBefore(bar, dest.firstChild);
-  if (name) document.title = name + ' · 메리트투어';
-  window.scrollTo(0, 0);
-})();
-
 /* 운영 지역 카드 「링크 복사」 — 카드 주소(https://…/about/#fc-…)를 클립보드에 넣는다(/2027/ 숙소 카드와 같은 동작) */
 (function () {
   'use strict';
@@ -2869,10 +2826,8 @@ document.addEventListener('click', function (e) {
     b.setAttribute('aria-label', (ko ? ko.textContent.trim() : '시설') + ' 링크 복사');
     var timer;
     b.addEventListener('click', function () {
-      // 「한 곳만 보기」 주소(?fc=…) — 받은 사람은 그 시설과 운영 일정 · 예약 진행 순서 · 문의만 본다
-      var q = '?fc=' + card.id.replace(/^fc-/, '');
-      var url = location.protocol === 'file:' ? 'https://merittour.github.io/about/' + q
-                                              : location.origin + location.pathname + q;
+      var url = location.protocol === 'file:' ? 'https://merittour.github.io/about/#' + card.id
+                                              : location.origin + location.pathname + '#' + card.id;
       copyText(url).then(function () {
         b.textContent = '✓ 복사됨'; b.classList.add('ok');
         clearTimeout(timer);
