@@ -2824,7 +2824,7 @@ document.addEventListener('click', function (e) {
 /* 운영 지역 카드 「예약하기」 — 예약 홈페이지(새 탭). 닐라이스프링스는 온라인 예약이 없어 달지 않는다 */
 (function () {
   'use strict';
-  var BOOK_URL = 'https://www.merittour.co.kr/main';
+  var BOOK_URL = 'https://www.merittour.co.kr/member/login';
   Array.prototype.forEach.call(document.querySelectorAll('.facility-card[id]'), function (card) {
     if (card.id === 'fc-nilai') { card.classList.add('no-book'); return; }
     var ko = card.querySelector('.name-ko');
