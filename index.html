@@ -2,23 +2,137 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<!-- 임시: 루트 진입 시 회사소개(about)로 자동 연결. 게이트 페이지는 git 이력(e20ae49)에 보존됨 -->
-<title>메리트투어 | MERITTOUR</title>
-<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>메리트투어 - 회원제 골프 전문 여행사</title>
+<meta name="description" content="메리트투어 안내 입구 — 회사 · 회원권 안내, 2027 시즌 예약 안내, 홈페이지 예약 방법, 예약 홈페이지로 바로 가실 수 있습니다.">
+<!-- 링크 미리보기(카카오톡·문자) — 공통 로고 카드 /assets/og-logo.jpg 1200×630 -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="메리트투어 · MERITTOUR">
+<meta property="og:title" content="메리트투어 - 회원제 골프 전문 여행사">
+<meta property="og:description" content="메리트투어 안내 입구 — 회사 · 회원권 안내, 2027 시즌 예약 안내, 홈페이지 예약 방법, 예약 홈페이지로 바로 가실 수 있습니다.">
+<meta property="og:url" content="https://merittour.github.io/">
+<meta property="og:image" content="https://merittour.github.io/assets/og-logo.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg">
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
-<meta http-equiv="refresh" content="0; url=about/">
-<link rel="canonical" href="about/">
-<script>location.replace("about/");</script>
+<meta name="theme-color" content="#1a2740">
+<!-- 안내 입구(허브) — 2026-12-09 · Min 「입구를 하나 만들고 … ~바로가기 식으로 4파트 정도만」.
+     그 전에는 /about/ 으로 넘기는 리다이렉트였다(git 이력). 네 갈래의 주소·이름은 아래 .door 네 개가 전부 — 페이지 내용은 각 페이지가 갖고, 여기에는 요금·날짜를 적지 않는다(적으면 고칠 곳이 한 군데 더 생긴다). -->
 <style>
-  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
-         background:#0c121d; color:#e0bd7a; font-family:'Noto Sans KR',sans-serif; }
-  a { color:#e0bd7a; }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  :root{--navy:#1a2740;--gold:#C9A46A;--gold-soft:#E3C999;--bgp:url("about/assets/yamanami-bg.webp")}
+  @media (max-width:700px){ :root{--bgp:url("about/assets/yamanami-bg-m.webp")} }
+  html,body{height:100%}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","맑은 고딕","Malgun Gothic",sans-serif;
+    color:#fff;line-height:1.6;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word;
+    background:linear-gradient(160deg,rgba(34,51,79,.72) 0%,rgba(20,34,61,.82) 45%,rgba(10,20,38,.93) 100%),var(--bgp) center 40%/cover no-repeat,#14223d;
+    background-attachment:scroll}
+  .gate{min-height:100%;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    padding:max(28px,env(safe-area-inset-top)) 20px max(24px,env(safe-area-inset-bottom));text-align:center}
+  .logo{width:min(250px,62vw);margin:0 auto 26px}
+  .logo img{width:100%;height:auto;display:block}
+  .tag{font-size:12px;font-weight:600;letter-spacing:.34em;text-transform:uppercase;color:var(--gold-soft);margin-bottom:16px;padding-left:.34em}
+  h1{font-size:clamp(34px,9.2vw,58px);font-weight:800;letter-spacing:-.03em;line-height:1.18}
+  h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+  h1 .ln > span{display:inline-block}
+  h1 em{font-style:normal;color:var(--gold-soft)}
+  .rule{width:64px;height:2px;margin:22px auto 20px;background:linear-gradient(90deg,transparent,var(--gold),transparent);transform-origin:center}
+  .sub{font-size:clamp(16px,4.4vw,19px);font-weight:500;color:rgba(255,255,255,.9);line-height:1.75}
+  .sub b{font-weight:700;color:#fff;white-space:nowrap}
+  .sub .dot{color:var(--gold);margin:0 .12em}
+
+  .doors{list-style:none;width:100%;max-width:520px;margin:34px auto 0;display:grid;gap:11px;text-align:left}
+  .door{display:flex;align-items:center;gap:14px;min-height:74px;padding:13px 16px 13px 18px;border-radius:16px;text-decoration:none;color:#fff;
+    background:rgba(255,255,255,.085);border:1px solid rgba(227,201,153,.34);
+    -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:background .18s,border-color .18s,transform .18s}
+  .door .no{flex:none;font-family:Georgia,"Times New Roman",serif;font-size:15px;color:var(--gold-soft);font-variant-numeric:tabular-nums;letter-spacing:.04em}
+  .door .tx{flex:1;min-width:0}
+  .door .t{display:block;font-size:18px;font-weight:800;letter-spacing:-.01em;line-height:1.35}
+  .door .d{display:block;font-size:13.5px;color:rgba(255,255,255,.8);line-height:1.5;margin-top:2px}
+  .nw{white-space:nowrap}
+  .door .go{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:16px;
+    color:var(--navy);background:var(--gold-soft);transition:transform .18s}
+  .door.main{background:#fff;border-color:#fff;color:var(--navy)}
+  .door.main .no{color:#9A7434}
+  .door.main .d{color:#4a5870}
+  .door.main .go{background:var(--navy);color:#fff}
+  .door:active{transform:scale(.985)}
+  @media (hover:hover){
+    .door:hover{background:rgba(255,255,255,.16);border-color:var(--gold-soft)}
+    .door.main:hover{background:#fff;border-color:var(--gold-soft)}
+    .door:hover .go{transform:translateX(3px)}
+  }
+  .door:focus-visible,.foot a:focus-visible{outline:3px solid var(--gold-soft);outline-offset:3px}
+
+  .foot{margin-top:26px;font-size:14px;color:rgba(255,255,255,.82);display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center}
+  .foot a{color:#fff;text-decoration:none;font-weight:700;white-space:nowrap;border-bottom:1px solid rgba(227,201,153,.6);padding-bottom:1px}
+  .foot .hrs{flex-basis:100%;font-size:12.5px;color:rgba(255,255,255,.78)}
+
+  @media (min-width:900px){
+    .doors{max-width:1000px;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:44px}
+    .door{flex-direction:column;align-items:flex-start;gap:10px;min-height:186px;padding:20px 20px 18px}
+    .door .tx{flex:1}
+    .door .t{font-size:19px}
+    .door .go{align-self:flex-end}
+    .logo{margin-bottom:30px}
+  }
+
+  /* 들어올 때 글자가 차례로 올라온다(영상 대신) — 움직임 줄이기 설정이면 바로 보인다 */
+  @media (prefers-reduced-motion:no-preference){
+    .logo,.tag,.sub,.door,.foot{opacity:0;transform:translateY(14px);animation:up .7s cubic-bezier(.2,.7,.2,1) forwards}
+    h1 .ln > span{transform:translateY(105%);animation:rise .9s cubic-bezier(.16,.8,.2,1) forwards}
+    .rule{transform:scaleX(0);animation:draw .7s ease-out forwards}
+    .logo{animation-delay:.05s} .tag{animation-delay:.25s}
+    h1 .ln:nth-child(1) > span{animation-delay:.4s} h1 .ln:nth-child(2) > span{animation-delay:.58s}
+    .rule{animation-delay:1.05s} .sub{animation-delay:1.2s}
+    .doors li:nth-child(1) .door{animation-delay:1.5s} .doors li:nth-child(2) .door{animation-delay:1.62s}
+    .doors li:nth-child(3) .door{animation-delay:1.74s} .doors li:nth-child(4) .door{animation-delay:1.86s}
+    .foot{animation-delay:2.1s}
+    @keyframes up{to{opacity:1;transform:none}}
+    @keyframes rise{to{transform:none}}
+    @keyframes draw{to{transform:scaleX(1)}}
+  }
+  @media print{ body{background:#fff;color:#000} .door,.door.main{border:1px solid #999;color:#000;background:#fff} .door .d,.foot,.foot a,.tag{color:#000} }
 </style>
 </head>
 <body>
-  <p>회사소개 페이지로 이동 중입니다… <a href="about/">바로가기</a></p>
+<main class="gate">
+  <div class="logo"><img src="assets/logo-horizontal-white.png" width="512" height="93" alt="메리트투어 MERITTOUR"></div>
+  <p class="tag">Membership Golf</p>
+  <h1><span class="ln"><span>회원제 골프 전문</span></span><span class="ln"><span><em>여행사</em></span></span></h1>
+  <div class="rule" aria-hidden="true"></div>
+  <p class="sub">일본 주요 골프 리조트 예약부터<br><b>항공</b><span class="dot">·</span><b>숙박</b><span class="dot">·</span><b>라운딩</b><span class="dot">·</span><b>송영</b>까지</p>
+
+  <ul class="doors">
+    <li><a class="door" href="about/">
+      <span class="no">01</span>
+      <span class="tx"><span class="t">회사 · 회원권 안내</span><span class="d">회원권 · 장기숙박 · 운영 지역</span></span>
+      <span class="go" aria-hidden="true">→</span></a></li>
+    <li><a class="door" href="2027/">
+      <span class="no">02</span>
+      <span class="tx"><span class="t">2027 시즌 예약 안내</span><span class="d">지역별 상품 · 요금 · 사진 · 영상</span></span>
+      <span class="go" aria-hidden="true">→</span></a></li>
+    <li><a class="door" href="2027/booking/">
+      <span class="no">03</span>
+      <span class="tx"><span class="t">홈페이지 예약 방법</span><span class="d"><span class="nw">로그인부터 예약 완료까지</span> <span class="nw">화면 안내</span></span></span>
+      <span class="go" aria-hidden="true">→</span></a></li>
+    <li><a class="door main" href="https://www.merittour.co.kr" target="_blank" rel="noopener">
+      <span class="no">04</span>
+      <span class="tx"><span class="t">예약 홈페이지 바로가기</span><span class="d"><span class="nw">www.merittour.co.kr</span> · <span class="nw">회원 예약</span></span></span>
+      <span class="go" aria-hidden="true">↗</span></a></li>
+  </ul>
+
+  <p class="foot">
+    <a href="tel:0236599800">전화 02-365-9800</a>
+    <a href="https://pf.kakao.com/_dxhWus/chat" target="_blank" rel="noopener">카카오톡 상담</a>
+    <a href="guide/">리조트 식사 안내</a>
+    <span class="hrs">㈜메리트투어 · 평일 09:00 ~ 18:00</span>
+  </p>
+</main>
+<script defer src="/assets/fresh.js"></script>
 </body>
 </html>
