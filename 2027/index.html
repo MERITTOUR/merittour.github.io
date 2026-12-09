@@ -2058,7 +2058,7 @@
 (function () {
   'use strict';
   /* 숙소 카드 「예약하기」(2026-12-09 밤 · Min 「링크 복사 버튼 대신에 예약하기 버튼으로 · https://www.merittour.co.kr/main」) — 예약 홈페이지의 「숙소정보 확인」이 이 안내문의 카드로 오고, 여기서는 예약 홈페이지로 간다. 쿠쥬 프라이빗 타운은 온라인 예약이 없어 버튼을 달지 않는다. */
-  var BOOK_URL = 'https://www.merittour.co.kr/main';
+  var BOOK_URL = 'https://www.merittour.co.kr/member/login';
   Array.prototype.forEach.call(document.querySelectorAll('.lodging li[id]'), function (li) {
     if (li.id === 'lg-kumamoto-kuju') { li.classList.add('no-book'); return; }
     var nm = li.querySelector('.lg-name');
