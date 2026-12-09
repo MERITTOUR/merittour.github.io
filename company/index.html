@@ -2830,9 +2830,9 @@ document.addEventListener('click', function (e) {
     var ko = card.querySelector('.name-ko');
     var a = document.createElement('a');
     a.className = 'fc-link';
-    a.href = BOOK_URL; a.target = '_blank'; a.rel = 'noopener';
-    a.setAttribute('aria-label', (ko ? ko.textContent.trim() : '시설') + ' 예약하기 (예약 홈페이지 · 새 창)');
-    a.innerHTML = '예약하기 <svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.14em"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg>';
+    a.href = BOOK_URL;
+    a.setAttribute('aria-label', (ko ? ko.textContent.trim() : '시설') + ' 예약하기 (예약 홈페이지)');
+    a.innerHTML = '예약하기 <svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.14em"><path d="M4 12h15M13 6l6 6-6 6"/></svg>';
     card.appendChild(a);
   });
 })();
