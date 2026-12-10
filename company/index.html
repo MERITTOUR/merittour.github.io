@@ -607,6 +607,16 @@
   .to-main { position: absolute; top: 14px; left: 14px; z-index: 2; display: inline-flex; align-items: center; gap: 3px; padding: 6px 13px 6px 9px; border: 1px solid rgba(255,255,255,0.45); border-radius: 999px; background: rgba(20,34,61,0.35); color: #fff; font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap; }
   @media (hover:hover) { .to-main:hover { background: rgba(20,34,61,0.6); border-color: #fff; } }
   @media print { .to-main { display: none; } }
+  /* 언어 전환(한국어 · English · 日本語) — 히어로 오른쪽 위 · 글은 assets/i18n.js 사전이 바꾼다 */
+  .lang-sw { position: absolute; top: 14px; right: 14px; z-index: 2; display: inline-flex; gap: 2px; padding: 3px; border: 1px solid rgba(255,255,255,0.45); border-radius: 999px; background: rgba(20,34,61,0.35); }
+  .lang-sw button { border: 0; background: transparent; color: rgba(255,255,255,0.86); font: inherit; font-size: 12.5px; font-weight: 600; line-height: 1.4; padding: 4px 10px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
+  .lang-sw button.on { background: #fff; color: #1a2740; }
+  @media (hover:hover) { .lang-sw button:not(.on):hover { background: rgba(255,255,255,0.16); color: #fff; } }
+  @media (max-width: 360px) { .lang-sw button { padding: 4px 7px; font-size: 12px; } }
+  .i18n-note { margin: 0 0 16px; padding: 10px 14px; border-left: 3px solid #B8935A; background: #fffaf1; border-radius: 0 8px 8px 0; font-size: 13.5px; color: #3a4a63; line-height: 1.6; }
+  html[data-lang="en"] body, html[data-lang="ja"] body { word-break: normal; overflow-wrap: anywhere; }
+  html[data-lang="ja"] body { line-break: strict; }
+  @media print { .lang-sw { display: none; } }
   .closed-chip { flex: none; margin-left: 8px; padding: 2px 9px; border-radius: 999px; background: #1a2740; color: #fff; font-size: 12px; font-weight: 700; letter-spacing: .02em; }
   .rail-closed { font-size: 11px; font-weight: 700; color: #8a6a35; }
   .ewrc-badge.closed-badge { background: #1a2740; margin-left: 6px; }
@@ -2837,6 +2847,7 @@ document.addEventListener('click', function (e) {
   });
 })();
 </script>
+<script src="assets/i18n.js"></script>
 <script defer src="/assets/fresh.js"></script>
 </body>
 </html>
