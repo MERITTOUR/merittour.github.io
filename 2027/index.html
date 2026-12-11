@@ -31,7 +31,7 @@
     --olive:#5A6C3E; --olive-deep:#47562F;
     --must:#B42318; --gold:#7F6019; --gold-soft:#9E7C33; --member-bg:#FFFFFF; --member-line:#D3BA85;
     --sans:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
-    --serif:'Iowan Old Style','Palatino Linotype','Palatino',Georgia,serif;
+    --serif:var(--sans); /* 명조는 쓰지 않는다(2026-12-11 · Min) — 이름만 남은 변수 */
     --maxw:720px;
   }
 
@@ -62,10 +62,10 @@
 
   /* ── 히어로 ── */
   .hero{padding:52px 0 40px;border-bottom:1px solid var(--line)}
-  .eyebrow{font-family:var(--serif);font-style:italic;font-size:15px;
+  .eyebrow{font-family:var(--serif);font-weight:600;font-size:15px;
     letter-spacing:.04em;color:var(--gold);margin:0 0 18px}
   .year{font-family:var(--serif);font-size:clamp(60px,17vw,120px);line-height:.9;
-    font-weight:600;letter-spacing:-.01em;color:var(--olive-deep);margin:0}
+    font-weight:800;letter-spacing:-.035em;color:var(--olive-deep);margin:0}
   .hero h1{font-size:clamp(22px,4.4vw,30px);font-weight:800;letter-spacing:-.02em;
     line-height:1.4;text-wrap:balance;margin:20px 0 0;max-width:20ch}
   .hero p.lead{font-size:16.5px;color:var(--ink-soft);margin:16px 0 0;max-width:52ch}
@@ -240,7 +240,7 @@
     background:var(--surface);border:2px solid var(--olive)}
   .timeline li.key .node{background:var(--gold);border-color:var(--gold);
     box-shadow:0 0 0 4px color-mix(in srgb,var(--gold) 18%,transparent)}
-  .timeline .when{font-family:var(--serif);font-style:italic;font-size:14px;
+  .timeline .when{font-family:var(--serif);font-weight:600;font-size:14px;
     color:var(--gold);margin:0 0 3px}
   .timeline h3{font-size:16.5px;font-weight:800;margin:0 0 5px;
     display:flex;align-items:center;gap:9px;flex-wrap:wrap}
