@@ -44,7 +44,7 @@
 html { scroll-behavior: smooth; }
 
 body {
-  font-family: 'Pretendard', 'Noto Sans KR', -apple-system, sans-serif;
+  font-family: "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   background: var(--page-bg);
   color: var(--cream);
   line-height: 1.8;
@@ -133,7 +133,7 @@ header::before {
   pointer-events: none;
 }
 .brand-line {
-  font-family: 'Noto Serif KR', serif;
+  font-family: "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   font-size: 13px;
   letter-spacing: 0.36em;
   color: var(--gold-bright);
@@ -143,7 +143,7 @@ header::before {
 .brand-line::before, .brand-line::after { content: '✿'; margin: 0 13px; font-size: 11px; color: var(--gold); }
 
 h1 {
-  font-family: 'Noto Serif KR', serif;
+  font-family: "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   font-size: 34px;
   font-weight: 700;
   letter-spacing: -0.01em;
@@ -153,7 +153,7 @@ h1 {
   position: relative;
 }
 .h1-sub {
-  font-family: 'Noto Serif KR', serif;
+  font-family: "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   font-size: 17px;
   color: var(--cream);
   font-weight: 500;
@@ -162,7 +162,7 @@ h1 {
   position: relative;
 }
 .h1-jp {
-  font-family: 'Noto Serif JP', serif;
+  font-family: "Pretendard Variable",Pretendard,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic",Meiryo,"Noto Sans JP",sans-serif;
   font-size: 14px;
   color: var(--gold-bright);
   font-weight: 400;
@@ -239,14 +239,14 @@ h1 {
 .welcome { padding: 46px 24px 20px; text-align: center; }
 .welcome-tag {
   display: inline-block;
-  font-family: 'Noto Serif KR', serif;
+  font-family: "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   font-size: 13px;
   color: var(--gold-bright);
   letter-spacing: 0.28em;
   margin-bottom: 14px;
 }
 .welcome-title {
-  font-family: 'Noto Serif KR', serif;
+  font-family: "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   font-size: 24px;
   font-weight: 700;
   color: var(--gold-bright);
@@ -271,7 +271,7 @@ section.alt { background: var(--forest-mid); }
 .section-head { text-align: center; margin-bottom: 28px; display: flex; flex-direction: column; align-items: center; }   /* PART 라벨 · 제목 · 부제를 세로로 — inline-block 둘이 한 줄에 나란히 붙었다(2026-12-09) */
 .section-num {
   display: inline-block;
-  font-family: 'Noto Serif JP', serif;
+  font-family: "Pretendard Variable",Pretendard,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic",Meiryo,"Noto Sans JP",sans-serif;
   font-size: 13px;
   color: var(--gold-bright);
   letter-spacing: 0.36em;
@@ -280,7 +280,7 @@ section.alt { background: var(--forest-mid); }
   margin-bottom: 14px;
 }
 .section-title {
-  font-family: 'Noto Serif KR', serif;
+  font-family: "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   font-size: 28px;
   font-weight: 700;
   color: var(--gold-bright);
@@ -297,7 +297,7 @@ section.alt { background: var(--forest-mid); }
   margin: 12px auto 0;
 }
 .section-title-sub {
-  font-family: 'Noto Serif JP', serif;
+  font-family: "Pretendard Variable",Pretendard,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic",Meiryo,"Noto Sans JP",sans-serif;
   font-size: 15px;
   color: var(--cream-dim);
   margin-top: 14px;
@@ -308,14 +308,14 @@ section.alt { background: var(--forest-mid); }
 .menu-section { padding: 26px 22px 46px; }
 .menu-section-head { text-align: center; margin-bottom: 24px; }
 .menu-section-num {
-  font-family: 'Noto Serif JP', serif;
+  font-family: "Pretendard Variable",Pretendard,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic",Meiryo,"Noto Sans JP",sans-serif;
   font-size: 13px;
   color: var(--gold-bright);
   letter-spacing: 0.28em;
   margin-bottom: 8px;
 }
 .menu-section-title {
-  font-family: 'Noto Serif KR', serif;
+  font-family: "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   font-size: 22px;
   font-weight: 700;
   color: var(--gold-bright);
@@ -365,7 +365,7 @@ section.alt { background: var(--forest-mid); }
 .menu-card.coming .menu-card-icon { filter: grayscale(0.4); }
 .menu-card-body { flex: 1; min-width: 0; }
 .menu-card-title {
-  font-family: 'Noto Serif KR', serif;
+  font-family: "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   font-size: 19px;
   font-weight: 700;
   color: var(--gold-bright);
@@ -414,7 +414,7 @@ section.alt { background: var(--forest-mid); }
   border-radius: 2px;
 }
 .highlight-box-title {
-  font-family: 'Noto Serif KR', serif;
+  font-family: "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   font-size: 17px;
   font-weight: 700;
   color: var(--gold-bright);
@@ -431,13 +431,13 @@ section.alt { background: var(--forest-mid); }
 }
 .info-block-head { text-align: center; margin-bottom: 22px; }
 .info-block-tag {
-  font-family: 'Noto Serif JP', serif;
+  font-family: "Pretendard Variable",Pretendard,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic",Meiryo,"Noto Sans JP",sans-serif;
   font-size: 13px;
   color: var(--gold-bright);
   letter-spacing: 0.28em;
 }
 .info-block-title {
-  font-family: 'Noto Serif KR', serif;
+  font-family: "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   font-size: 20px;
   font-weight: 700;
   color: var(--gold-bright);
@@ -453,7 +453,7 @@ section.alt { background: var(--forest-mid); }
 }
 .info-card-label { font-size: 12.5px; color: var(--gold-bright); letter-spacing: 0.06em; margin-bottom: 6px; }
 .info-card-value {
-  font-family: 'Noto Serif KR', serif;
+  font-family: "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   font-size: 15px;
   font-weight: 700;
   color: var(--cream);
@@ -482,12 +482,12 @@ section.alt { background: var(--forest-mid); }
   border-right: 1px solid var(--gold-dim);
   text-align: center;
 }
-.dinner-day-en { font-family: 'Noto Serif JP', serif; font-size: 11px; font-weight: 600; letter-spacing: 0.2em; color: var(--gold); margin-bottom: 6px; padding-left: 0.2em; }
-.dinner-day-ko { font-family: 'Noto Serif KR', serif; font-size: 26px; font-weight: 700; color: var(--gold-bright); line-height: 1; }
+.dinner-day-en { font-family: "Pretendard Variable",Pretendard,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic",Meiryo,"Noto Sans JP",sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.2em; color: var(--gold); margin-bottom: 6px; padding-left: 0.2em; }
+.dinner-day-ko { font-family: "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif; font-size: 26px; font-weight: 700; color: var(--gold-bright); line-height: 1; }
 .dinner-menu { flex: 1; padding: 16px 20px; display: flex; flex-direction: column; justify-content: center; }
 .dinner-photo { width: 150px; flex-shrink: 0; object-fit: cover; align-self: stretch; display: block; background: var(--black-tone); }
-.dinner-menu-ko { font-family: 'Noto Serif KR', serif; font-size: 19px; font-weight: 700; color: var(--gold-bright); letter-spacing: -0.01em; }
-.dinner-menu-jp { font-family: 'Noto Serif JP', serif; font-size: 13.5px; color: var(--cream-dim); margin-top: 4px; }
+.dinner-menu-ko { font-family: "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif; font-size: 19px; font-weight: 700; color: var(--gold-bright); letter-spacing: -0.01em; }
+.dinner-menu-jp { font-family: "Pretendard Variable",Pretendard,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic",Meiryo,"Noto Sans JP",sans-serif; font-size: 13.5px; color: var(--cream-dim); margin-top: 4px; }
 .dinner-note {
   margin-top: 18px;
   padding: 14px 16px;
@@ -528,7 +528,7 @@ section.alt { background: var(--forest-mid); }
   margin-bottom: 12px;
 }
 .apply-info-title {
-  font-family: 'Noto Serif KR', serif;
+  font-family: "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   font-size: 17px; font-weight: 700;
   color: var(--gold-bright);
   margin-bottom: 14px;
@@ -567,7 +567,7 @@ section.alt { background: var(--forest-mid); }
   padding: 20px;
   margin-top: 14px;
 }
-.upgrade-block-head { font-family: 'Noto Serif KR', serif; font-size: 16px; color: var(--gold-bright); margin-bottom: 5px; font-weight: 700; }
+.upgrade-block-head { font-family: "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif; font-size: 16px; color: var(--gold-bright); margin-bottom: 5px; font-weight: 700; }
 .upgrade-block-sub { font-size: 13.5px; color: var(--cream-dim); margin-bottom: 14px; line-height: 1.55; }
 .upgrade-row {
   display: flex; justify-content: space-between; align-items: flex-start;
@@ -577,8 +577,8 @@ section.alt { background: var(--forest-mid); }
 .upgrade-row:last-child { border-bottom: none; }
 .upgrade-info-block { flex: 1; }
 .upgrade-name { font-size: 15.5px; color: var(--cream); font-weight: 600; }
-.upgrade-name-jp { font-family: 'Noto Serif JP', serif; font-size: 12.5px; color: var(--cream-dim); margin-top: 3px; }
-.upgrade-price { font-family: 'Noto Serif KR', serif; font-size: 15.5px; font-weight: 700; color: var(--gold-bright); white-space: nowrap; margin-left: 12px; text-align: right; }
+.upgrade-name-jp { font-family: "Pretendard Variable",Pretendard,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic",Meiryo,"Noto Sans JP",sans-serif; font-size: 12.5px; color: var(--cream-dim); margin-top: 3px; }
+.upgrade-price { font-family: "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif; font-size: 15.5px; font-weight: 700; color: var(--gold-bright); white-space: nowrap; margin-left: 12px; text-align: right; }
 .upgrade-price-sub { display: block; font-size: 11.5px; color: var(--cream-dim); font-weight: 400; margin-top: 2px; }
 .bbq-note { font-size: 12.5px; color: var(--wine-light); margin-top: 8px; text-align: right; font-style: italic; }
 
@@ -620,16 +620,16 @@ section.alt { background: var(--forest-mid); }
 .snack-photo { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; background: var(--black-tone); }
 .snack-body { padding: 11px 13px; border-left: 3px solid var(--gold); }
 .snack-name { font-size: 15px; font-weight: 700; color: var(--cream); line-height: 1.35; }
-.snack-name-jp { font-family: 'Noto Serif JP', serif; font-size: 12px; color: var(--cream-dim); margin-top: 3px; }
+.snack-name-jp { font-family: "Pretendard Variable",Pretendard,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic",Meiryo,"Noto Sans JP",sans-serif; font-size: 12px; color: var(--cream-dim); margin-top: 3px; }
 
 /* 사진이 있는 메뉴 카드 (추가 메뉴) */
 .dish-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
 .dish-card { background: var(--forest-mid); border: 1px solid var(--gold-dim); border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; }
 .dish-photo { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; background: var(--black-tone); }
 .dish-body { padding: 13px 15px 15px; display: flex; flex-direction: column; flex: 1; }
-.dish-name { font-family: 'Noto Serif KR', serif; font-size: 16.5px; font-weight: 700; color: var(--gold-bright); line-height: 1.3; }
-.dish-name-jp { font-family: 'Noto Serif JP', serif; font-size: 12.5px; color: var(--cream-dim); margin-top: 3px; }
-.dish-price { margin-top: auto; padding-top: 10px; font-family: 'Noto Serif KR', serif; font-weight: 700; color: var(--gold-bright); font-size: 16px; }
+.dish-name { font-family: "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif; font-size: 16.5px; font-weight: 700; color: var(--gold-bright); line-height: 1.3; }
+.dish-name-jp { font-family: "Pretendard Variable",Pretendard,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic",Meiryo,"Noto Sans JP",sans-serif; font-size: 12.5px; color: var(--cream-dim); margin-top: 3px; }
+.dish-price { margin-top: auto; padding-top: 10px; font-family: "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif; font-weight: 700; color: var(--gold-bright); font-size: 16px; }
 .dish-price .sub { font-size: 11.5px; color: var(--cream-dim); font-weight: 400; margin-left: 2px; }
 .dish-price .alt { display: block; font-size: 13px; color: var(--cream); font-weight: 600; margin-top: 3px; }
 
@@ -666,7 +666,7 @@ section.alt { background: var(--forest-mid); }
   border-bottom: 2px solid var(--gold);
 }
 .drinks-category-icon { font-size: 20px; }
-.drinks-category-title { font-family: 'Noto Serif KR', serif; font-size: 18px; font-weight: 700; color: var(--gold-bright); letter-spacing: -0.01em; }
+.drinks-category-title { font-family: "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif; font-size: 18px; font-weight: 700; color: var(--gold-bright); letter-spacing: -0.01em; }
 .drinks-list { display: flex; flex-direction: column; gap: 6px; }
 .drink-item {
   display: flex; justify-content: space-between; align-items: flex-start;
@@ -676,8 +676,8 @@ section.alt { background: var(--forest-mid); }
 }
 .drink-item:nth-child(odd) { background: var(--black-tone); }
 .drink-name { font-size: 15px; color: var(--cream); font-weight: 500; line-height: 1.4; }
-.drink-name-jp { font-family: 'Noto Serif JP', serif; font-size: 12px; color: var(--cream-dim); margin-top: 2px; }
-.drink-price { font-family: 'Noto Serif KR', serif; font-size: 15.5px; font-weight: 700; color: var(--gold-bright); white-space: nowrap; margin-left: 10px; text-align: right; }
+.drink-name-jp { font-family: "Pretendard Variable",Pretendard,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic",Meiryo,"Noto Sans JP",sans-serif; font-size: 12px; color: var(--cream-dim); margin-top: 2px; }
+.drink-price { font-family: "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif; font-size: 15.5px; font-weight: 700; color: var(--gold-bright); white-space: nowrap; margin-left: 10px; text-align: right; }
 .drink-price .yen { color: var(--gold); font-size: 12px; margin-right: 1px; }
 .beer-sizes { display: flex; gap: 6px; margin-top: 7px; }
 .beer-size-box {
@@ -689,7 +689,7 @@ section.alt { background: var(--forest-mid); }
   text-align: center;
 }
 .beer-size-label { font-size: 11.5px; color: var(--cream-dim); display: block; }
-.beer-size-price { font-family: 'Noto Serif KR', serif; font-size: 13.5px; font-weight: 700; color: var(--gold-bright); margin-top: 2px; }
+.beer-size-price { font-family: "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif; font-size: 13.5px; font-weight: 700; color: var(--gold-bright); margin-top: 2px; }
 .soft-drinks-note { font-size: 12.5px; color: var(--cream-dim); margin-top: 7px; text-align: center; font-style: italic; }
 
 /* ===== 콜키지 차지 ===== */
@@ -698,8 +698,8 @@ section.alt { background: var(--forest-mid); }
   padding: 46px 22px 32px;
   border-top: 1px solid var(--line);
 }
-.corkage-title { font-family: 'Noto Serif KR', serif; font-size: 24px; font-weight: 700; color: var(--gold-bright); text-align: center; margin-bottom: 4px; }
-.corkage-title-sub { font-family: 'Noto Serif JP', serif; font-size: 14px; color: var(--cream-dim); text-align: center; margin-bottom: 20px; }
+.corkage-title { font-family: "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif; font-size: 24px; font-weight: 700; color: var(--gold-bright); text-align: center; margin-bottom: 4px; }
+.corkage-title-sub { font-family: "Pretendard Variable",Pretendard,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic",Meiryo,"Noto Sans JP",sans-serif; font-size: 14px; color: var(--cream-dim); text-align: center; margin-bottom: 20px; }
 .corkage-desc { text-align: center; font-size: 14.5px; color: var(--cream-dim); margin-bottom: 18px; line-height: 1.65; }
 .corkage-prices {
   background: var(--black-tone);
@@ -712,7 +712,7 @@ section.alt { background: var(--forest-mid); }
 .corkage-price-row:last-child { border-bottom: none; }
 .corkage-price-desc { flex: 1; font-size: 14.5px; color: var(--cream); line-height: 1.55; }
 .corkage-price-desc strong { color: var(--gold-bright); font-weight: 700; }
-.corkage-price-value { font-family: 'Noto Serif KR', serif; font-size: 17px; font-weight: 700; color: var(--gold-bright); white-space: nowrap; margin-left: 12px; }
+.corkage-price-value { font-family: "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif; font-size: 17px; font-weight: 700; color: var(--gold-bright); white-space: nowrap; margin-left: 12px; }
 .corkage-notes {
   background: var(--black-tone);
   border: 1px solid var(--gold-dim);
@@ -799,8 +799,8 @@ section.alt { background: var(--forest-mid); }
   margin-bottom: 9px;
   letter-spacing: 0.02em;
 }
-.resto-name { font-family: 'Noto Serif KR', serif; font-size: 21px; font-weight: 700; color: var(--gold-bright); line-height: 1.3; }
-.resto-name-jp { font-family: 'Noto Serif JP', serif; font-size: 14px; color: var(--gold); margin-bottom: 11px; }
+.resto-name { font-family: "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif; font-size: 21px; font-weight: 700; color: var(--gold-bright); line-height: 1.3; }
+.resto-name-jp { font-family: "Pretendard Variable",Pretendard,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic",Meiryo,"Noto Sans JP",sans-serif; font-size: 14px; color: var(--gold); margin-bottom: 11px; }
 .resto-desc { font-size: 15px; color: var(--cream-dim); line-height: 1.8; margin-bottom: 9px; }
 .resto-highlight { font-size: 14.5px; color: var(--wine-light); font-weight: 600; line-height: 1.6; margin-bottom: 11px; }
 .resto-meta { display: flex; flex-wrap: wrap; gap: 7px; padding-top: 12px; border-top: 1px dashed var(--gold-dim); }
@@ -817,7 +817,7 @@ section.alt { background: var(--forest-mid); }
 }
 .resto-common-head {
   display: inline-block;
-  font-family: 'Noto Serif KR', serif;
+  font-family: "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   font-size: 14px; font-weight: 700;
   color: var(--forest);
   background: var(--gold-bright);
@@ -843,7 +843,7 @@ section.alt { background: var(--forest-mid); }
 .info-box:last-child { margin-bottom: 0; }
 .info-label {
   display: inline-block;
-  font-family: 'Noto Serif KR', serif;
+  font-family: "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   font-size: 13.5px; font-weight: 700;
   color: var(--gold-bright);
   padding: 4px 13px;
@@ -851,8 +851,8 @@ section.alt { background: var(--forest-mid); }
   margin-bottom: 14px;
   letter-spacing: 0.04em;
 }
-.info-title { font-family: 'Noto Serif KR', serif; font-size: 19px; font-weight: 700; color: var(--gold-bright); margin-bottom: 6px; }
-.info-jp { font-family: 'Noto Serif JP', serif; font-size: 14px; color: var(--cream-dim); margin-bottom: 16px; letter-spacing: 0.02em; }
+.info-title { font-family: "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif; font-size: 19px; font-weight: 700; color: var(--gold-bright); margin-bottom: 6px; }
+.info-jp { font-family: "Pretendard Variable",Pretendard,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic",Meiryo,"Noto Sans JP",sans-serif; font-size: 14px; color: var(--cream-dim); margin-bottom: 16px; letter-spacing: 0.02em; }
 .info-desc { font-size: 16px; color: var(--cream); line-height: 1.85; }
 .info-desc .em { color: var(--gold-bright); font-weight: 700; }
 
@@ -860,7 +860,7 @@ section.alt { background: var(--forest-mid); }
 .depart-card { background: var(--black-tone); border-left: 4px solid var(--gold); padding: 18px 20px; }
 .depart-tag {
   display: inline-block;
-  font-family: 'Noto Serif KR', serif;
+  font-family: "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   font-size: 12.5px; font-weight: 700;
   color: var(--wine-light);
   padding: 3px 10px;
@@ -869,7 +869,7 @@ section.alt { background: var(--forest-mid); }
   margin-bottom: 11px;
   letter-spacing: 0.02em;
 }
-.depart-name { font-family: 'Noto Serif KR', serif; font-size: 17px; font-weight: 700; color: var(--gold-bright); margin-bottom: 7px; }
+.depart-name { font-family: "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif; font-size: 17px; font-weight: 700; color: var(--gold-bright); margin-bottom: 7px; }
 .depart-sub { font-size: 14px; color: var(--cream-dim); line-height: 1.6; }
 
 .buffet-box {
@@ -880,8 +880,8 @@ section.alt { background: var(--forest-mid); }
   text-align: center;
 }
 .buffet-deco { color: var(--gold); font-size: 12px; letter-spacing: 1.4em; margin-bottom: 16px; padding-left: 1.4em; }
-.buffet-title { font-family: 'Noto Serif JP', serif; font-size: 30px; font-weight: 700; color: var(--gold-bright); margin-bottom: 6px; letter-spacing: 0.04em; }
-.buffet-ko { font-family: 'Noto Serif KR', serif; font-size: 19px; color: var(--cream); margin-bottom: 18px; letter-spacing: 0.06em; }
+.buffet-title { font-family: "Pretendard Variable",Pretendard,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic",Meiryo,"Noto Sans JP",sans-serif; font-size: 30px; font-weight: 700; color: var(--gold-bright); margin-bottom: 6px; letter-spacing: 0.04em; }
+.buffet-ko { font-family: "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif; font-size: 19px; color: var(--cream); margin-bottom: 18px; letter-spacing: 0.06em; }
 .buffet-desc { font-size: 15px; color: var(--cream-dim); line-height: 1.85; }
 .buffet-desc .em { color: var(--gold-bright); font-weight: 700; }
 .buffet-days {
@@ -891,7 +891,7 @@ section.alt { background: var(--forest-mid); }
   background: var(--black-tone);
   color: var(--gold-bright);
   border: 1px solid var(--gold);
-  font-family: 'Noto Serif JP', serif;
+  font-family: "Pretendard Variable",Pretendard,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic",Meiryo,"Noto Sans JP",sans-serif;
   font-size: 14.5px; font-weight: 700;
   letter-spacing: 0.14em;
 }
@@ -915,7 +915,7 @@ section.alt { background: var(--forest-mid); }
   border-bottom: 1px solid var(--gold-dim);
   padding: 15px 24px;
   text-align: center;
-  font-family: 'Noto Serif KR', serif;
+  font-family: "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   font-size: 14px;
   color: var(--gold-bright);
   letter-spacing: 0.03em;
@@ -934,7 +934,7 @@ footer {
   line-height: 1.85;
   border-top: 1px solid var(--gold);
 }
-footer .footer-brand { font-family: 'Noto Serif KR', serif; font-size: 17px; color: var(--gold-bright); margin-bottom: 12px; font-weight: 700; letter-spacing: 0.06em; }
+footer .footer-brand { font-family: "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif; font-size: 17px; color: var(--gold-bright); margin-bottom: 12px; font-weight: 700; letter-spacing: 0.06em; }
 footer .footer-contact { margin-top: 14px; padding-top: 16px; border-top: 1px solid var(--line-soft); color: var(--gold-bright); }
 footer .footer-contact strong { color: var(--cream); font-size: 16px; }
 footer .footer-update { margin-top: 14px; font-size: 11.5px; color: var(--cream-mute); letter-spacing: 0.1em; }
