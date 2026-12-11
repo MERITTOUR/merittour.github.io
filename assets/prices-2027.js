@@ -176,7 +176,7 @@ window.MT_PRICES = (function () {
       perks: gather(items, function (i) { return brief && i.brief ? [] : i.perk; }),
       conds: gather(items, function (i) {          /* brief 자리(회사소개)에서는 1인 단독 사용 추가요금 줄도 뺀다(2026-12-11 · Min) */
         if (!brief) return i.cond;
-        return i.brief ? [i.brief] : (i.cond || []).filter(function (c) { return !/단독 사용/.test(c); });
+        return i.brief ? [i.brief] : (i.cond || []).filter(function (c) { return !/단독 사용|싱글룸 요청/.test(c); });
       })
     };
   }
