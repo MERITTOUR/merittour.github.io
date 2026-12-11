@@ -43,7 +43,7 @@ window.MT_PRICES = (function () {
     aso_villa:   { name: '아소 프레스티지',    stay: 18000, transfer: 6000,
                    perk: '일본 쇼츄 <b>시로(쌀) · 쿠로키리시마(고구마)</b> 중 <b>1병 서비스</b> · 체재일 동안 <b>라운딩 전기카트 무료</b>',
                    cond: ['주류는 현지 사정에 따라 다른 종류로 제공될 수 있습니다', shrink(8, '5,500')],
-                   brief: '정원(8인) 기준 프리미엄 별장' },
+                   brief: '정원(8인) 기준 별장' },
     sobo_villa:  { name: '히노키 스테이',      stay: 15000, transfer: 6000, cond: [ODD_DONG] },
     sobo5:       { name: '소보 테라스',        stay: 15000, transfer: 6000, cond: [shrink(4, '4,400')], brief: '정원(4인) 기준 별장' },
     dome_house:  { name: '돔스테이',           stay: 15000, transfer: 6000, cond: [ODD_DONG] },
