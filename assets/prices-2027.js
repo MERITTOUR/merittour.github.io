@@ -174,7 +174,10 @@ window.MT_PRICES = (function () {
       transfer: tr.length ? tr.map(function (v) { return nw('1인 <b>' + yen(v) + '</b>'); }).join(' · ') : '',
       sub: gather(items, subHtml).join(' '),
       perks: gather(items, function (i) { return brief && i.brief ? [] : i.perk; }),
-      conds: gather(items, function (i) { return brief && i.brief ? [i.brief] : i.cond; })
+      conds: gather(items, function (i) {          /* brief 자리(회사소개)에서는 1인 단독 사용 추가요금 줄도 뺀다(2026-12-11 · Min) */
+        if (!brief) return i.cond;
+        return i.brief ? [i.brief] : (i.cond || []).filter(function (c) { return !/단독 사용/.test(c); });
+      })
     };
   }
   /* 요금 상자 — o.p = 클래스 앞머리(lp · tp · pb) · o.row = 줄 클래스 · o.transfer=false 면 송영비 줄 생략 · o.staySub 체재비 설명 줄 · o.extra 덧붙일 ※ 줄 */
