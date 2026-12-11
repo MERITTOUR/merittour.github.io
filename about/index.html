@@ -55,20 +55,22 @@ else if (location.search) { try { history.replaceState(null, "", "/about/"); } c
   .rule{width:64px;height:2px;margin:22px auto 20px;background:linear-gradient(90deg,transparent,var(--gold),transparent);transform-origin:center}
   .sub{font-size:clamp(18px,5.3vw,25px);font-weight:600;color:rgba(255,255,255,.9);line-height:1.75}
   .sub b{font-weight:700;color:#fff;white-space:nowrap}
-  .sub .dot{color:var(--gold);margin:0 .12em}
+  .sub .dot{color:inherit;margin:0 .12em}
 
   .doors{list-style:none;width:100%;max-width:520px;margin:34px auto 0;display:grid;gap:11px;text-align:left}
-  .door{display:flex;align-items:center;gap:14px;min-height:66px;padding:13px 16px 13px 18px;border-radius:16px;text-decoration:none;color:#fff;
+  .door{display:flex;align-items:center;gap:14px;min-height:74px;padding:13px 16px 13px 18px;border-radius:16px;text-decoration:none;color:#fff;
     background:rgba(255,255,255,.085);border:1px solid rgba(227,201,153,.34);
     -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:background .18s,border-color .18s,transform .18s}
   .door .no{flex:none;font-weight:600;font-size:15px;color:var(--gold-soft);font-variant-numeric:tabular-nums;letter-spacing:.04em}
   .door .tx{flex:1;min-width:0}
   .door .t{display:block;font-size:18px;font-weight:800;letter-spacing:-.01em;line-height:1.35}
+  .door .d{display:block;font-size:13.5px;color:rgba(255,255,255,.8);line-height:1.5;margin-top:2px}
   .nw{white-space:nowrap}
   .door .go{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:18px;
     color:var(--navy);background:var(--gold-soft);transition:transform .18s}
   .door.main{background:#fff;border-color:#fff;color:var(--navy)}
   .door.main .no{color:#9A7434}
+  .door.main .d{color:#4a5870}
   .door.main .go{background:var(--navy);color:#fff}
   .door:active{transform:scale(.985)}
   @media (hover:hover){
@@ -84,7 +86,7 @@ else if (location.search) { try { history.replaceState(null, "", "/about/"); } c
 
   @media (min-width:900px){
     .doors{max-width:1000px;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:44px}
-    .door{flex-direction:column;align-items:flex-start;gap:10px;min-height:132px;padding:20px 20px 18px}
+    .door{flex-direction:column;align-items:flex-start;gap:10px;min-height:186px;padding:20px 20px 18px}
     .door .tx{flex:1}
     .door .t{font-size:19px}
     .door .go{align-self:flex-end}
@@ -104,7 +106,7 @@ else if (location.search) { try { history.replaceState(null, "", "/about/"); } c
     .foot{animation-delay:3.3s}
     @keyframes soft{to{opacity:1;transform:none}}
   }
-  @media print{ body{background:#fff;color:#000} .door,.door.main{border:1px solid #999;color:#000;background:#fff} .foot,.foot a,.tag{color:#000} }
+  @media print{ body{background:#fff;color:#000} .door,.door.main{border:1px solid #999;color:#000;background:#fff} .door .d,.foot,.foot a,.tag{color:#000} }
 </style>
 </head>
 <body>
@@ -118,19 +120,19 @@ else if (location.search) { try { history.replaceState(null, "", "/about/"); } c
   <ul class="doors">
     <li><a class="door" href="/company/">
       <span class="no">01</span>
-      <span class="tx"><span class="t">회원권 안내</span></span>
+      <span class="tx"><span class="t">회원권 안내</span><span class="d">회원권과 운영 지역 소개</span></span>
       <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.14em"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></li>
     <li><a class="door" href="/2027/">
       <span class="no">02</span>
-      <span class="tx"><span class="t">2027 시즌 예약 안내</span></span>
+      <span class="tx"><span class="t">2027 시즌 예약 안내</span><span class="d">지역별 일정과 요금</span></span>
       <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.14em"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></li>
     <li><a class="door" href="/2027/booking/">
       <span class="no">03</span>
-      <span class="tx"><span class="t">홈페이지 예약 방법</span></span>
+      <span class="tx"><span class="t">홈페이지 예약 방법</span><span class="d">화면을 보며 따라 하는 예약 순서</span></span>
       <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.14em"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></li>
     <li><a class="door main" href="https://www.merittour.co.kr" target="_blank" rel="noopener">
       <span class="no">04</span>
-      <span class="tx"><span class="t">예약 홈페이지 바로가기</span></span>
+      <span class="tx"><span class="t">예약 홈페이지 바로가기</span><span class="d"><span class="nw">www.merittour.co.kr</span></span></span>
       <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.14em"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></span></a></li>
   </ul>
 
