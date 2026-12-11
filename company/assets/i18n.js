@@ -409,7 +409,7 @@
   var HANGUL = /[가-힣]/;
   var ATTRS = ['aria-label', 'data-confirm-title', 'data-confirm-msg'];
   var NOTE = { en: 'This contract is provided in its Korean original (v1.5) only. Please contact us if you need assistance.', ja: 'この契約書は韓国語原文（v1.5）のみのご提供です。ご不明な点はお問い合わせください。' };
-  var TITLE = { ko: document.title, en: 'MERITTOUR | Company & Membership', ja: 'メリットツアー | 会社・会員権のご案内' };
+  var TITLE = { ko: document.title, en: 'MERITTOUR | Membership', ja: 'メリットツアー | 会員権のご案内' };
   var HTMLLANG = { ko: 'ko', en: 'en', ja: 'ja' };
 
   function skip(node) {
