@@ -625,6 +625,11 @@
   .closed-chip { flex: none; margin-left: 8px; padding: 2px 9px; border-radius: 999px; background: #1a2740; color: #fff; font-size: 12px; font-weight: 700; letter-spacing: .02em; }
   .rail-closed { font-size: 11px; font-weight: 700; color: #8a6a35; }
   .ewrc-badge.closed-badge { background: #1a2740; margin-left: 6px; }
+  .kuju-gallery { max-width: 560px; margin: 18px auto 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .kuju-gallery .kg { position: relative; margin: 0; border-radius: 14px; overflow: hidden; background: #e9edf3; box-shadow: 0 6px 22px rgba(26,39,64,.10); }
+  .kuju-gallery .kg-main { grid-column: 1 / -1; }
+  .kuju-gallery img { display: block; width: 100%; height: auto; }
+  .kuju-gallery figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 22px 14px 10px; font-size: 13px; font-weight: 700; letter-spacing: .02em; color: #fff; background: linear-gradient(180deg, rgba(20,34,61,0) 0%, rgba(20,34,61,.72) 100%); }
   .closed-note { max-width: 560px; margin: 0 auto 18px; padding: 16px 18px; border: 1px solid #d9c7a3; border-left: 4px solid #B8935A; border-radius: 12px; background: #fbf8f1; text-align: left; }
   .closed-note .cn-title { font-size: 16.5px; font-weight: 800; color: #1a2740; line-height: 1.45; }
   .closed-note .cn-text { margin-top: 4px; font-size: 14px; color: #4a5a72; line-height: 1.6; }
@@ -1885,6 +1890,13 @@
         <div class="stat-sub">아소 야마나미 리조트 전용 금권</div>
       </div>
     </div>
+  </div>
+
+  <!-- 숙소 사진(2026-12-11 · Min 「쿠쥬 프라이빗 타운 사진도 장기 숙박 안내 쪽에 몇 개 · 프리미엄식으로」) -->
+  <div class="kuju-gallery">
+    <figure class="kg kg-main"><img src="assets/kuju-living.webp" alt="쿠쥬 프라이빗 타운 거실과 주방" loading="lazy" width="1200" height="750"><figcaption>거실 · 주방</figcaption></figure>
+    <figure class="kg"><img src="assets/kuju-exterior.webp" alt="쿠쥬 프라이빗 타운 외관" loading="lazy" width="900" height="600"><figcaption>단독주택형 외관</figcaption></figure>
+    <figure class="kg"><img src="assets/kuju-bedroom.webp" alt="쿠쥬 프라이빗 타운 침실" loading="lazy" width="900" height="600"><figcaption>침실</figcaption></figure>
   </div>
 
   <!-- 대상 안내 메시지 -->
