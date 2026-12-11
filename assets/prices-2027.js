@@ -17,6 +17,7 @@
      stay     1박 체재비(엔) · stayWe 주말 단가(아키바) · rooms 룸타입별 추가 체재비(add · 시즈노야도 별채)
      transfer 왕복 송영비(엔 · 1인)
      pkg      {박수: 1인 투어 요금(원 · 「부터」)} · incl 포함 내역 · late 항공료 확정 시점에 최종 금액 확정
+     brief    회사소개(/company/)처럼 짧게 적는 자리([data-price-brief="1"])에서 perk · cond 대신 쓰는 한 줄(2026-12-11 · Min 「정원(8인) 기준 프리미엄 별장으로만 표기」)
      perk     혜택 한 줄(홍보) · cond 조건 · 추가요금(※ 줄) — 글은 HTML 조각(<b> · &nbsp; · <b class="must"> 는 /2027/ 에서 빨강)
 */
 window.MT_PRICES = (function () {
@@ -41,9 +42,10 @@ window.MT_PRICES = (function () {
     yamanami:    { name: '야마나미 호텔',      stay: 15000, transfer: 6000, cond: ['싱글룸 요청 시 <b>1박 · 1인당 2,200엔</b> 추가'] },
     aso_villa:   { name: '아소 프레스티지',    stay: 18000, transfer: 6000,
                    perk: '일본 쇼츄 <b>시로(쌀) · 쿠로키리시마(고구마)</b> 중 <b>1병 서비스</b> · 체재일 동안 <b>라운딩 전기카트 무료</b>',
-                   cond: ['주류는 현지 사정에 따라 다른 종류로 제공될 수 있습니다', shrink(8, '5,500')] },
+                   cond: ['주류는 현지 사정에 따라 다른 종류로 제공될 수 있습니다', shrink(8, '5,500')],
+                   brief: '정원(8인) 기준 프리미엄 별장' },
     sobo_villa:  { name: '히노키 스테이',      stay: 15000, transfer: 6000, cond: [ODD_DONG] },
-    sobo5:       { name: '소보 테라스',        stay: 15000, transfer: 6000, cond: [shrink(4, '4,400')] },
+    sobo5:       { name: '소보 테라스',        stay: 15000, transfer: 6000, cond: [shrink(4, '4,400')], brief: '정원(4인) 기준 별장' },
     dome_house:  { name: '돔스테이',           stay: 15000, transfer: 6000, cond: [ODD_DONG] },
     kuzu:        { name: '쿠쥬 프라이빗 타운', stay: 15000, transfer: 6000, cond: [ODD_DONG] },
     kanji:       { name: '간지호텔',           stay: 17000, transfer: 6000, cond: [ODD_ROOM] },
@@ -159,7 +161,7 @@ window.MT_PRICES = (function () {
     var names = items.map(function (i) { return i.name; }).filter(function (n, i, a) { return a.indexOf(n) === i; });
     return order.map(function (t) { return who[t].length >= names.length ? t : who[t].join(' · ') + ' — ' + t; });
   }
-  function merge(spec) {
+  function merge(spec, brief) {
     var groups = parse(spec); if (!groups.length) return null;
     var items = []; groups.forEach(function (g) { items = items.concat(g.items); });
     var first = items[0], prices = groups.map(function (g) { return priceHtml(g.items[0]); });
@@ -171,13 +173,13 @@ window.MT_PRICES = (function () {
       price: same ? prices[0] : groups.map(function (g, i) { return nw(g.label + ' ' + prices[i]); }).join(' · '),
       transfer: tr.length ? tr.map(function (v) { return nw('1인 <b>' + yen(v) + '</b>'); }).join(' · ') : '',
       sub: gather(items, subHtml).join(' '),
-      perks: gather(items, function (i) { return i.perk; }),
-      conds: gather(items, function (i) { return i.cond; })
+      perks: gather(items, function (i) { return brief && i.brief ? [] : i.perk; }),
+      conds: gather(items, function (i) { return brief && i.brief ? [i.brief] : i.cond; })
     };
   }
   /* 요금 상자 — o.p = 클래스 앞머리(lp · tp · pb) · o.row = 줄 클래스 · o.transfer=false 면 송영비 줄 생략 · o.staySub 체재비 설명 줄 · o.extra 덧붙일 ※ 줄 */
   function box(spec, o) {
-    o = o || {}; var m = merge(spec); if (!m) return '';
+    o = o || {}; var m = merge(spec, o.brief); if (!m) return '';
     var p = o.p || 'lp', row = o.row || p;
     function r(k, v) { return '<div class="' + row + '"><span class="' + p + '-k">' + k + '</span><span class="' + p + '-v">' + v + '</span></div>'; }
     var h = r(m.pkg ? '투어 요금' : '1박 체재비', m.price);
@@ -229,7 +231,7 @@ window.MT_PRICES = (function () {
     root = root || document;
     [].forEach.call(root.querySelectorAll('[data-price]'), function (el) {
       var tp = el.classList.contains('tour-price');
-      var h = box(el.getAttribute('data-price'), { p: tp ? 'tp' : 'lp', transfer: el.getAttribute('data-price-transfer') !== '0', staySub: el.getAttribute('data-price-sub') === '1' });
+      var h = box(el.getAttribute('data-price'), { p: tp ? 'tp' : 'lp', transfer: el.getAttribute('data-price-transfer') !== '0', staySub: el.getAttribute('data-price-sub') === '1', brief: el.getAttribute('data-price-brief') === '1' });
       el.innerHTML = h; el.hidden = !h;
     });
     [].forEach.call(root.querySelectorAll('[data-price-list]'), function (el) { el.innerHTML = list(el.getAttribute('data-price-list')); });
