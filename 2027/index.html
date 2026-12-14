@@ -530,6 +530,11 @@
 
   /* ── 떠 있는 버튼: 카카오톡 상담 · 예약 홈페이지 바로가기 · 맨 위로 ── */
   .fabs{position:fixed;right:16px;bottom:18px;z-index:28;display:flex;flex-direction:column;gap:9px}
+  /* 창 폭 561 ~ 1051px — 오른쪽 아래 버튼 묶음(162px)이 본문 오른쪽 끝(카드 · 사진 줄)을 가렸다(2026-12-14 · Min 「2027 안내 페이지도 같은 방식으로」 · 예약 방법 PC 화면과 같은 처리).
+     그 구간에서는 본문 오른쪽을 버튼 자리(190px)만큼 비운다. 560px 이하는 아래 막대 · 1052px 이상은 원래 안 겹친다 */
+  @media (min-width:561px) and (max-width:1051px){
+    .wrap{padding-right:max(24px,calc(190px - max(0px,(100vw - var(--maxw)) / 2)))}
+  }
   .fab{display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;
     border:1px solid var(--line);background:var(--surface);color:var(--ink-soft);
     border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.10);font-family:inherit;
