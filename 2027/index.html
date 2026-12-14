@@ -1958,8 +1958,9 @@
   }
   window.MT_GLIDE_TOP = function () {                // 떠 있는 「맨 위로」
     want = null;
-    if (LEAD && smoothOn() && window.pageYOffset > leadRun() * 2) jump(leadRun());
-    window.scrollTo(0, 0);                           // 부드러운 이동 설정을 따른다(애니메이션 줄이기면 바로)
+    var sm = smoothOn();
+    if (LEAD && sm && window.pageYOffset > leadRun() * 2) jump(leadRun());
+    window.scrollTo({ top: 0, behavior: sm ? 'smooth' : 'auto' });   // 숫자 둘로 부르면(scrollTo(0, 0)) 미끄러지지 않고 바로 간다 — 애니메이션 줄이기면 바로
   };
 
   function below(el) {                               // 상자 바로 아래 지점의 화면 위치 — 상자가 열리면 이만큼 내려간다

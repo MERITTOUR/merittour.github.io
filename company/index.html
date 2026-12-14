@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow" />
 <title>메리트투어 | 회원권 안내</title>
+<!-- 링크로 열었을 때(#위치) 그 자리로 옮기기 전의 맨 위 화면이 먼저 비치지 않게 — 아래 「html.to-hash」 규칙으로 잠깐 가려 두고 /assets/glide.js 가 자리를 잡으면 뗀다 -->
+<script>(function(){try{var n=window.performance&&performance.getEntriesByType?performance.getEntriesByType('navigation')[0]:null;if(location.hash.length>1&&(!n||n.type==='navigate'))document.documentElement.className+=' to-hash';}catch(e){}})();</script>
 <meta name="description" content="EWRC Ⅱ 회원권 안내 · 운영 지역별 일정과 요금 · 상담 문의">
 <!-- 링크 미리보기(카카오톡·문자) — 공통 로고 카드 /assets/og-logo.jpg 1200×630 -->
 <meta property="og:type" content="website">
@@ -24,7 +26,10 @@
 <meta name="theme-color" content="#ffffff">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-  html { scroll-behavior: smooth; }
+  /* 부드러운 이동은 문서가 다 열린 뒤에 켠다(html.smooth · /assets/glide.js) — 링크로 열면(…/company/#fc-…) 맨 위에서 미끄러져 내려오지 않고 그 자리에서 열린다(2026-12-14 · /2027/ 과 같은 방식) */
+  @media (prefers-reduced-motion: no-preference) { html.smooth { scroll-behavior: smooth; } }
+  html.to-hash body { visibility: hidden; animation: tohash 0s linear 1.5s forwards; }
+  @keyframes tohash { to { visibility: visible; } }
   body {
     font-family: "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
     color: #1a2740;
@@ -2680,7 +2685,7 @@
 
 <!-- 상단 이동 -->
 <a class="home-float" id="home-float" href="/about/"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.14em"><path d="M15 5l-7 7 7 7"/></svg>처음으로</a>
-<button class="back-to-top" id="back-to-top" onclick="window.scrollTo({top:0, behavior:'smooth'});" aria-label="상단으로 이동">
+<button class="back-to-top" id="back-to-top" onclick="window.MT_GLIDE_TOP ? MT_GLIDE_TOP() : window.scrollTo(0,0);" aria-label="상단으로 이동">
   <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
     <path d="M4 10L8 6L12 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
   </svg>
@@ -2805,7 +2810,7 @@
 <!-- 열어 둔 탭이 옛 안내문을 들고 있지 않게 — 돌아올 때 서버에 한 번 물어본다 -->
 <script>
 /* 오른쪽 섹션 레일 — 지금 보는 곳을 짚어 준다(/2027/ 과 같은 판정 · 화면 위 38% 선을 지난 마지막 항목).
-   이동은 기본 앵커 + html{scroll-behavior:smooth} 에 맡긴다 — 가로채면 뒤로가기가 깨진다 */
+   이동은 기본 앵커 + html.smooth{scroll-behavior:smooth} 에 맡긴다 — 가로채면 뒤로가기가 깨진다(멀리 갈 때 근처까지 건너뛰는 것은 /assets/glide.js) */
 (function () {
   'use strict';
   var rail = document.getElementById('rail');
@@ -2897,6 +2902,8 @@ document.addEventListener('click', function (e) {
 })();
 </script>
 <script src="assets/i18n.js"></script>
+<!-- 링크로 가는 이동(문서를 여는 동안 바로 그 자리 · 붙들기 · 멀면 근처까지 바로) — /2027/booking/ 과 같이 쓴다. 언어를 바꿔 끼운 뒤에 자리를 잡도록 i18n.js 다음에 둔다 -->
+<script src="/assets/glide.js"></script>
 <script defer src="/assets/fresh.js"></script>
 </body>
 </html>
