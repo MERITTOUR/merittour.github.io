@@ -248,6 +248,7 @@
     ['석식은 투어 요금에 포함되지 않아', 'dinner is not included in the tour price', '夕食はツアー料金に含まれないため'],
     [', 시내에서 자유롭게 식사하실 수 있습니다', ', so you are free to dine in the city', '、市内でご自由にお召し上がりいただけます'],
     [', 벳푸 시내에서 자유롭게 식사하실 수 있습니다', ', so you are free to dine in Beppu', '、別府市内でご自由にお召し上がりいただけます'],
+    ['※ 2027년 3월 출발부터의 금액입니다 · 2027년 2월 출발까지는 3박 1,350,000원부터 · 4박 1,430,000원부터', '※ Prices for departures from March 2027 · for departures through February 2027: 3 nights from ₩1,350,000 · 4 nights from ₩1,430,000', '※ 2027年3月ご出発分からの料金です · 2027年2月ご出発分までは3泊1,350,000ウォンから · 4泊1,430,000ウォンから'],
     ['※ 체재일', '※ On stay days,', '※ ご滞在日の'],
     ['4명 1팀 단위 예약은', 'Bookings in teams of four:', '4名1組でのご予約は'],
     ['추가 요금 없음', 'no extra charge', '追加料金なし'],
