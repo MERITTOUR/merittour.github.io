@@ -1,0 +1,13 @@
+/* 손님 화면 글꼴 = 나눔스퀘어 네오 — 한글·영문·숫자·기호에만. 가나·한자는 기기 글씨체(2026-12-14 · Min).
+   쓰는 페이지: /about/ · /company/ · /about/docs/ · /2027/ · /2027/booking/ · /doc/ — <head> 에 이 파일을 걸고, 글꼴 목록 맨 앞에 'SZNanumSquare' 를 둔다(그 뒤는 그 페이지의 기존 목록 그대로). */
+@font-face{
+  font-family:'SZNanumSquare';
+  src:local('NanumSquare Neo variable'),
+      url(https://cdn.jsdelivr.net/npm/@noonnu/nanum-square-neo-variable@0.1.0/fonts/nanumsquareneo-variable-normal.woff2) format('woff2');
+  font-weight:300 900; font-display:swap;
+  unicode-range:U+0020-007E,U+00B7,U+1100-11FF,U+3130-318F,U+AC00-D7A3;
+}
+/* 숫자 폭이 같아야 하는 칸(금액·시각)용 — 숫자·콜론·하이픈만 */
+@font-face{font-family:'SZNanumDigit';src:local('NanumSquare'),url(https://cdn.jsdelivr.net/npm/@kfonts/nanum-square@0.2.0/NanumSquareR.woff2) format('woff2');font-weight:400;font-display:swap;unicode-range:U+002D,U+0030-003A}
+@font-face{font-family:'SZNanumDigit';src:local('NanumSquare Bold'),url(https://cdn.jsdelivr.net/npm/@kfonts/nanum-square@0.2.0/NanumSquareB.woff2) format('woff2');font-weight:700;font-display:swap;unicode-range:U+002D,U+0030-003A}
+@font-face{font-family:'SZNanumDigit';src:local('NanumSquare ExtraBold'),url(https://cdn.jsdelivr.net/npm/@kfonts/nanum-square@0.2.0/NanumSquareEB.woff2) format('woff2');font-weight:800;font-display:swap;unicode-range:U+002D,U+0030-003A}
