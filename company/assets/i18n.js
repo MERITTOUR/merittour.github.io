@@ -121,6 +121,7 @@
     ['이동 시간', 'Transfer', '移動時間'],
     ['· 인천 · 김해', ' · Incheon · Gimhae (Busan)', '・仁川・金海（釜山）'],
     ['· 인천', ' · Incheon', '・仁川'],
+    ['· 인천 · 김해 · 청주', ' · Incheon · Gimhae (Busan) · Cheongju', '・仁川・金海（釜山）・清州'],
     ['· 인천 · 김해 · 대구', ' · Incheon · Gimhae (Busan) · Daegu', '・仁川・金海（釜山）・大邱'],
     ['구마모토', 'Kumamoto', '熊本'],
     ['나고야', 'Nagoya', '名古屋'],
