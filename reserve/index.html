@@ -1399,6 +1399,8 @@ const ROUND = {
   miyazaki_kuko:    {main:'국제공항CC 2회 · 레인보우CC 2회 — 18홀 + 9홀(서비스)', note:'월·화 국제공항CC(숙소를 옮기는 화요일은 18홀) · 수·목 레인보우CC · 주말·일본공휴일 18홀 · 출·귀국일 라운딩 없음'}
 };
 function roundOf(k){ return ROUND[k] || ROUND._yama; }
+// 홀 수를 굵게(2026-12-22 · Min — /2027/ · 회사소개와 같은 방식). 초록 굵은 줄(.g)은 이미 굵어 작은 설명 줄 · 체크 항목에만 쓴다
+function holeB(s){ return String(s).replace(/\d+홀(?: \+ \d+홀)?/g, m=>'<b>'+m+'</b>'); }
 // 도착 공항 → 숙소 이동 시간 (2027 가이드 「도착 공항」) · 미지정은 야마나미 기준
 // 공항 → 숙소 이동 시간 — 단일 출처 /assets/prices-2027.js(/2027/ 「도착 공항」 · /about/ 🚌 줄과 같은 값)
 function moveOf(k){ return (window.MT_PRICES && MT_PRICES.moveText(k)) || '약 1시간'; }
@@ -1600,7 +1602,7 @@ function renderPv(){
   pb.innerHTML=pbh; pb.hidden=!pbh;
   // 체크 항목
   const cks=[...CHECKS._base, ...(CHECKS[pv.key]||[]), ...priorityNotes(pv.key)];
-  document.getElementById('pvChecks').innerHTML = cks.map(c=>`<li><span class="ck">✓</span>${c}</li>`).join('');
+  document.getElementById('pvChecks').innerHTML = cks.map(c=>`<li><span class="ck">✓</span>${holeB(c)}</li>`).join('');
   // 항공편 — 연부킹이라 좌석 확정 전
   document.getElementById('pvAir').innerHTML =
     `<b>항공 일정은 출발 확정 후 안내됩니다.</b><br>연간 블록 예약(연부킹) 상품으로, 단체 항공 발권 일정에 맞춰
@@ -1652,7 +1654,7 @@ function renderItin(it,nights){
   const din = noDin ? `불포함 (${dinCity} 시내 자유식)` : sugad ? '클럽하우스' : '호텔식';
   const rd = roundOf(pv.key);
   const roundLine = `<span class="g">${rd.main}</span>`+
-    (rd.note ? `<br><small style="color:var(--muted);">${rd.note}</small>` : '');
+    (rd.note ? `<br><small style="color:var(--muted);">${holeB(rd.note)}</small>` : '');
   const days=nights+1; let html='';
   const miya = (pv.key==='miyazaki_kuko'||pv.key==='miyazaki_kuko5') ? itinMiyazaki(airOut, pv.key==='miyazaki_kuko5') : null;
   for(let d=1;d<=days;d++){
@@ -1665,7 +1667,7 @@ function renderItin(it,nights){
       plan=`${airOut} 출발 · 개별 수속<br>현지 공항 도착 · 입국 수속<br>숙소로 이동 (${moveOf(pv.key)})<br><br>`+
            // 야마나미 도착일(2026-09-14 · Min 문안) — 인천: 단일 메뉴(카츠카레 예정) 점심 후 오후 라운딩 / 김해: 휴식·저녁 식사(라운딩 없음)
            (yama && fromSeoul
-             ? `단일 메뉴(카츠카레 예정) 점심 식사 후 <span class="g">오후 라운딩</span> (일몰 전까지 · 최대 18홀)<br><small style="color:var(--muted);">※ 일몰 시간·현지 사정에 따라 라운딩 시간이 짧아질 수 있습니다.</small><br>`
+             ? `단일 메뉴(카츠카레 예정) 점심 식사 후 <span class="g">오후 라운딩</span> (일몰 전까지 · 최대 <b>18홀</b>)<br><small style="color:var(--muted);">※ 일몰 시간·현지 사정에 따라 라운딩 시간이 짧아질 수 있습니다.</small><br>`
              : yama ? ''
              : `<small style="color:var(--muted);">※ 도착일 라운딩 여부는 항공 시간·현지 일몰에 따라 확정됩니다.</small><br>`)+
            (yama && !fromSeoul
@@ -1696,7 +1698,7 @@ function renderItin(it,nights){
 //   날짜별 코스·호텔·식사가 다 달라 일반 규칙으로 못 만든다. [이동, 일정, 식사] 6일치.
 function itinMiyazaki(airOut, single){
   // single = ① 국제공항CC 호텔 5박(1색 · 중식 불포함 · 석식 호텔식) / 아니면 ② 국제 2박 + 시내 3박(2색 · 석식 불포함) — 2026-09-22
-  const G=s=>`<span class="g">${s}</span>`, S=s=>`<small style="color:var(--muted);">${s}</small>`;
+  const G=s=>`<span class="g">${s}</span>`, S=s=>`<small style="color:var(--muted);">${holeB(s)}</small>`;
   const arrive=[`단체 항공<br>(편명 추후 안내)<br><small>${airOut} 개별 수속</small><br><br>현지 송영 차량`,
      `${airOut} 출발 · 개별 수속<br>미야자키 공항 도착 · 입국 수속<br>크로스몰 경유 — 개별 석식<br>국제공항CC 호텔 체크인 (공항에서 약 30분)`,
      '중식 : 불포함<br>석식 : 불포함 (크로스몰 개별 식사)'];
