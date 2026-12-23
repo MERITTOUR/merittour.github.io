@@ -6,7 +6,7 @@
      /reserve/       상품 상세 요금 상자 · 목록 카드 한 줄 · 금액 계산(RES 의 t · tWe · s · pkg 를 여기서 받는다)
      /2027/booking/  인원 수 단계의 「숙소별 요금 · 인원 조건」 목록([data-price-list])
    체류 일정 · 이동 시간은 아래 TRIP 을 고친다:
-     /2027/    체류 일정 칩 .patterns[data-stay] · 「도착 공항」 [data-move]
+     /2027/    숙소 카드 요금 상자의 첫 줄 「체류 일정」(자동 · 덧붙일 말은 data-price-stay-note) · 「도착 공항」 [data-move]
      /about/   운영 일정 줄 [data-stay-rows] · 🚌 이동 시간 줄 [data-move-line]
      /reserve/ 기간 선택(durs · 출발 요일) · 이동 시간(moveOf)
    각 페이지에는 금액 · 혜택 · 조건 · 요일 · 시간 글이 없다(자리만 있다). 개발 문서 /reserve/spec/ §2 만 손으로 맞춘다.
@@ -182,12 +182,13 @@ window.MT_PRICES = (function () {
       })
     };
   }
-  /* 요금 상자 — o.p = 클래스 앞머리(lp · tp · pb) · o.row = 줄 클래스 · o.transfer=false 면 송영비 줄 생략 · o.staySub 체재비 설명 줄 · o.extra 덧붙일 ※ 줄 */
+  /* 요금 상자 — o.p = 클래스 앞머리(lp · tp · pb) · o.row = 줄 클래스 · o.transfer=false 면 송영비 줄 생략 · o.staySub 체재비 설명 줄 · o.stay 맨 위 「체류 일정」 줄(o.stayNote 덧붙일 말) · o.extra 덧붙일 ※ 줄 */
   function box(spec, o) {
     o = o || {}; var m = merge(spec, o.brief); if (!m) return '';
     var p = o.p || 'lp', row = o.row || p;
     function r(k, v) { return '<div class="' + row + '"><span class="' + p + '-k">' + k + '</span><span class="' + p + '-v">' + v + '</span></div>'; }
-    var h = r(m.pkg ? '투어 요금' : '1박 체재비', m.price);
+    var st = o.stay ? stayLine(spec) : '';
+    var h = (st ? r('체류 일정', st + (o.stayNote ? ' <span class="soft">· ' + o.stayNote + '</span>' : '')) : '') + r(m.pkg ? '투어 요금' : '1박 체재비', m.price);
     if (m.transfer && o.transfer !== false) h += r('왕복 송영비', m.transfer);
     var sub = m.sub || (!m.pkg && o.staySub ? STAY_SUB : '');
     if (sub) h += '<div class="' + p + '-sub">' + sub + '</div>';
@@ -212,8 +213,8 @@ window.MT_PRICES = (function () {
   var DOW = ['일', '월', '화', '수', '목', '금', '토'];
   function backDow(dep, n) { return DOW[(DOW.indexOf(dep) + n) % 7]; }
   function staysOf(k) { return (ITEMS[k] && ITEMS[k].stays) || []; }
-  function patterns(k) {            /* /2027/ 칩 */
-    return staysOf(k).map(function (s) { return '<div class="pat"><b>' + s[0] + '&nbsp;→&nbsp;' + backDow(s[0], s[1]) + '</b><span>' + s[1] + '박</span></div>'; }).join('');
+  function stayLine(k) {            /* /2027/ 숙소 카드의 「체류 일정」 줄 */
+    return staysOf(k).map(function (s) { return nw('<b>' + s[0] + '&nbsp;→&nbsp;' + backDow(s[0], s[1]) + '</b> ' + s[1] + '박'); }).join(' · ');
   }
   function stayRows(k) {            /* /about/ 운영 일정 줄 */
     return staysOf(k).map(function (s) { return '<div class="tour-row"><span class="tr-period">' + s[1] + '박 ' + (s[1] + 1) + '일 (' + s[0] + '→' + backDow(s[0], s[1]) + ')</span></div>'; }).join('');
@@ -236,7 +237,7 @@ window.MT_PRICES = (function () {
     root = root || document;
     [].forEach.call(root.querySelectorAll('[data-price]'), function (el) {
       var tp = el.classList.contains('tour-price');
-      var h = box(el.getAttribute('data-price'), { p: tp ? 'tp' : 'lp', transfer: el.getAttribute('data-price-transfer') !== '0', staySub: el.getAttribute('data-price-sub') === '1', brief: el.getAttribute('data-price-brief') === '1' });
+      var h = box(el.getAttribute('data-price'), { p: tp ? 'tp' : 'lp', transfer: el.getAttribute('data-price-transfer') !== '0', staySub: el.getAttribute('data-price-sub') === '1', stay: !tp, stayNote: el.getAttribute('data-price-stay-note'), brief: el.getAttribute('data-price-brief') === '1' });
       el.innerHTML = h; el.hidden = !h;
     });
     [].forEach.call(root.querySelectorAll('[data-price-list]'), function (el) { el.innerHTML = list(el.getAttribute('data-price-list')); });
@@ -245,7 +246,6 @@ window.MT_PRICES = (function () {
       if (it && it[a[1]]) el.innerHTML = (a[1] === 'transfer' ? '1인&nbsp;' : '') + yen(it[a[1]]);
     });
     function each(attr, fn) { [].forEach.call(root.querySelectorAll('[' + attr + ']'), function (el) { var h = fn(el.getAttribute(attr), el); el.innerHTML = h; el.hidden = !h; }); }
-    each('data-stay', patterns);
     each('data-stay-rows', stayRows);
     each('data-move', function (k, el) { return moveDd(k, el.getAttribute('data-move-tail')); });
     each('data-move-line', moveLine);
