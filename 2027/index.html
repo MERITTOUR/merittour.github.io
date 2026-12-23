@@ -292,25 +292,8 @@
   @media print{ .lg-link{display:none} .lodging li[id] > .lg-name{padding-right:0} }
   .lg-later{display:inline-block;margin:0 4px 2px 0;padding:1px 9px;border:1px dashed var(--muted);border-radius:999px;font-size:12px;font-weight:700;color:var(--muted);vertical-align:middle}   /* 상시예약 기간 오픈 칩(아소 프레스티지 · 2026-10-08) — 이름(.lg-name)이 아니라 설명에 둔다(사진 스크립트 lgName 이 이름을 읽는다) */
   .lg-desc{font-size:13.5px;color:var(--ink-soft);margin-top:5px;line-height:1.5}
-  .patterns{display:flex;flex-wrap:wrap;gap:10px;margin:2px 0 0}
-  .pat{display:inline-flex;align-items:baseline;gap:11px;background:var(--surface);
-    border:1px solid var(--line);border-radius:11px;padding:11px 18px}
-  .pat b{font-size:16px;font-weight:800;color:var(--olive-deep);
-    font-variant-numeric:tabular-nums;letter-spacing:.01em}
-  .pat span{font-size:13px;font-weight:700;color:var(--gold)}
-  /* 상시예약 기간에 여는 일정 — 점선 칩 + 작은 꼬리표(포틴힐즈 3박·4박 · 2026-09-11) */
-  .pat.later{border-style:dashed;background:transparent}
-  .pat.later b{color:var(--muted)}
-  .pat em{font-style:normal;font-size:11.5px;font-weight:700;color:var(--muted);
-    background:var(--band);padding:2px 8px;border-radius:999px;white-space:nowrap}
-  .facts dd .patterns{margin:2px 0 2px}
   .apply-to{margin:16px 0 0;font-size:14px;color:var(--ink-soft)}
   .apply-to b{color:var(--ink)}
-  .stay-grp + .stay-grp{margin-top:18px}
-  .stay-lbl{font-size:13.5px;font-weight:800;color:var(--ink);margin:0 0 9px;
-    display:flex;align-items:center;gap:8px}
-  .stay-lbl::before{content:"";width:6px;height:6px;border-radius:50%;
-    background:var(--olive);flex:none}
 
   /* ── 회원 등급별 예약 가능 인원 ── */
   .grades{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -877,19 +860,6 @@
         </table></dd>
     </dl>
 
-    <h3 class="subh" style="margin-top:24px">체류 일정</h3>
-    <p class="soft" style="margin:0 0 16px">숙소별로 아래 체류 일정(입실 요일&nbsp;→&nbsp;퇴실 요일)으로 예약이 진행됩니다.</p>
-
-    <div class="stay-grp">
-      <p class="stay-lbl">독채 숙소(쿠쥬 프라이빗 타운 포함) · 간지호텔 · 시즈노야도 료칸</p>
-      <div class="patterns" data-stay="sobo_villa"></div>
-    </div>
-
-    <div class="stay-grp">
-      <p class="stay-lbl">야마나미 호텔</p>
-      <div class="patterns" data-stay="yamanami"></div>
-    </div>
-
     <h3 class="subh" style="margin-top:28px" data-vid="kumamoto-cabins">리조트 안 독채 숙소</h3>
     <ul class="lodging">
       <li data-lg="prestige" id="lg-prestige">
@@ -959,8 +929,6 @@
         <dt>운영 기간</dt><dd>2026년 12월&nbsp;17일부터</dd>
         <dt>도착 공항</dt><dd data-move="trial"></dd>
         <dt>출발지</dt><dd>인천 · 김해</dd>
-        <dt>체류 일정</dt><dd>
-          <div class="patterns" data-stay="trial"></div></dd>
         <dt>라운딩</dt><dd>아소 트라이얼CC / 남아소 트라이얼CC · 주중·주말 및 일본 공휴일&nbsp;<b>18홀</b></dd>
         <dt>식사</dt><dd>조식 · 중식 · 석식 포함 <span class="soft">· 중식은 클럽하우스 식사</span><br><span class="soft">※ 중식은 일부 비용을 지원해 드리며, 자세한 내용은 추후 안내드립니다.</span></dd>
         <dt>이동</dt><dd>트라이얼 리조트에서 남아소 트라이얼CC까지 <b>차로 약&nbsp;20분</b><br><span class="soft">· 편도 기준</span></dd>
@@ -984,8 +952,6 @@
       <dl class="facts">
         <dt>도착 공항</dt><dd data-move="kumamoto_city"></dd>
         <dt>출발지</dt><dd>인천 · 김해</dd>
-        <dt>체류 일정</dt><dd>
-          <div class="patterns" data-stay="kumamoto_city"></div></dd>
         <dt>라운딩</dt><dd>그랜드챔피언CC · 그린힐CC · 츄오(중앙)CC 외 동급 골프장 · 주중·주말 및 일본 공휴일&nbsp;<b>18홀</b></dd>
         <dt>식사</dt><dd>조식 · 중식 포함 <span class="soft">· 중식은 클럽하우스 식사(식사 보조금 1,000&nbsp;~&nbsp;1,100엔 지원)</span></dd>
         <dt>이동</dt><dd>호텔에서 골프장까지 <b>차로 약&nbsp;40&nbsp;~&nbsp;50분</b><br><span class="soft">· 편도 기준</span></dd>
@@ -1008,8 +974,6 @@
       <dl class="facts">
         <dt>도착 공항</dt><dd data-move="fourteen_hotel"></dd>
         <dt>출발지</dt><dd>인천 · 김해 · 청주</dd>
-        <dt>체류 일정</dt><dd>
-          <div class="patterns" data-stay="fourteen_hotel"></div></dd>
         <dt>라운딩</dt><dd>포틴힐즈CC · 주중 <b>18홀&nbsp;+&nbsp;9홀</b> 서비스&nbsp;라운딩 · 주말·일본 공휴일&nbsp;<b>18홀</b></dd>
         <dt>식사</dt><dd>
           <table class="mt">
@@ -1055,8 +1019,6 @@
         <dt>운영 기간</dt><dd><b>스가다이라 고원 온천호텔</b> 2027년 5월&nbsp;11일 ~ 10월&nbsp;27일<br><b>스가다이라 맨션</b> 2027년 7월&nbsp;22일 ~ 9월&nbsp;2일<br><span class="soft">· 숙박일자 기준 — 이 기간 안에 머무는 일정</span></dd>
         <dt>도착 공항</dt><dd data-move="sugadaira_onsen"></dd>
         <dt>출발지</dt><dd>인천</dd>
-        <dt>체류 일정</dt><dd>
-          <div class="patterns" data-stay="sugadaira_onsen"></div></dd>
         <dt>라운딩</dt><dd>스가다이라 그린CC 전 일정 <b>18홀</b> <span class="soft">· <b>9홀</b> 서비스 라운딩</span></dd>
         <dt>식사</dt><dd>조식 · 중식 · 석식 포함 <span class="soft">· 클럽하우스 식사 · 도착일 중식은 기내식으로 대체</span></dd>
         <dt>이동</dt><dd>스가다이라 고원 온천호텔에서 골프장까지 <b>차로 약&nbsp;15분</b><br>스가다이라 맨션에서 골프장까지 <b>차로 약&nbsp;25분</b><br><span class="soft">· 편도 기준</span></dd>
@@ -1085,8 +1047,6 @@
       <dl class="facts">
         <dt>도착 공항</dt><dd data-move="akiba"></dd>
         <dt>출발지</dt><dd>인천 · 김해 · 대구</dd>
-        <dt>체류 일정</dt><dd>
-          <div class="patterns" data-stay="akiba"></div></dd>
         <dt>라운딩</dt><dd>벳푸CC / 오기야마CC · 주중·주말 및 일본 공휴일&nbsp;<b>18홀</b></dd>
       </dl>
       <h3 class="subh" style="margin-top:20px">숙소</h3>
@@ -1108,8 +1068,6 @@
       <dl class="facts">
         <dt>도착 공항</dt><dd data-move="mutsuki"></dd>
         <dt>출발지</dt><dd>인천 · 김해 · 대구</dd>
-        <dt>체류 일정</dt><dd>
-          <div class="patterns" data-stay="mutsuki"></div></dd>
         <dt>라운딩</dt><dd>벳푸CC / 오기야마CC · 주중·주말 및 일본 공휴일&nbsp;<b>18홀</b></dd>
         <dt>식사</dt><dd>조식 · 중식 · 석식 포함 <span class="soft">· 중식은 클럽하우스 식사(식사 보조금 1,100엔 지원)</span></dd>
         <dt>이동</dt><dd>료칸에서 벳푸CC까지 <b>차로 약&nbsp;25분</b><br>료칸에서 오기야마CC까지 <b>차로 약&nbsp;5분</b><br><span class="soft">· 편도 기준</span></dd>
@@ -1132,8 +1090,6 @@
       <dl class="facts">
         <dt>도착 공항</dt><dd data-move="shirosato"></dd>
         <dt>출발지</dt><dd>인천 · 김해</dd>
-        <dt>체류 일정</dt><dd>
-          <div class="patterns" data-stay="shirosato"></div></dd>
         <dt>라운딩</dt><dd>시로사토CC · 주중·주말 및 일본 공휴일&nbsp;<b>18홀</b></dd>
         <dt>식사</dt><dd>조식 뷔페 · 중식 메인+뷔페 · 석식 요일별&nbsp;세트메뉴</dd>
       </dl>
@@ -1154,8 +1110,6 @@
       <dl class="facts">
         <dt>도착 공항</dt><dd data-move="fukuroda"></dd>
         <dt>출발지</dt><dd>인천 · 김해</dd>
-        <dt>체류 일정</dt><dd>
-          <div class="patterns" data-stay="fukuroda"></div></dd>
         <dt>라운딩</dt><dd>후쿠로다노타키CC · 주중·주말 및 일본 공휴일&nbsp;<b>18홀</b></dd>
         <dt>식사</dt><dd>조식 뷔페 · 중식 메인+뷔페 · 석식 요일별&nbsp;세트메뉴</dd>
       </dl>
@@ -1185,9 +1139,6 @@
         <dt>운영 기간</dt><dd><b>2027년 3월&nbsp;28일(일) ~ 11월&nbsp;28일(일) 출발</b> <span class="soft">· ② 제외 출발일 4월&nbsp;25일 · 5월&nbsp;2일 · 8월&nbsp;8일 · 9월&nbsp;26일 · 10월&nbsp;3일 · 10월&nbsp;17일</span></dd>
         <dt>도착 공항</dt><dd data-move="miyazaki_kuko" data-move-tail=" · 대한항공 직항"></dd>
         <dt>출발지</dt><dd>인천</dd>
-        <dt>체류 일정</dt><dd>
-          <div class="patterns" data-stay="miyazaki_kuko"></div>
-          <p class="soft" style="margin:8px 0 0">① 국제공항CC 호텔 5박 / ② 국제공항CC 호텔 2박(일&nbsp;·&nbsp;월) +&nbsp;미야자키 시내 호텔 3박(화&nbsp;·&nbsp;수&nbsp;·&nbsp;목)</p></dd>
         <dt>라운딩</dt><dd>① 국제공항CC 4회 / ② 국제공항CC 2회 · 레인보우CC 2회 <span class="soft">· <b>18홀&nbsp;+&nbsp;9홀</b> 서비스&nbsp;라운딩 (②에서 숙소를 옮기는 화요일은 <b>18홀</b>) · 주말·일본 공휴일&nbsp;<b>18홀</b> · 출·귀국일 라운딩&nbsp;없음</span></dd>
         <dt>일정 ①</dt><dd>
           <table class="mt">
@@ -1222,12 +1173,12 @@
         <li data-lg="hotel" id="lg-miyazaki-hotel">
           <div class="lg-name">국제공항CC 호텔</div>
           <div class="lg-desc">골프장 안 호텔 · ① <b>5박</b> / ② <b>2박</b>(일&nbsp;·&nbsp;월) · <b>2인&nbsp;1실</b></div>
-          <div class="lg-price" data-price="miyazaki_kuko"></div>
+          <div class="lg-price" data-price="miyazaki_kuko" data-price-stay-note="① · ② 공통"></div>
         </li>
         <li data-lg="city" id="lg-miyazaki-city">
           <div class="lg-name">미야자키 시내 호텔</div>
           <div class="lg-desc">선프라자호텔 또는 메인호텔 · ② <b>3박</b>(화&nbsp;·&nbsp;수&nbsp;·&nbsp;목) · <b>2인&nbsp;1실</b></div>
-          <div class="lg-price" data-price="miyazaki_kuko"></div>
+          <div class="lg-price" data-price="miyazaki_kuko" data-price-stay-note="② 전체 일정(국제공항CC&nbsp;호텔 2박 +&nbsp;시내&nbsp;호텔 3박)"></div>
         </li>
       </ul>
     </div>
@@ -1391,7 +1342,7 @@
   전화 <a href="tel:0223659800"><b>02-365-9800</b></a> <span style="opacity:.75">(평일 09:00~18:00)</span>
 </div>
 
-<!-- 요금 상자 · 체류 일정 칩 · 도착 공항 이동 시간 채우기 — 단일 출처 /assets/prices-2027.js (/about/ · /reserve/ · /2027/booking/ 과 같이 쓴다) -->
+<!-- 요금 상자(체류 일정 줄 포함) · 도착 공항 이동 시간 채우기 — 단일 출처 /assets/prices-2027.js (/about/ · /reserve/ · /2027/booking/ 과 같이 쓴다) -->
 <script src="/assets/prices-2027.js"></script>
 <script>window.MT_PRICES && MT_PRICES.fill();</script>
 <script>
