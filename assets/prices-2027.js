@@ -7,6 +7,7 @@
      /2027/booking/  인원 수 단계의 「숙소별 요금 · 인원 조건」 목록([data-price-list])
    체류 일정 · 이동 시간은 아래 TRIP 을 고친다:
      /2027/    숙소 카드 요금 상자의 첫 줄 「체류 일정」(자동 · 덧붙일 말은 data-price-stay-note) · 「도착 공항」 [data-move]
+     /2027/booking/  「숙소별 요금 · 인원 조건」 목록의 숙소마다 「체류 일정」 줄(자동)
      /about/   운영 일정 줄 [data-stay-rows] · 🚌 이동 시간 줄 [data-move-line]
      /reserve/ 기간 선택(durs · 출발 요일) · 이동 시간(moveOf)
    각 페이지에는 금액 · 혜택 · 조건 · 요일 · 시간 글이 없다(자리만 있다). 개발 문서 /reserve/spec/ §2 만 손으로 맞춘다.
@@ -202,8 +203,10 @@ window.MT_PRICES = (function () {
     return (LISTS[name] || []).map(function (sec) {
       return '<p class="pl-g">' + sec.g + '</p><ul class="pl">' + sec.rows.map(function (spec) {
         var m = merge(spec); if (!m) return '';
+        var st = stayLine(parse(spec)[0].keys[0]);   /* 한 줄에 묶은 숙소는 체류 일정이 같다 */
         var conds = (m.sub ? [m.sub] : []).concat(m.conds);
         return '<li><div class="pl-h"><b>' + m.label + '</b> <span class="pl-v">' + (m.pkg ? '' : '1박 체재비 ') + m.price + '</span></div>'
+          + (st ? '<div class="pl-v">체류 일정 ' + st + '</div>' : '')
           + m.perks.map(function (t) { return '<div class="pl-perk"><span class="pk">혜택</span>' + t + '</div>'; }).join('')
           + conds.map(function (c) { return '<div class="pl-c">※ ' + c + '</div>'; }).join('') + '</li>';
       }).join('') + '</ul>';
@@ -213,7 +216,7 @@ window.MT_PRICES = (function () {
   var DOW = ['일', '월', '화', '수', '목', '금', '토'];
   function backDow(dep, n) { return DOW[(DOW.indexOf(dep) + n) % 7]; }
   function staysOf(k) { return (ITEMS[k] && ITEMS[k].stays) || []; }
-  function stayLine(k) {            /* /2027/ 숙소 카드의 「체류 일정」 줄 */
+  function stayLine(k) {            /* /2027/ 숙소 카드 · 예약 방법 안내 목록의 「체류 일정」 줄 */
     return staysOf(k).map(function (s) { return nw('<b>' + s[0] + '&nbsp;→&nbsp;' + backDow(s[0], s[1]) + '</b> ' + s[1] + '박'); }).join(' · ');
   }
   function stayRows(k) {            /* /about/ 운영 일정 줄 */
