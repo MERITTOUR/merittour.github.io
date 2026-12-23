@@ -295,7 +295,7 @@
     /* 영상 */
     ['🎬 아소 야마나미 리조트 영상 · 4K', '🎬 Aso Yamanami Resort video · 4K', '🎬 阿蘇やまなみリゾートの動画・4K'],
     ['▶ 영상 보기', '▶ Play video', '▶ 動画を見る'],
-    ['🎬 리조트 안 독채 숙소 · 시즈노야도 료칸 영상', '🎬 Private lodges in the resort · Shizunoyado Ryokan video', '🎬 リゾート内の一棟貸し・志津の宿の動画'],
+    ['🎬 리조트 안 독채 숙소(쿠쥬 프라이빗 타운 포함) · 시즈노야도 료칸 영상', '🎬 Private lodges in the resort (incl. Kuju Private Town) · Shizunoyado Ryokan video', '🎬 リゾート内の一棟貸し（くじゅうプライベートタウン含む）・志津の宿の動画'],
     ['🎬 쿠쥬고겐CC 영상', '🎬 Kuju Kogen CC video', '🎬 くじゅう高原CCの動画'],
     ['🎬 포틴힐즈CC 영상', '🎬 14hill’s CC video', '🎬 フォーティーンヒルズCCの動画'],
     /* 예약 진행 순서 */
